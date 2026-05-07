@@ -7,9 +7,10 @@ menu_file = "data/menu.txt"
 
 def customer_menu(username):
     while True:
-        print()
-        print("1. Order")
-        print("2. Logout")
+        print("""
+        1. Order
+        2. Logout
+        """)
 
         choice = input("Enter your choice: ").strip()
 

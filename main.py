@@ -4,12 +4,13 @@ from auth import login, register_customer
 
 
 def main_menu():
-    print()
-    print("Welcome to the Efficient Hotpot Ordering and Managing System!")
-    print("-----------------------------------------------")
-    print("1. Login")
-    print("2. Register")
-    print("3. Exit")
+    print("""
+    Welcome to the Efficient Hotpot Ordering and Managing System!
+    --------------------------------------------------------------
+    1. Login
+    2. Register
+    3. Exit
+    """)
 
 
 while True:

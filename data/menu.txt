@@ -1,0 +1,8 @@
+item_id,item_name,category,price
+M001,Beef Slice,Meat,18.90
+M002,Lamb Slice,Meat,16.90
+V001,Chinese Cabbage,Vegetable,6.90
+S001,Tomato Soup Base,Soup,12.90
+S002,Mala Soup Base,Soup,12.90
+D001,Iced Lemon Tea,Drink,4.90
+D002,Milk Tea,Drink,6.90

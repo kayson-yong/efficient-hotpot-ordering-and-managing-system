@@ -1,0 +1,4 @@
+username,password,role
+user1,123,customer
+worker1,adminroot,worker
+JAKSoln,#JaKsOlN090807$,manager

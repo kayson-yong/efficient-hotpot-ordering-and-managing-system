@@ -45,13 +45,17 @@ frame.pack(padx=100, pady=100)
 
 
 # Buttons in Front Page
+order_mainmenu = customtkinter.CTkButton(
+    master=tabView.tab("Order"), text="Order", command=lambda: customer_menu())
+order_mainmenu.place(relx=0.5, rely=0.5, anchor=tkinter.CENTER)
+
 login_mainmenu = customtkinter.CTkButton(
-    master=tabView.tab("Order"), text="Login", command=lambda: login())
+    master=tabView.tab("My Account"), text="Login", command=lambda: login())
 login_mainmenu.place(relx=0.5, rely=0.5, anchor=tkinter.CENTER)
 
 register_mainmenu = customtkinter.CTkButton(
     master=tabView.tab("My Account"), text="Register", command=lambda: register_customer())
-register_mainmenu.place(relx=0.5, rely=0.5, anchor=tkinter.CENTER)
+register_mainmenu.place(relx=0.5, rely=0.7, anchor=tkinter.CENTER)
 
 exit_mainmenu = customtkinter.CTkButton(
     master=frame, text="Exit", command=app.destroy)

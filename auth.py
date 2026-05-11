@@ -32,6 +32,16 @@ def read_users():
     return users
 
 
+def check_login(username, password):
+    users = read_users()
+
+    for user in users:
+        if user["username"] == username and user["password"] == password:
+            return user["role"]
+
+    return None
+
+
 # Prompt user to login
 def login():
     print()

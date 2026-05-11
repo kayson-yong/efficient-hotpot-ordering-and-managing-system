@@ -1,2 +1,2 @@
-from customtkinter import *
+import customtkinter
 import tkinter

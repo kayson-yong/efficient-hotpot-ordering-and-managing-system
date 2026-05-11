@@ -1,6 +1,6 @@
 # Customer module
 # Handles customer ordering features
-from customtkinter import *
+import customtkinter
 import tkinter
 
 

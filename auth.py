@@ -1,6 +1,6 @@
 # Authentication module
 # Handles login and customer registration (by matching or appending user information into "users.txt" file)
-from customtkinter import *
+import customtkinter
 import tkinter
 
 

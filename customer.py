@@ -1,5 +1,7 @@
 # Customer module
 # Handles customer ordering features
+from customtkinter import *
+import tkinter
 
 
 full_menu_file = "data/menu.txt"

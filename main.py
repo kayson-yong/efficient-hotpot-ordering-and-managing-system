@@ -1,7 +1,8 @@
 # Efficient Hotpot Ordering and Managing System
 # Main module
-import customtkinter
+from customtkinter import *
 import tkinter
+
 
 from auth import login, register_customer
 from customer import customer_menu

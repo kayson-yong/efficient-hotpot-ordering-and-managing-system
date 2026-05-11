@@ -71,3 +71,5 @@ welcome_label.place(relx=0.5, rely=0.3, anchor=tkinter.CENTER)
 
 # Start the loop
 app.mainloop()
+
+print("HI")

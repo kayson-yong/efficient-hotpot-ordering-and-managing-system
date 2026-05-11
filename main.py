@@ -28,6 +28,11 @@ app.geometry("%dx%d" % (width, height))
 app.title("Efficient Hotpot Ordering and Managing System")
 
 
+# HERE RN!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+main_frame = customtkinter.CTkFrame(app)
+main_frame.pack(fill="both", expand=True)
+
+
 # Create a table window in the main menu
 tabView = customtkinter.CTkTabview(master=app)
 tabView.pack(padx=20, pady=20)
@@ -61,6 +66,33 @@ order_mainmenu.place(
     rely=0.5,
     anchor=tkinter.CENTER
 )
+
+
+# Login function and buttons
+def login_button_clicked():
+    username = username_entry.get().strip()
+    password = password_entry.get().strip()
+
+    role = check_login(username, password)
+
+    if role == "customer":
+        message_label.configure(
+            text=f"Login successful! Welcome back, {username}.")
+        print("Customer login:", username)
+
+    elif role == "worker":
+        message_label.configure(
+            text=f"Login successful! Welcome back, employee {username}.")
+        print("Worker login:", username)
+
+    elif role == "manager":
+        message_label.configure(
+            text=f"Login successful! Welcome back, manager {username}.")
+        print("Manager login:", username)
+
+    else:
+        message_label.configure(text="Invalid username or password.")
+
 
 username_entry = customtkinter.CTkEntry(
     master=tabView.tab("My Account"),
@@ -96,8 +128,19 @@ login_mainmenu.place(
     anchor=tkinter.CENTER
 )
 
+
+message_label = customtkinter.CTkLabel(
+    master=tabView.tab("My Account"),
+    text=""
+)
+message_label.place(relx=0.5, rely=0.6, anchor=tkinter.CENTER)
+
+
 register_mainmenu = customtkinter.CTkButton(
-    master=tabView.tab("My Account"), text="Register", command=lambda: register_customer()
+    master=tabView.tab("My Account"),
+    text="Register",
+    command=lambda: message_label.configure(
+        text="Register will be added later.")
 )
 register_mainmenu.place(
     relx=0.5,
@@ -129,29 +172,19 @@ welcome_label.place(
 )
 
 
-def login_button_clicked():
-    username = username_entry.get().strip()
-    password = password_entry.get().strip()
+def all_widgets(window):
+    _list = window.winfo_children()
 
-    role = check_login(username, password)
+    for item in _list:
+        if item.winfo_children():
+            _list.extend(item.winfo_children())
 
-    if role == "customer":
-        message_label.configure(
-            text="Login successful! Customer dashboard opened.")
-        print("Customer login:", username)
+    return _list
 
-    elif role == "worker":
-        message_label.configure(
-            text="Login successful! Worker dashboard opened.")
-        print("Worker login:", username)
 
-    elif role == "manager":
-        message_label.configure(
-            text="Login successful! Manager dashboard opened.")
-        print("Manager login:", username)
-
-    else:
-        message_label.configure(text="Invalid username or password.")
+widget_list = all_widgets(main_frame)
+for item in widget_list:
+    item.pack_forget()
 
 
 # Start the loop

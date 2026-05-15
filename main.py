@@ -189,6 +189,3 @@ for item in widget_list:
 
 # Start the loop
 app.mainloop()
-
-
-print("HI")

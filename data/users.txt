@@ -1,4 +1,5 @@
 username,password,role
-user1,123,customer
-worker1,adminroot,worker
-JAKSoln,#JaKsOlN090807$,manager
+guest,guest,customer
+user123,User1$,customer
+employee1,Employee1$,employee
+boss1,Bo$$1,manager

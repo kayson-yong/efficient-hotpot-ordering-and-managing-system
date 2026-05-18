@@ -1,7 +1,11 @@
 # Authentication module
 import customtkinter as ctk
 from tkinter import messagebox
+from PIL import Image
 
+from customer import customer_module
+from employee import employee_module
+from manager import manager_module
 
 # Renaming users.txt file for this module
 users_data_file = "data/users.txt"
@@ -13,7 +17,7 @@ class auth_module(ctk.CTkFrame):
 
         self.app = app
 
-        self.create_launch_page()
+        self.auth_module()
 
     # Clear all widgets in current frame
     def clear_frame(self):
@@ -21,53 +25,71 @@ class auth_module(ctk.CTkFrame):
             widget.destroy()
 
     # Launch page
-    # self.background_image = ctk.CTkImage(Image.open("bg.png"), size=(1920, 1080))
-    # self.background_label = ctk.CTkLabel(self, image=self.bg_image, text="")
-    # self.background_label.grid(row=0, column=0, rowspan=2, columnspan=2, sticky="nsew")
-
-    def create_launch_page(self):
+    def auth_module(self):
         self.clear_frame()
+
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=1)
+
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_rowconfigure(3, weight=0)
+        self.grid_rowconfigure(4, weight=1)
+
+        # self.background_image = ctk.CTkImage(Image.open(
+        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+        # self.background_image_label = ctk.CTkLabel(
+        # image=self.background_image, text="", master=self)
+        # self.background_image_label.grid(
+        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
 
         title = ctk.CTkLabel(
             self,
-            text="Welcome to Efficient Hotpot\nOrdering and Managing System",
-            font=("Arial", 30, "bold")
+            text="WELCOME TO DRAGON KING PALACE",
+            font=("Arial", 32, "bold"),
+            bg_color="#E6DEC9"
         )
-        title.pack(pady=60)
+        title.grid(row=0, column=1, padx=40, pady=40)
 
         subtitle = ctk.CTkLabel(
             self,
             text="Please login, register, or continue as guest.",
-            font=("Arial", 16)
+            font=("Arial", 18),
+            bg_color="#E6DEC9"
         )
-        subtitle.pack(pady=10)
+        subtitle.grid(row=1, column=1, padx=40, pady=40)
 
         login_button = ctk.CTkButton(
             self,
             text="Login",
             width=220,
             height=45,
+            bg_color="#E6DEC9",
             command=self.login_page
         )
-        login_button.pack(pady=10)
+        login_button.grid(row=2, column=0, padx=40, pady=(0, 40))
 
         register_button = ctk.CTkButton(
             self,
             text="Register",
             width=220,
             height=45,
+            bg_color="#E6DEC9",
             command=self.register_page
         )
-        register_button.pack(pady=10)
+        register_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
         guest_button = ctk.CTkButton(
             self,
             text="Order as Guest",
             width=220,
             height=45,
+            bg_color="#E6DEC9",
             command=self.guest_login
         )
-        guest_button.pack(pady=10)
+        guest_button.grid(row=2, column=2, padx=40, pady=(0, 40))
 
     # Login page
     def login_page(self):
@@ -108,7 +130,7 @@ class auth_module(ctk.CTkFrame):
             text="Back",
             width=220,
             fg_color="gray",
-            command=self.create_launch_page
+            command=self.auth_module
         )
         back_button.pack(pady=5)
 
@@ -151,7 +173,7 @@ class auth_module(ctk.CTkFrame):
             text="Back",
             width=220,
             fg_color="gray",
-            command=self.create_launch_page
+            command=self.auth_module
         )
         back_button.pack(pady=5)
 
@@ -167,11 +189,12 @@ class auth_module(ctk.CTkFrame):
                     line = line.strip()
 
                     if line != "":
-                        username, password, role = line.split(",")
+                        username, password, role, points = line.split(",")
                         users.append({
                             "username": username,
                             "password": password,
-                            "role": role
+                            "role": role,
+                            "points": points
                         })
 
         except FileNotFoundError:  # If data is not found, error message printed
@@ -268,4 +291,4 @@ class auth_module(ctk.CTkFrame):
 
     # Allow guest to be normal customers
     def guest_login(self):
-        self.parent.show_customer_page("guest")
+        self.app.show_customer_page("guest")

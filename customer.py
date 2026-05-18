@@ -1,94 +1,96 @@
 # Customer module
-# Handles customer ordering features
-import customtkinter
+import customtkinter as ctk
 import tkinter
 
 
-full_menu_file = "data/menu.txt"
+class customer_module(ctk.CTkFrame):
+    def __init__(self, customer, username):
+        super().__init__(customer)
 
+        self.customer = customer
+        self.username = username
 
-def customer_menu(username):
-    while True:
-        print("""
-        1. Order
-        2. Logout
-        """)
+        self.customer_module(username)
 
-        choice = input("Enter your choice: ").strip()
+    # Clear all widgets in current frame
+    def clear_frame(self):
+        for widget in self.winfo_children():
+            widget.destroy()
 
-        if choice == "1":
-            start_order(username)
+    # Launch page
+    def customer_module(self, username):
+        self.clear_frame()
 
-        elif choice == "2":
-            print("Logging out...")
-            break
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=1)
 
-        else:
-            print("Invalid choice. Please enter 1 or 2.")
-            input("Press Enter to continue...")
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_rowconfigure(3, weight=0)
+        self.grid_rowconfigure(4, weight=0)
+        self.grid_rowconfigure(5, weight=1)
 
+        # self.background_image = ctk.CTkImage(Image.open(
+        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+        # self.background_image_label = ctk.CTkLabel(
+        # image=self.background_image, text="", master=self)
+        # self.background_image_label.grid(
+        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
 
-def read_menu():
-    menu_items = []
+        welcome_title = ctk.CTkLabel(
+            self,
+            text=f"Welcome, {self.username}.",
+            font=("Arial", 32, "bold"),
+            bg_color="#E6DEC9",
+        )
+        welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
 
-    try:
-        with open(full_menu_file, "r") as menu_file:
-            lines = menu_file.readlines()
+        task_subtitle = ctk.CTkLabel(
+            self,
+            text="What would you like to do today?",
+            font=("Arial", 18),
+            bg_color="#E6DEC9"
+        )
+        task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
 
-            for line in lines[1:]:  # skip header
-                line = line.strip()
+        dinein_button = ctk.CTkButton(
+            self,
+            text="Dine-in",
+            width=220,
+            height=45,
+            bg_color="#E6DEC9",
+            # command=
+        )
+        dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
-                if line != "":
-                    item_id, item_name, category, price = line.split(",")
+        reservation_button = ctk.CTkButton(
+            self,
+            text="Make a Reservation",
+            width=220,
+            height=45,
+            bg_color="#E6DEC9",
+            # command=
+        )
+        reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
 
-                    menu_items.append({
-                        "item_id": item_id,
-                        "item_name": item_name,
-                        "category": category,
-                        "price": float(price)
-                    })
+        takeaway_delivery_button = ctk.CTkButton(
+            self,
+            text="Take-away/Delivery",
+            width=220,
+            height=45,
+            bg_color="#E6DEC9",
+            # command=
+        )
+        takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
-    except FileNotFoundError:
-        print("Error: menu.txt file not found.")
-
-    return menu_items
-
-
-def choose_order_type():
-    while True:
-        print("""
-        ---------- ORDER TYPE ----------
-        1. Dine-in
-        2. Takeaway
-        3. Delivery
-        4. Back
-        """)
-
-        choice = input("Enter your choice: ").strip()
-
-        if choice == "1":
-            return "Dine-in"
-
-        elif choice == "2":
-            return "Takeaway"
-
-        elif choice == "3":
-            return "Delivery"
-
-        elif choice == "4":
-            return None
-
-        else:
-            print("Invalid choice. Please enter 1, 2, 3, or 4.")
-
-
-def start_order(username):
-    order_type = choose_order_type()
-
-    if order_type is None:
-        return
-
-    print("Order type selected:", order_type)
-    display_menu()
-
-    input("Press Enter to return to customer dashboard...")
+        my_wallet_button = ctk.CTkButton(
+            self,
+            text="My Wallet",
+            width=220,
+            height=45,
+            bg_color="#E6DEC9",
+            # command=
+        )
+        my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))

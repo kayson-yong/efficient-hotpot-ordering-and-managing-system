@@ -1,5 +1,5 @@
-username,password,role
-guest,guest,customer
-user123,User1$,customer
-employee1,Employee1$,employee
-boss1,Bo$$1,manager
+username,password,role,points
+guest,guest,customer,0
+user123,User1$,customer,0
+employee1,Employee1$,employee,0
+boss1,Bo$$1,manager,0

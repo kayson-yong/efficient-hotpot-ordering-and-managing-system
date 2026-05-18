@@ -1,191 +1,62 @@
 # Efficient Hotpot Ordering and Managing System
 # Main module
-import customtkinter
+import customtkinter as ctk
 import tkinter
 
 
-from auth import check_login
-from customer import customer_menu
-# from worker import worker_menu
-# from manager import manager_menu
+from auth import auth_module
+from customer import customer_module
+from employee import employee_module
+from manager import manager_module
 
 
-app = customtkinter.CTk()  # Create the main application window
+# Class for main program
+class dragon_king_palace_app(ctk.CTk):
+    def __init__(self):
+        super().__init__()
 
+        self.title("Dragon King Palace")
 
-# Set the appearance mode to system settings
-customtkinter.set_appearance_mode("system")
-# Set the default color theme to blue
-customtkinter.set_default_color_theme("blue")
+        # Read user screen dimensions for full screen display
+        userwidth = self.winfo_screenwidth()
+        userheight = self.winfo_screenheight()
+        self.geometry("%dx%d" % (userwidth, userheight))
 
-# Read screen dimensions for displaying the program in full screen
-width = app.winfo_screenwidth()
-height = app.winfo_screenheight()
-app.geometry("%dx%d" % (width, height))
+        ctk.set_appearance_mode("default")
+        ctk.set_default_color_theme("green")
 
+        # Allow frame to fill all space in window
+        self.grid_columnconfigure((0, 1), weight=1)
+        self.grid_rowconfigure((0, 1), weight=1)
 
-# Creating an app title for the window
-app.title("Efficient Hotpot Ordering and Managing System")
+        self.show_auth_page()
 
+    def clear_window(self):
+        for widget in self.winfo_children():
+            widget.destroy()
 
-# HERE RN!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-main_frame = customtkinter.CTkFrame(app)
-main_frame.pack(fill="both", expand=True)
+    def show_auth_page(self):
+        self.clear_window()
+        auth_module(self).grid(row=0, column=0, rowspan=5,
+                               columnspan=5, sticky="nsew")
 
+    def show_customer_page(self, username):
+        self.clear_window()
+        customer_module(self, username).grid(row=0, column=0, rowspan=5,
+                                             columnspan=6, sticky="nsew")
 
-# Create a table window in the main menu
-tabView = customtkinter.CTkTabview(master=app)
-tabView.pack(padx=20, pady=20)
+    def show_employee_page(self, username):
+        self.clear_window()
+        employee_module(self, username).grid(row=0, column=0, rowspan=5,
+                                             columnspan=8, sticky="nsew")
 
-
-tabView.add("Main Menu")
-tabView.add("Order")
-tabView.add("My Account")
-tabView.set("Main Menu")
-
-
-# Frame in the main menu
-frame = customtkinter.CTkFrame(
-    master=tabView.tab("Main Menu"),
-    width=400,
-    height=300,
-    corner_radius=0,
-    bg_color="green"
-)
-frame.pack(padx=100, pady=100)
-
-
-# Buttons in Front Page
-order_mainmenu = customtkinter.CTkButton(
-    master=tabView.tab("Order"),
-    text="Order",
-    command=lambda: print("Order page clicked")
-)
-order_mainmenu.place(
-    relx=0.5,
-    rely=0.5,
-    anchor=tkinter.CENTER
-)
-
-
-# Login function and buttons
-def login_button_clicked():
-    username = username_entry.get().strip()
-    password = password_entry.get().strip()
-
-    role = check_login(username, password)
-
-    if role == "customer":
-        message_label.configure(
-            text=f"Login successful! Welcome back, {username}.")
-        print("Customer login:", username)
-
-    elif role == "worker":
-        message_label.configure(
-            text=f"Login successful! Welcome back, employee {username}.")
-        print("Worker login:", username)
-
-    elif role == "manager":
-        message_label.configure(
-            text=f"Login successful! Welcome back, manager {username}.")
-        print("Manager login:", username)
-
-    else:
-        message_label.configure(text="Invalid username or password.")
-
-
-username_entry = customtkinter.CTkEntry(
-    master=tabView.tab("My Account"),
-    placeholder_text="Username",
-    width=250
-)
-username_entry.place(
-    relx=0.5,
-    rely=0.3,
-    anchor=tkinter.CENTER
-)
-
-password_entry = customtkinter.CTkEntry(
-    master=tabView.tab("My Account"),
-    placeholder_text="Password",
-    show="*",
-    width=250
-)
-password_entry.place(
-    relx=0.5,
-    rely=0.4,
-    anchor=tkinter.CENTER
-)
-
-login_mainmenu = customtkinter.CTkButton(
-    master=tabView.tab("My Account"),
-    text="Login",
-    command=login_button_clicked
-)
-login_mainmenu.place(
-    relx=0.5,
-    rely=0.5,
-    anchor=tkinter.CENTER
-)
-
-
-message_label = customtkinter.CTkLabel(
-    master=tabView.tab("My Account"),
-    text=""
-)
-message_label.place(relx=0.5, rely=0.6, anchor=tkinter.CENTER)
-
-
-register_mainmenu = customtkinter.CTkButton(
-    master=tabView.tab("My Account"),
-    text="Register",
-    command=lambda: message_label.configure(
-        text="Register will be added later.")
-)
-register_mainmenu.place(
-    relx=0.5,
-    rely=0.7,
-    anchor=tkinter.CENTER
-)
-
-exit_mainmenu = customtkinter.CTkButton(
-    master=frame,
-    text="Exit",
-    command=app.destroy
-)
-exit_mainmenu.place(
-    relx=0.5,
-    rely=0.7,
-    anchor=tkinter.CENTER
-)
-
-
-# Display text in the main menu
-welcome_label = customtkinter.CTkLabel(
-    master=frame,
-    text="Welcome to the Efficient Hotpot Ordering and Managing System!\n--------------------------------------------------------------\n"
-)
-welcome_label.place(
-    relx=0.5,
-    rely=0.3,
-    anchor=tkinter.CENTER
-)
-
-
-def all_widgets(window):
-    _list = window.winfo_children()
-
-    for item in _list:
-        if item.winfo_children():
-            _list.extend(item.winfo_children())
-
-    return _list
-
-
-widget_list = all_widgets(main_frame)
-for item in widget_list:
-    item.pack_forget()
+    def show_manager_page(self, username):
+        self.clear_window()
+        manager_module(self, username).grid(row=0, column=0, rowspan=5,
+                                            columnspan=8, sticky="nsew")
 
 
 # Start the loop
-app.mainloop()
+if __name__ == "__main__":
+    app = dragon_king_palace_app()
+    app.mainloop()

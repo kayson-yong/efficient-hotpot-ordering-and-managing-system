@@ -3,19 +3,15 @@ import customtkinter as ctk
 from tkinter import messagebox
 from PIL import Image
 
-from customer import customer_module
-from employee import employee_module
-from manager import manager_module
-
 # Renaming users.txt file for this module
 users_data_file = "data/users.txt"
 
 
 class auth_module(ctk.CTkFrame):
-    def __init__(self, app):
-        super().__init__(app)
+    def __init__(self, auth):
+        super().__init__(auth)
 
-        self.app = app
+        self.auth = auth
 
         self.auth_module()
 
@@ -49,7 +45,6 @@ class auth_module(ctk.CTkFrame):
             self,
             text="WELCOME TO DRAGON KING PALACE",
             font=("Arial", 32, "bold"),
-            bg_color="#E6DEC9"
         )
         title.grid(row=0, column=1, padx=40, pady=40)
 
@@ -57,7 +52,6 @@ class auth_module(ctk.CTkFrame):
             self,
             text="Please login, register, or continue as guest.",
             font=("Arial", 18),
-            bg_color="#E6DEC9"
         )
         subtitle.grid(row=1, column=1, padx=40, pady=40)
 
@@ -224,11 +218,11 @@ class auth_module(ctk.CTkFrame):
 
                 # Redirect user based on their role
                 if role == "customer":
-                    self.app.show_customer_page(username)
+                    self.auth.show_customer_page(username)
                 elif role == "employee":
-                    self.app.show_employee_page(username)
+                    self.auth.show_employee_page(username)
                 elif role == "manager":
-                    self.app.show_manager_page(username)
+                    self.auth.show_manager_page(username)
                 else:
                     messagebox.showerror("Error", "Unknown user role.")
 
@@ -291,4 +285,4 @@ class auth_module(ctk.CTkFrame):
 
     # Allow guest to be normal customers
     def guest_login(self):
-        self.app.show_customer_page("guest")
+        self.auth.show_customer_page("Guest")

@@ -5,9 +5,7 @@ import tkinter
 
 
 from auth import auth_module
-from customer import customer_module
-from employee import employee_module
-from manager import manager_module
+from role import customer_module, employee_module, manager_module
 
 
 # Class for main program

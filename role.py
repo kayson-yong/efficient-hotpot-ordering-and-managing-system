@@ -60,7 +60,7 @@ class customer_module(ctk.CTkFrame):
             width=220,
             height=45,
             bg_color="#E6DEC9",
-            # command=
+            command=lambda: self.customer.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -80,7 +80,7 @@ class customer_module(ctk.CTkFrame):
             width=220,
             height=45,
             bg_color="#E6DEC9",
-            # command=
+            command=lambda: self.customer.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
@@ -157,7 +157,7 @@ class employee_module(ctk.CTkFrame):
             width=220,
             height=45,
             bg_color="#E6DEC9",
-            # command=
+            command=lambda: self.employee.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -177,7 +177,7 @@ class employee_module(ctk.CTkFrame):
             width=220,
             height=45,
             bg_color="#E6DEC9",
-            # command=
+            command=lambda: self.employee.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
@@ -210,6 +210,30 @@ class employee_module(ctk.CTkFrame):
             # command=
         )
         check_wages_button.grid(row=2, column=6, padx=40, pady=(0, 40))
+
+    # To allow employees to clock-in and clock-out
+    def clockin_clockout_module(self, username):
+        self.clear_frame
+
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=1)
+
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_rowconfigure(3, weight=0)
+        self.grid_rowconfigure(4, weight=0)
+        self.grid_rowconfigure(5, weight=0)
+        self.grid_rowconfigure(6, weight=0)
+        self.grid_rowconfigure(7, weight=1)
+
+        # self.background_image = ctk.CTkImage(Image.open(
+        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+        # self.background_image_label = ctk.CTkLabel(
+        # image=self.background_image, text="", master=self)
+        # self.background_image_label.grid(
+        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
 
 
 # Manager module
@@ -273,7 +297,7 @@ class manager_module(ctk.CTkFrame):
             width=220,
             height=45,
             bg_color="#E6DEC9",
-            # command=
+            command=lambda: self.manager.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -293,7 +317,7 @@ class manager_module(ctk.CTkFrame):
             width=220,
             height=45,
             bg_color="#E6DEC9",
-            # command=
+            command=lambda: self.manager.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 

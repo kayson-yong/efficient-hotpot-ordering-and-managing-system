@@ -6,6 +6,7 @@ import tkinter
 
 from auth import auth_module
 from role import customer_module, employee_module, manager_module
+from menu import *
 
 
 # Class for main program
@@ -24,8 +25,8 @@ class dragon_king_palace_app(ctk.CTk):
         ctk.set_default_color_theme("green")
 
         # Allow frame to fill all space in window
-        self.grid_columnconfigure((0, 1), weight=1)
-        self.grid_rowconfigure((0, 1), weight=1)
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(0, weight=1)
 
         self.show_auth_page()
 
@@ -52,6 +53,10 @@ class dragon_king_palace_app(ctk.CTk):
         self.clear_window()
         manager_module(self, username).grid(row=0, column=0, rowspan=5,
                                             columnspan=8, sticky="nsew")
+
+    def show_menu_page(self, username):
+        self.clear_window()
+        menu_module(self, username).grid(row=0, column=0, sticky="nsew")
 
 
 # Start the loop

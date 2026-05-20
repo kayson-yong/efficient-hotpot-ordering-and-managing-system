@@ -278,7 +278,7 @@ class auth_module(ctk.CTkFrame):
                 return
 
         with open(users_data_file, "a") as user_file:
-            user_file.write(f"{username},{password},customer")
+            user_file.write(f"{username},{password},customer,0\n")
 
         messagebox.showinfo("Success", "Account registered successfully!")
         self.login_page()

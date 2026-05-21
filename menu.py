@@ -85,7 +85,7 @@ class menu_module(ctk.CTkFrame):
         self.active_category = None
 
         # Memory for Cart Items
-        self.cart_items = []
+        self.cart_items = {}
 
         # Menu Data Container
         self.grid_columnconfigure(0, weight=0)
@@ -140,13 +140,45 @@ class menu_module(ctk.CTkFrame):
             "Arial", 13), text_color="#2ecc71", anchor="w")
         price_label.pack(fill="x", padx=15, pady=(0, 10))
 
-        # Action Button
+        quantity_frame = ctk.CTkFrame(card, fg_color="transparent")
+        quantity_frame.pack(fill="x", padx=15, pady=(0, 10))
+        quantity_frame.grid_columnconfigure(1, weight=1)
+
+        quantity_var = ctk.IntVar(value=1)
+
+        decrement_btn = ctk.CTkButton(
+            quantity_frame,
+            text="-",
+            width=30,
+            height=30,
+            corner_radius=6,
+            command=lambda var=quantity_var: self.change_quantity(var, -1))
+        decrement_btn.grid(row=0, column=0, padx=(0, 5))
+
+        quantity_label = ctk.CTkLabel(
+            quantity_frame,
+            textvariable=quantity_var,
+            width=40,
+            anchor="center",
+            font=("Arial", 14, "bold"))
+        quantity_label.grid(row=0, column=1)
+
+        increment_btn = ctk.CTkButton(
+            quantity_frame,
+            text="+",
+            width=30,
+            height=30,
+            corner_radius=6,
+            command=lambda var=quantity_var: self.change_quantity(var, 1))
+        increment_btn.grid(row=0, column=2, padx=(5, 0))
+
         add_btn = ctk.CTkButton(
             card,
             text="+ Add to Order",
             height=28,
             corner_radius=6,
-            command=lambda: self.add_to_cart(item["Name"], item["Price"]))
+            command=lambda: self.add_to_cart(
+                item["Name"], item["Price"], quantity_var.get(), item["ID"]))
 
         add_btn.pack(side="bottom", fill="x", padx=15, pady=15)
 
@@ -216,9 +248,18 @@ class menu_module(ctk.CTkFrame):
                              text="Checkout", font=("Arial", 22, "bold"))
         title.pack(pady=30)
 
-        self.receipt_label = ctk.CTkLabel(
-            self.checkout_page, text="Your cart is empty!", font=("Arial", 35))
-        self.receipt_label.pack(pady=20)
+        self.checkout_status_label = ctk.CTkLabel(
+            self.checkout_page, text="Your cart is empty!", font=("Arial", 20))
+        self.checkout_status_label.pack(pady=10)
+
+        self.checkout_items_frame = ctk.CTkFrame(
+            self.checkout_page, fg_color="transparent")
+        self.checkout_items_frame.pack(
+            fill="both", expand=True, padx=20, pady=10)
+
+        self.total_label = ctk.CTkLabel(
+            self.checkout_page, text="", font=("Arial", 18, "bold"))
+        self.total_label.pack(pady=(5, 20))
 
         back_btn = ctk.CTkButton(
             self.checkout_page,
@@ -227,16 +268,16 @@ class menu_module(ctk.CTkFrame):
             hover_color="darkgray",
             command=self.show_menu_page)
 
-        back_btn.pack(pady=20)
+        back_btn.pack(pady=10)
 
-        remove_btn = ctk.CTkButton(
+        clear_cart_btn = ctk.CTkButton(
             self.checkout_page,
-            text="Remove item from cart",
+            text="Clear Cart",
             fg_color="gray",
             hover_color="darkgray",
-            command=self.remove_from_cart)
+            command=self.clear_cart)
 
-        remove_btn.pack(pady=25)
+        clear_cart_btn.pack(pady=10)
 
     def show_menu_page(self):
         # Back to menu from checkout page
@@ -246,36 +287,80 @@ class menu_module(ctk.CTkFrame):
     def show_checkout_page(self):
         # The Checkout Page
         self.menu_page.grid_forget()
-        if self.cart_items:
-            # Item Checkout Display Format.  (/n = new line) (.2f = 2 decimal)
-            item_list = "\n".join(
-                [f"• {item['Name']} - RM{item['Price']:.2f}" for item in self.cart_items])
-            self.receipt_label.configure(text=item_list)
-        else:
-            self.receipt_label.configure(
-                text="Your cart is empty! Buy Something!!")
-
+        self.refresh_checkout_items()
         self.checkout_page.grid(
             row=0, column=0, columnspan=2, sticky="nsew", padx=20, pady=20)
 
-    def add_to_cart(self, name, price):
-        # Add Items into Checkout
-        new_item = {"Name": name, "Price": price}
-        self.cart_items.append(new_item)
+    def change_quantity(self, quantity_var, delta):
+        new_value = max(1, quantity_var.get() + delta)
+        quantity_var.set(new_value)
 
-        total_items = len(self.cart_items)
-        total_price = sum(item["Price"] for item in self.cart_items)
+    def add_to_cart(self, name, price, quantity, item_id=None):
+        key = item_id or name
+        if key in self.cart_items:
+            self.cart_items[key]["Quantity"] += quantity
+        else:
+            self.cart_items[key] = {
+                "ID": item_id,
+                "Name": name,
+                "Price": price,
+                "Quantity": quantity,
+            }
 
+        self.update_cart_summary()
+
+    def remove_item_from_cart(self, item_id):
+        if item_id not in self.cart_items:
+            return
+
+        del self.cart_items[item_id]
+        self.update_cart_summary()
+        self.refresh_checkout_items()
+
+    def clear_cart(self):
+        self.cart_items.clear()
+        self.update_cart_summary()
+        self.refresh_checkout_items()
+
+    def update_cart_summary(self):
+        total_items = sum(item["Quantity"]
+                          for item in self.cart_items.values())
+        total_price = sum(item["Price"] * item["Quantity"]
+                          for item in self.cart_items.values())
         self.cart_label.configure(
             text=f"Cart: {total_items} items (RM{total_price:.2f})")
 
-    def remove_from_cart(self):
-        # self.cart_items.remove(item_dict)
-        for row_widget in self.winfo_children():
-            row_widget.destroy()
+    def refresh_checkout_items(self):
+        for widget in self.checkout_items_frame.winfo_children():
+            widget.destroy()
 
-        total_items = len(self.cart_items)
-        total_price = sum(item["Price"] for item in self.cart_items)
+        if not self.cart_items:
+            self.checkout_status_label.configure(
+                text="Your cart is empty! Buy Something!!")
+            self.total_label.configure(text="")
+            return
 
-        self.cart_label.configure(
-            text=f"Cart: {total_items} items (RM{total_price:.2f})")
+        self.checkout_status_label.configure(text="Your cart")
+
+        for row, (item_id, item) in enumerate(self.cart_items.items()):
+            item_row = ctk.CTkFrame(
+                self.checkout_items_frame, fg_color="#2b2b2b")
+            item_row.pack(fill="x", pady=6, padx=10)
+            item_row.grid_columnconfigure(0, weight=1)
+
+            item_text = f"{item['Name']} x{item['Quantity']} – RM{item['Price'] * item['Quantity']:.2f}"
+            item_label = ctk.CTkLabel(item_row, text=item_text, anchor="w")
+            item_label.grid(row=0, column=0, sticky="w", padx=(10, 5), pady=10)
+
+            remove_btn = ctk.CTkButton(
+                item_row,
+                text="Remove",
+                width=100,
+                fg_color="#c0392b",
+                hover_color="#e74c3c",
+                command=lambda iid=item_id: self.remove_item_from_cart(iid))
+            remove_btn.grid(row=0, column=1, sticky="e", padx=(5, 10), pady=10)
+
+        total_price = sum(item["Price"] * item["Quantity"]
+                          for item in self.cart_items.values())
+        self.total_label.configure(text=f"Total: RM{total_price:.2f}")

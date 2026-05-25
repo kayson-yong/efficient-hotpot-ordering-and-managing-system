@@ -21,7 +21,7 @@ class auth_module(ctk.CTkFrame):
         for widget in self.winfo_children():
             widget.destroy()
 
-    # Launch page
+    # Launch authentication page
     def auth_module(self):
         self.clear_frame()
 

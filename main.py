@@ -12,7 +12,7 @@ from menu import *
 from others import *
 
 
-# Class for main program
+# Dragon King Palace Launcher
 class dragon_king_palace_app(ctk.CTk):
     def __init__(self):
         super().__init__()

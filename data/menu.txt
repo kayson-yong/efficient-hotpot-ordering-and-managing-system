@@ -3,7 +3,7 @@ MB01|MB01 Mala Spicy Soup Base|19.99|menu_images/soup_mala.png
 MB02|MB02 Tomato Soup Base|19.99|menu_images/soup_tomato.png
 MB03|MB03 Tom Yum Soup Base|19.99|menu_images/soup_tomyum.png
 MB04|MB04 Mushroom Soup Base|19.99|menu_images/soup_mushroom.png
-MB05|MB05 Sichuan Picked Soup Base|19.99|menu_images/soup_sichuan.png
+MB05|MB05 Sichuan Pickled Soup Base|19.99|menu_images/soup_sichuan.png
 MB06|MB06 Bak Kut Teh Soup Base|19.99|menu_images/soup_bakkutteh.png
 MB07|MB07 Milk Tea Base|19.99|menu_images/soup_milktea.png
 MB08|MB08 Water Soup Base|0.99|menu_images/soup_water.png
@@ -12,7 +12,7 @@ MB08|MB08 Water Soup Base|0.99|menu_images/soup_water.png
 MP01|MP01 Pork Belly|19.99|menu_images/pork_belly.png
 MP02|MP02 Pork Belly Rolls|24.99|menu_images/pork_belly_rolls.png
 MP03|MP03 Pork Collar|24.99|menu_images/pork_collar.png
-MP04|MP04 Pork Collar|21.99|menu_images/pork_collar2.png
+MP04|MP04 Pork Interstines|21.99|menu_images/pork_interstine.png
 MP05|MP05 Pork Kidney Slices|34.99|menu_images/pork_kidney.png
 MP06|MP06 Pork Sausages|29.99|menu_images/pork_sausages.png
 

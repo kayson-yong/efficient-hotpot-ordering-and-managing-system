@@ -214,14 +214,14 @@ class reservation_module(ctk.CTkFrame):
 # To allow employees to clock-in and clock-out
 
 
-class reservation_module(ctk.CTkFrame):
+class clockin_clockout_module(ctk.CTkFrame):
     def __init__(self, reservation, username):
         super().__init__(reservation)
 
-        self.reservation = reservation
+        self.clockin_clockout = reservation
         self.username = username
 
-        self.reservation_module(username)
+        self.clockin_clockout_module(username)
 
     # Clear all widgets in current frame
     def clear_frame(self):

@@ -111,7 +111,8 @@ class menu_module(ctk.CTkFrame):
         self.sidebar.grid(row=0, column=0, sticky="nsew", padx=0, pady=0)
         self.sidebar.grid_propagate(False)
 
-        title = ctk.CTkLabel(self.sidebar, text="Menu", font=("Arial", 36, "bold"))
+        title = ctk.CTkLabel(self.sidebar, text="Menu",
+                             font=("Arial", 36, "bold"))
         title.pack(pady=25, padx=15, anchor="w")
 
         for category in self.menu_data.keys():
@@ -197,7 +198,8 @@ class menu_module(ctk.CTkFrame):
             height=28,
             corner_radius=6,
             command=lambda: self.add_to_cart(
-                item["Name"], item["Price"], quantity_var.get(), item["ID"], category
+                item["Name"], item["Price"], quantity_var.get(
+                ), item["ID"], category
             ),
         )
 
@@ -209,7 +211,8 @@ class menu_module(ctk.CTkFrame):
             scroll_frame = ctk.CTkScrollableFrame(
                 self.menu_page, corner_radius=0, fg_color="transparent"
             )
-            scroll_frame.grid_columnconfigure((0, 1), weight=1, uniform="equal")
+            scroll_frame.grid_columnconfigure(
+                (0, 1), weight=1, uniform="equal")
 
             # Math / places Food (Names/Prices) into it's own frame
             for index, item in enumerate(items):
@@ -244,7 +247,8 @@ class menu_module(ctk.CTkFrame):
         self.bottom_bar = ctk.CTkFrame(
             self.menu_page, height=60, fg_color="#408e53", corner_radius=10
         )
-        self.bottom_bar.place(relx=0.05, rely=0.88, relwidth=0.9, relheight=0.09)
+        self.bottom_bar.place(relx=0.05, rely=0.88,
+                              relwidth=0.9, relheight=0.09)
 
         self.cart_label = ctk.CTkLabel(
             self.bottom_bar,
@@ -284,7 +288,8 @@ class menu_module(ctk.CTkFrame):
         self.checkout_items_frame = ctk.CTkFrame(
             self.checkout_page, fg_color="transparent"
         )
-        self.checkout_items_frame.pack(fill="both", expand=True, padx=20, pady=10)
+        self.checkout_items_frame.pack(
+            fill="both", expand=True, padx=20, pady=10)
 
         self.total_label = ctk.CTkLabel(
             self.checkout_page, text="", font=("Arial", 20, "bold")
@@ -377,7 +382,8 @@ class menu_module(ctk.CTkFrame):
         self.refresh_checkout_items()
 
     def update_cart_summary(self):
-        total_items = sum(item["Quantity"] for item in self.cart_items.values())
+        total_items = sum(item["Quantity"]
+                          for item in self.cart_items.values())
         total_price = sum(
             item["Price"] * item["Quantity"] for item in self.cart_items.values()
         )
@@ -390,10 +396,10 @@ class menu_module(ctk.CTkFrame):
             widget.destroy()
 
         if not self.cart_items:
-            self.checkout_status_label.configure(
-                text="Your cart is empty! Buy Something!!"
+            messagebox.showwarning(
+                "Cart is Empty",
+                "Your cart is empty!"
             )
-            self.total_label.configure(text="")
             return
 
         self.checkout_status_label.configure(
@@ -401,7 +407,8 @@ class menu_module(ctk.CTkFrame):
         )
 
         for row, (item_id, item) in enumerate(self.cart_items.items()):
-            item_row = ctk.CTkFrame(self.checkout_items_frame, fg_color="#2b2b2b")
+            item_row = ctk.CTkFrame(
+                self.checkout_items_frame, fg_color="#2b2b2b")
             item_row.pack(fill="x", pady=6, padx=10)
             item_row.grid_columnconfigure(0, weight=1)
 

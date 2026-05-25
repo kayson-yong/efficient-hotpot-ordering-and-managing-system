@@ -165,8 +165,7 @@ class employee_module(ctk.CTkFrame):
         self.grid_rowconfigure(3, weight=0)
         self.grid_rowconfigure(4, weight=0)
         self.grid_rowconfigure(5, weight=0)
-        self.grid_rowconfigure(6, weight=0)
-        self.grid_rowconfigure(7, weight=1)
+        self.grid_rowconfigure(6, weight=1)
 
         # self.background_image = ctk.CTkImage(Image.open(
         # "other_images/background_launch_image.jpg"), size=(1920, 1080))
@@ -242,22 +241,13 @@ class employee_module(ctk.CTkFrame):
         )
         clockin_clockout_button.grid(row=2, column=5, padx=40, pady=(0, 40))
 
-        check_wages_button = ctk.CTkButton(
-            self,
-            text="Check My Wages",
-            width=220,
-            height=45,
-            # command=
-        )
-        check_wages_button.grid(row=2, column=6, padx=40, pady=(0, 40))
-
         logout_button = ctk.CTkButton(
             self,
             text="Log Out",
             width=300,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.auth_module()
+            command=self.employee.show_auth_page
         )
         logout_button.grid(row=5, column=2, pady=5)
 
@@ -388,6 +378,6 @@ class manager_module(ctk.CTkFrame):
             width=300,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.auth_module()
+            command=self.manager.show_auth_page
         )
         logout_button.grid(row=5, column=2, pady=5)

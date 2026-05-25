@@ -1,6 +1,8 @@
 import customtkinter as ctk
 import tkinter
 
+from auth import auth_module
+
 
 # Customer module
 class customer_module(ctk.CTkFrame):
@@ -22,7 +24,10 @@ class customer_module(ctk.CTkFrame):
 
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=1)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=0)
+        self.grid_columnconfigure(5, weight=1)
 
         self.grid_rowconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=0)
@@ -41,25 +46,28 @@ class customer_module(ctk.CTkFrame):
         welcome_title = ctk.CTkLabel(
             self,
             text=f"Welcome, {self.username}.",
-            font=("Arial", 32, "bold"),
-            bg_color="#E6DEC9",
+            font=("Arial", 60, "bold"),
+            text_color="#FFB81C",
+
         )
         welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
 
         task_subtitle = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
-            font=("Arial", 18),
-            bg_color="#E6DEC9"
+            font=("Arial", 26),
+
         )
         task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
 
         dinein_button = ctk.CTkButton(
             self,
             text="Dine-in",
-            width=220,
-            height=45,
-            bg_color="#E6DEC9",
+            width=300,
+            height=60,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+
             command=lambda: self.customer.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
@@ -67,19 +75,24 @@ class customer_module(ctk.CTkFrame):
         reservation_button = ctk.CTkButton(
             self,
             text="Make a Reservation",
-            width=220,
-            height=45,
-            bg_color="#E6DEC9",
-            # command=
+            width=300,
+            height=60,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+
+            command=lambda: self.customer.show_reservation_page(self.username)
         )
         reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
 
         takeaway_delivery_button = ctk.CTkButton(
             self,
             text="Take-away/Delivery",
-            width=220,
-            height=45,
-            bg_color="#E6DEC9",
+
+            width=300,
+            height=60,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+
             command=lambda: self.customer.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
@@ -90,10 +103,32 @@ class customer_module(ctk.CTkFrame):
                 text="My Wallet",
                 width=220,
                 height=45,
-                bg_color="#E6DEC9",
+                fg_color="#AA381E",
+                hover_color="#FFB81C",
+
                 # command=
             )
             my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
+
+            logout_button = ctk.CTkButton(
+                self,
+                text="Log Out",
+                width=300,
+                fg_color="#AA381E",
+                hover_color="#FFB81C",
+                command=self.customer.show_auth_page
+            )
+            logout_button.grid(row=5, column=2, pady=5)
+        else:
+            back_button = ctk.CTkButton(
+                self,
+                text="Back",
+                width=300,
+                fg_color="#AA381E",
+                hover_color="#FFB81C",
+                command=self.customer.show_auth_page
+            )
+            back_button.grid(row=5, column=2, pady=5)
 
 
 # Employee module
@@ -117,7 +152,12 @@ class employee_module(ctk.CTkFrame):
 
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=1)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=0)
+        self.grid_columnconfigure(5, weight=0)
+        self.grid_columnconfigure(6, weight=0)
+        self.grid_columnconfigure(7, weight=1)
 
         self.grid_rowconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=0)
@@ -139,7 +179,7 @@ class employee_module(ctk.CTkFrame):
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 32, "bold"),
-            bg_color="#E6DEC9",
+
         )
         welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
 
@@ -147,7 +187,7 @@ class employee_module(ctk.CTkFrame):
             self,
             text="What would you like to do today?",
             font=("Arial", 18),
-            bg_color="#E6DEC9"
+
         )
         task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
 
@@ -156,7 +196,9 @@ class employee_module(ctk.CTkFrame):
             text="Dine-in",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+
             command=lambda: self.employee.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
@@ -166,8 +208,10 @@ class employee_module(ctk.CTkFrame):
             text="Make a Reservation",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
-            # command=
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+
+            command=lambda: self.employee.show_reservation_page(self.username)
         )
         reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
 
@@ -176,7 +220,6 @@ class employee_module(ctk.CTkFrame):
             text="Take-away/Delivery",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
             command=lambda: self.employee.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
@@ -186,7 +229,6 @@ class employee_module(ctk.CTkFrame):
             text="My Wallet",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
             # command=
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
@@ -196,7 +238,6 @@ class employee_module(ctk.CTkFrame):
             text="Clock-in/Clock-out",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
             # command=
         )
         clockin_clockout_button.grid(row=2, column=5, padx=40, pady=(0, 40))
@@ -206,34 +247,19 @@ class employee_module(ctk.CTkFrame):
             text="Check My Wages",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
             # command=
         )
         check_wages_button.grid(row=2, column=6, padx=40, pady=(0, 40))
 
-    # To allow employees to clock-in and clock-out
-    def clockin_clockout_module(self, username):
-        self.clear_frame
-
-        self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=1)
-
-        self.grid_rowconfigure(0, weight=1)
-        self.grid_rowconfigure(1, weight=0)
-        self.grid_rowconfigure(2, weight=0)
-        self.grid_rowconfigure(3, weight=0)
-        self.grid_rowconfigure(4, weight=0)
-        self.grid_rowconfigure(5, weight=0)
-        self.grid_rowconfigure(6, weight=0)
-        self.grid_rowconfigure(7, weight=1)
-
-        # self.background_image = ctk.CTkImage(Image.open(
-        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-        # self.background_image_label = ctk.CTkLabel(
-        # image=self.background_image, text="", master=self)
-        # self.background_image_label.grid(
-        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+        logout_button = ctk.CTkButton(
+            self,
+            text="Log Out",
+            width=300,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            command=lambda: self.auth_module()
+        )
+        logout_button.grid(row=5, column=2, pady=5)
 
 
 # Manager module
@@ -257,7 +283,12 @@ class manager_module(ctk.CTkFrame):
 
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=1)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=0)
+        self.grid_columnconfigure(5, weight=0)
+        self.grid_columnconfigure(6, weight=0)
+        self.grid_columnconfigure(7, weight=1)
 
         self.grid_rowconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=0)
@@ -279,7 +310,7 @@ class manager_module(ctk.CTkFrame):
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 32, "bold"),
-            bg_color="#E6DEC9",
+
         )
         welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
 
@@ -287,7 +318,7 @@ class manager_module(ctk.CTkFrame):
             self,
             text="What would you like to do today?",
             font=("Arial", 18),
-            bg_color="#E6DEC9"
+
         )
         task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
 
@@ -296,7 +327,7 @@ class manager_module(ctk.CTkFrame):
             text="Dine-in",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
+
             command=lambda: self.manager.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
@@ -306,8 +337,8 @@ class manager_module(ctk.CTkFrame):
             text="Make a Reservation",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
-            # command=
+
+            command=lambda: self.manager.show_reservation_page(self.username)
         )
         reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
 
@@ -316,7 +347,7 @@ class manager_module(ctk.CTkFrame):
             text="Take-away/Delivery",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
+
             command=lambda: self.manager.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
@@ -326,7 +357,7 @@ class manager_module(ctk.CTkFrame):
             text="My Wallet",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
+
             # command=
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
@@ -336,7 +367,7 @@ class manager_module(ctk.CTkFrame):
             text="Review Customer Feedback",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
+
             # command=
         )
         review_feedback_button.grid(row=2, column=5, padx=40, pady=(0, 40))
@@ -346,7 +377,17 @@ class manager_module(ctk.CTkFrame):
             text="Check Income",
             width=220,
             height=45,
-            bg_color="#E6DEC9",
+
             # command=
         )
         check_income_button.grid(row=2, column=6, padx=40, pady=(0, 40))
+
+        logout_button = ctk.CTkButton(
+            self,
+            text="Log Out",
+            width=300,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            command=lambda: self.auth_module()
+        )
+        logout_button.grid(row=5, column=2, pady=5)

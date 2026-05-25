@@ -3,6 +3,7 @@ import customtkinter as ctk
 from tkinter import messagebox
 from PIL import Image
 
+
 # Renaming users.txt file for this module
 users_data_file = "data/users.txt"
 
@@ -26,150 +27,188 @@ class auth_module(ctk.CTkFrame):
 
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=1)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=1)
 
         self.grid_rowconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=0)
         self.grid_rowconfigure(2, weight=0)
         self.grid_rowconfigure(3, weight=0)
-        self.grid_rowconfigure(4, weight=1)
-
-        # self.background_image = ctk.CTkImage(Image.open(
-        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-        # self.background_image_label = ctk.CTkLabel(
-        # image=self.background_image, text="", master=self)
-        # self.background_image_label.grid(
-        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+        self.grid_rowconfigure(4, weight=0)
+        self.grid_rowconfigure(5, weight=0)
+        self.grid_rowconfigure(6, weight=1)
 
         title = ctk.CTkLabel(
             self,
-            text="WELCOME TO DRAGON KING PALACE",
-            font=("Arial", 32, "bold"),
+            text="DRAGON KING PALACE",
+            text_color="#FFB81C",
+            font=("Arial", 60, "bold")
         )
-        title.grid(row=0, column=1, padx=40, pady=40)
+        title.grid(row=1, column=1, columnspan=3, padx=40, pady=40)
 
         subtitle = ctk.CTkLabel(
             self,
             text="Please login, register, or continue as guest.",
-            font=("Arial", 18),
+            font=("Arial", 26),
         )
-        subtitle.grid(row=1, column=1, padx=40, pady=40)
+        subtitle.grid(row=2, column=1, columnspan=3, padx=40, pady=40)
 
         login_button = ctk.CTkButton(
             self,
             text="Login",
-            width=220,
-            height=45,
-            bg_color="#E6DEC9",
+            width=300,
+            height=60,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=self.login_page
         )
-        login_button.grid(row=2, column=0, padx=40, pady=(0, 40))
+        login_button.grid(row=3, column=1, padx=40, pady=(0, 40))
 
         register_button = ctk.CTkButton(
             self,
             text="Register",
-            width=220,
-            height=45,
-            bg_color="#E6DEC9",
+            width=300,
+            height=60,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=self.register_page
         )
-        register_button.grid(row=2, column=1, padx=40, pady=(0, 40))
+        register_button.grid(row=3, column=2, padx=40, pady=(0, 40))
 
         guest_button = ctk.CTkButton(
             self,
             text="Order as Guest",
-            width=220,
-            height=45,
-            bg_color="#E6DEC9",
+            width=300,
+            height=60,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=self.guest_login
         )
-        guest_button.grid(row=2, column=2, padx=40, pady=(0, 40))
+        guest_button.grid(row=3, column=3, padx=40, pady=(0, 40))
 
     # Login page
+
     def login_page(self):
         self.clear_frame()
+
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_rowconfigure(3, weight=0)
+        self.grid_rowconfigure(4, weight=0)
+        self.grid_rowconfigure(5, weight=0)
+        self.grid_rowconfigure(6, weight=0)
+        self.grid_rowconfigure(7, weight=1)
+
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=1)
 
         title = ctk.CTkLabel(
             self,
             text="Login",
-            font=("Arial", 28, "bold")
+            font=("Arial", 70, "bold")
         )
-        title.pack(pady=40)
+        title.grid(row=1, column=2, padx=50, pady=50)
 
         self.login_username_entry = ctk.CTkEntry(
             self,
             placeholder_text="Enter Username",
-            width=260
+            width=300
         )
-        self.login_username_entry.pack(pady=10)
+        self.login_username_entry.grid(row=2, column=2, pady=5)
 
         self.login_password_entry = ctk.CTkEntry(
             self,
             placeholder_text="Enter Password",
             show="*",
-            width=260
+            width=300
         )
-        self.login_password_entry.pack(pady=10)
+        self.login_password_entry.grid(row=3, column=2, pady=5)
 
         login_button = ctk.CTkButton(
             self,
             text="Login",
-            width=220,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            width=300,
             command=self.login_user
         )
-        login_button.pack(pady=15)
+        login_button.grid(row=5, column=2, pady=(45, 5))
 
         back_button = ctk.CTkButton(
             self,
             text="Back",
-            width=220,
-            fg_color="gray",
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            width=300,
             command=self.auth_module
         )
-        back_button.pack(pady=5)
+        back_button.grid(row=6, column=2, pady=5)
 
     # Register page
     def register_page(self):
         self.clear_frame()
 
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_rowconfigure(3, weight=0)
+        self.grid_rowconfigure(4, weight=0)
+        self.grid_rowconfigure(5, weight=0)
+        self.grid_rowconfigure(6, weight=0)
+        self.grid_rowconfigure(7, weight=1)
+
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=1)
+
         title = ctk.CTkLabel(
             self,
             text="Register",
-            font=("Arial", 28, "bold")
+            font=("Arial", 70, "bold")
         )
-        title.pack(pady=40)
+        title.grid(row=1, column=2, padx=50, pady=50)
 
         self.register_username_entry = ctk.CTkEntry(
             self,
             placeholder_text="Enter Username",
-            width=260
+            width=300
         )
-        self.register_username_entry.pack(pady=10)
+        self.register_username_entry.grid(row=2, column=2, pady=5)
 
         self.register_password_entry = ctk.CTkEntry(
             self,
             placeholder_text="Create password",
             show="*",
-            width=260
+            width=300
         )
-        self.register_password_entry.pack(pady=10)
+        self.register_password_entry.grid(row=3, column=2, pady=5)
 
         register_button = ctk.CTkButton(
             self,
             text="Register",
-            width=220,
+            width=300,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=self.register_user
         )
-        register_button.pack(pady=15)
+        register_button.grid(row=4, column=2, pady=(45, 5))
 
         back_button = ctk.CTkButton(
             self,
             text="Back",
-            width=220,
-            fg_color="gray",
+            width=300,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=self.auth_module
         )
-        back_button.pack(pady=5)
+        back_button.grid(row=5, column=2, pady=5)
 
     # Read data from users.txt and determine username, password and role of each line
     def read_users(self):

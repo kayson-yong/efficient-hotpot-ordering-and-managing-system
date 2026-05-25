@@ -1,8 +1,68 @@
-item_id,item_name,category,price
-M001,Beef Slice,Meat,18.90
-M002,Lamb Slice,Meat,16.90
-V001,Chinese Cabbage,Vegetable,6.90
-S001,Tomato Soup Base,Soup,12.90
-S002,Mala Soup Base,Soup,12.90
-D001,Iced Lemon Tea,Drink,4.90
-D002,Milk Tea,Drink,6.90
+[Soup Base]
+MB01|MB01 Mala Spicy Soup Base|19.99|menu_images/soup_mala.png
+MB02|MB02 Tomato Soup Base|19.99|menu_images/soup_tomato.png
+MB03|MB03 Tom Yum Soup Base|19.99|menu_images/soup_tomyum.png
+MB04|MB04 Mushroom Soup Base|19.99|menu_images/soup_mushroom.png
+MB05|MB05 Sichuan Picked Soup Base|19.99|menu_images/soup_sichuan.png
+MB06|MB06 Bak Kut Teh Soup Base|19.99|menu_images/soup_bakkutteh.png
+MB07|MB07 Milk Tea Base|19.99|menu_images/soup_milktea.png
+MB08|MB08 Water Soup Base|0.99|menu_images/soup_water.png
+
+[Pork Meat]
+MP01|MP01 Pork Belly|19.99|menu_images/pork_belly.png
+MP02|MP02 Pork Belly Rolls|24.99|menu_images/pork_belly_rolls.png
+MP03|MP03 Pork Collar|24.99|menu_images/pork_collar.png
+MP04|MP04 Pork Collar|21.99|menu_images/pork_collar2.png
+MP05|MP05 Pork Kidney Slices|34.99|menu_images/pork_kidney.png
+MP06|MP06 Pork Sausages|29.99|menu_images/pork_sausages.png
+
+[Beef Meat]
+MB01|MB01 Beef Sirloin|29.99|menu_images/beef_sirloin.png
+MB02|MB02 Beef Tenderloin|31.99|menu_images/beef_tenderloin.png
+MB03|MB03 Sliced Beef Tongue|34.99|menu_images/beef_tongue.png
+MB04|MB04 Sliced Beef Belly|24.99|menu_images/beef_belly.png
+MB05|MB05 Australian Waygu Roll|49.99|menu_images/beef_wagyu_roll.png
+MB06|MB06 A5 Waygu Miyazaki|79.99|menu_images/beef_wagyu_miyazaki.png
+
+[Seafood]
+SF01|SF01 Prawns|14.99|menu_images/seafood_prawns.png
+SF02|SF02 Crab|35.99|menu_images/seafood_crab.png
+SF03|SF03 Lobster|19.25|menu_images/seafood_lobster.png
+SF04|SF04 Oysters|17.49|menu_images/seafood_oysters.png
+SF05|SF05 Fish Fillet|13.99|menu_images/seafood_fillet.png
+SF06|SF06 Squid|17.99|menu_images/seafood_squid.png
+SF07|SF07 Scallops|18.99|menu_images/seafood_scallops.png
+SF08|SF08 Mussels|18.99|menu_images/seafood_mussels.png
+SF09|SF09 Clams|16.99|menu_images/seafood_clams.png
+SF10|SF10 Fish Balls|8.99|menu_images/seafood_fish_balls.png
+
+[Vegetables]
+V01|V01 Fried Tofu Skin|8.50|menu_images/veg_tofu_skin.png
+V02|V02 Tofu Slices|7.99|menu_images/veg_tofu_slices.png
+V03|V03 Beansprouts|3.50|menu_images/veg_beansprouts.png
+V04|V04 Salad|8.99|menu_images/veg_salad.png
+V05|V05 Corn|4.99|menu_images/veg_corn.png
+V06|V06 Enoki Mushrooms|5.99|menu_images/veg_enoki.png
+V07|V07 Spinach|4.50|menu_images/veg_spinach.png
+V08|V08 Cabbage|4.50|menu_images/veg_cabbage.png
+V09|V09 Lotus Root|5.99|menu_images/veg_lotus_root.png
+V10|V10 Winter Melon|7.99|menu_images/veg_winter_melon.png
+
+[Side Dishes]
+SD01|SD01 Spring rolls|4.50|menu_images/side_spring_rolls.png
+SD02|SD02 Fried Rice|6.99|menu_images/side_fried_rice.png
+SD03|SD03 Fried Noodles|7.50|menu_images/side_fried_noodles.png
+SD04|SD04 Chinese Bao|2.99|menu_images/side_bao.png
+SD05|SD05 Dumplings|5.99|menu_images/side_dumplings.png
+SD06|SD06 Rice Cakes|4.99|menu_images/side_rice_cakes.png
+SD07|SD07 Rice|1.99|menu_images/side_rice.png
+
+[Drinks]
+D01|Sparkling Water|1.99|menu_images/drink_sparkling_water.png
+D02|ANY Canned Drinks|3.50|menu_images/drink_canned.png
+D03|Iced Lemon Tea|4.99|menu_images/drink_lemon_tea.png
+D04|Green Tea|3.99|menu_images/drink_green_tea.png
+D05|Oolong Tea|3.99|menu_images/drink_oolong_tea.png
+D06|Premium Chinese Tea|3.99|menu_images/drink_premium_tea.png
+D07|Chrysanthemum Tea|3.99|menu_images/drink_chrysanthemum_tea.png
+D08|Barley Tea|3.99|menu_images/drink_barley_tea.png

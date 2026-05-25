@@ -1,5 +1,7 @@
 import customtkinter as ctk
 from tkinter import messagebox
+from PIL import Image
+import os
 
 
 class menu_module(ctk.CTkFrame):
@@ -9,78 +11,9 @@ class menu_module(ctk.CTkFrame):
         self.master = master
         self.username = username
 
-        # MENU DATA
-        self.menu_data = {
-            "Soup Base": [
-                {"ID": "MB01", "Name": "MB01 Mala Spicy Soup Base", "Price": 19.99},
-                {"ID": "MB02", "Name": "MB02 Tomato Soup Base", "Price": 19.99},
-                {"ID": "MB03", "Name": "MB03 Tom Yum Soup Base", "Price": 19.99},
-                {"ID": "MB04", "Name": "MB04 Mushroom Soup Base", "Price": 19.99},
-                {"ID": "MB05", "Name": "MB05 Sichuan Picked Soup Base", "Price": 19.99},
-                {"ID": "MB06", "Name": "MB06 Bak Kut Teh Soup Base", "Price": 19.99},
-                {"ID": "MB07", "Name": "MB07 Milk Tea Base", "Price": 19.99},
-                {"ID": "MB08", "Name": "MB08 Water Soup Base", "Price": 0.99},
-            ],
-            "Pork Meat": [
-                {"ID": "MP01", "Name": "MP01 Pork Belly", "Price": 19.99},
-                {"ID": "MP02", "Name": "MP02 Pork Belly Rolls", "Price": 24.99},
-                {"ID": "MP03", "Name": "MP03 Pork Collar", "Price": 24.99},
-                {"ID": "MP04", "Name": "MP04 Pork Collar", "Price": 21.99},
-                {"ID": "MP05", "Name": "MP05 Pork Kidney Slices", "Price": 34.99},
-                {"ID": "MP06", "Name": "MP06 Pork Sausages", "Price": 29.99},
-            ],
-            "Beef Meat": [
-                {"ID": "MB01", "Name": "MB01 Beef Sirloin", "Price": 29.99},
-                {"ID": "MB02", "Name": "MB02 Beef Tenderloin", "Price": 31.99},
-                {"ID": "MB03", "Name": "MB03 Sliced Beef Tongue", "Price": 34.99},
-                {"ID": "MB04", "Name": "MB04 Sliced Beef Belly", "Price": 24.99},
-                {"ID": "MB05", "Name": "MB05 Australian Waygu Roll", "Price": 49.99},
-                {"ID": "MB06", "Name": "MB06 A5 Waygu Miyazaki", "Price": 79.99},
-            ],
-            "Seafood": [
-                {"ID": "SF01", "Name": "SF01 Prawns", "Price": 14.99},
-                {"ID": "SF02", "Name": "SF02 Crab", "Price": 35.99},
-                {"ID": "SF03", "Name": "SF03 Lobster", "Price": 19.25},
-                {"ID": "SF04", "Name": "SF04 Oysters", "Price": 17.49},
-                {"ID": "SF05", "Name": "SF05 Fish Fillet", "Price": 13.99},
-                {"ID": "SF06", "Name": "SF06 Squid", "Price": 17.99},
-                {"ID": "SF07", "Name": "SF07 Scallops", "Price": 18.99},
-                {"ID": "SF08", "Name": "SF08 Mussels", "Price": 18.99},
-                {"ID": "SF09", "Name": "SF09 Clams", "Price": 16.99},
-                {"ID": "SF10", "Name": "SF10 Fish Balls", "Price": 8.99},
-            ],
-            "Vegetables": [
-                {"ID": "V01", "Name": "V01 Fried Tofu Skin", "Price": 8.50},
-                {"ID": "V02", "Name": "V02 Tofu Slices", "Price": 7.99},
-                {"ID": "V03", "Name": "V03 Beansprouts", "Price": 3.50},
-                {"ID": "V04", "Name": "V04 Salad", "Price": 8.99},
-                {"ID": "V05", "Name": "V05 Corn", "Price": 4.99},
-                {"ID": "V06", "Name": "V06 Enoki Mushrooms", "Price": 5.99},
-                {"ID": "V07", "Name": "V07 Spinach", "Price": 4.50},
-                {"ID": "V08", "Name": "V08 Cabbage", "Price": 4.50},
-                {"ID": "V09", "Name": "V09 Lotus Root", "Price": 5.99},
-                {"ID": "V10", "Name": "V10 Winter Melon", "Price": 7.99},
-            ],
-            "Side Dishes": [
-                {"ID": "SD01", "Name": "SD01 Spring rolls", "Price": 4.50},
-                {"ID": "SD02", "Name": "SD02 Fried Rice", "Price": 6.99},
-                {"ID": "SD03", "Name": "SD03 Fried Noodles", "Price": 7.50},
-                {"ID": "SD04", "Name": "SD04 Chinese Bao", "Price": 2.99},
-                {"ID": "SD05", "Name": "SD05 Dumplings", "Price": 5.99},
-                {"ID": "SD06", "Name": "SD06 Rice Cakes", "Price": 4.99},
-                {"ID": "SD07", "Name": "SD07 Rice", "Price": 1.99},
-            ],
-            "Drinks": [
-                {"ID": "D01", "Name": "Sparkling Water", "Price": 1.99},
-                {"ID": "D02", "Name": "ANY Canned Drinks", "Price": 3.50},
-                {"ID": "D03", "Name": "Iced Lemon Tea", "Price": 4.99},
-                {"ID": "D04", "Name": "Green Tea", "Price": 3.99},
-                {"ID": "D05", "Name": "Oolong Tea", "Price": 3.99},
-                {"ID": "D06", "Name": "Premium Chinese Tea", "Price": 3.99},
-                {"ID": "D07", "Name": "Chrysanthemum Tea", "Price": 3.99},
-                {"ID": "D08", "Name": "Barley Tea", "Price": 3.99},
-            ],
-        }
+        # Load MENU DATA from text file
+        self.menu_data = self.load_menu_data()
+        self.image_cache = {}  # Cache images to avoid reloading
 
         # Tracking to know current categories
         self.category_frames = {}
@@ -104,6 +37,45 @@ class menu_module(ctk.CTkFrame):
         self.setup_menu_scroll()
         self.setup_checkout_bottom_bar()
         self.setup_checkout_page()
+
+    def load_menu_data(self):
+        """Load menu data from text file"""
+        try:
+            # Get the directory of this file and navigate to data folder
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            menu_file = os.path.join(current_dir, "data", "menu.txt")
+
+            menu_data = {}
+            current_category = None
+
+            with open(menu_file, 'r', encoding='utf-8') as f:
+                for line in f:
+                    line = line.strip()
+
+                    # Skip empty lines
+                    if not line:
+                        continue
+
+                    # Check if it's a category header
+                    if line.startswith('[') and line.endswith(']'):
+                        current_category = line[1:-1]  # Extract category name
+                        menu_data[current_category] = []
+                    # Parse menu item line
+                    elif current_category and '|' in line:
+                        parts = line.split('|')
+                        if len(parts) == 4:
+                            item = {
+                                "ID": parts[0],
+                                "Name": parts[1],
+                                "Price": float(parts[2]),
+                                "Image": parts[3]
+                            }
+                            menu_data[current_category].append(item)
+
+            return menu_data
+        except Exception as e:
+            messagebox.showerror("Error", f"Failed to load menu: {e}")
+            return {}
 
     def setup_sidebar_menu_navigation(self):
         # Sidebar Menu Configurations
@@ -133,26 +105,53 @@ class menu_module(ctk.CTkFrame):
 
     def create_food_frame(self, parent, item, row, col, category):
         # To Label Name and Price of Items
-        card = ctk.CTkFrame(parent, corner_radius=12, height=140)
+        card = ctk.CTkFrame(parent, corner_radius=12, height=280)
         card.grid(row=row, column=col, padx=10, pady=10, sticky="nsew")
         card.grid_propagate(False)
 
+        # Load and display image
+        image_path = item.get("Image", "")
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        full_image_path = os.path.join(current_dir, image_path)
+
+        if image_path and os.path.exists(full_image_path):
+            try:
+                # Cache images for performance
+                if full_image_path not in self.image_cache:
+                    pil_image = Image.open(full_image_path)
+                    pil_image.thumbnail((280, 130), Image.Resampling.LANCZOS)
+                    self.image_cache[full_image_path] = ctk.CTkImage(
+                        light_image=pil_image, size=(280, 130))
+
+                image_label = ctk.CTkLabel(
+                    card, image=self.image_cache[full_image_path], text="")
+                image_label.pack(fill="both", expand=True, padx=5, pady=(5, 0))
+            except Exception as e:
+                # If image loading fails, show placeholder
+                placeholder = ctk.CTkLabel(card, text="🍜", font=("Arial", 40))
+                placeholder.pack(fill="both", expand=True, padx=5, pady=(5, 0))
+        else:
+            # Show placeholder if image doesn't exist
+            placeholder = ctk.CTkLabel(
+                card, text="🍜", font=("Arial", 40), fg_color="gray20")
+            placeholder.pack(fill="both", expand=True, padx=5, pady=(5, 0))
+
         name_label = ctk.CTkLabel(
-            card, text=item["Name"], font=("Arial", 16, "bold"), anchor="w"
+            card, text=item["Name"], font=("Arial", 13, "bold"), anchor="w", wraplength=250
         )
-        name_label.pack(fill="x", padx=15, pady=(15, 2))
+        name_label.pack(fill="x", padx=10, pady=(8, 2))
 
         price_label = ctk.CTkLabel(
             card,
             text=f"RM{item['Price']:.2f}",
-            font=("Arial", 16),
+            font=("Arial", 14),
             text_color="#408e53",
             anchor="w",
         )
-        price_label.pack(fill="x", padx=15, pady=(0, 10))
+        price_label.pack(fill="x", padx=10, pady=(0, 5))
 
         quantity_frame = ctk.CTkFrame(card, fg_color="transparent")
-        quantity_frame.pack(fill="x", padx=15, pady=(0, 10))
+        quantity_frame.pack(fill="x", padx=10, pady=(0, 8))
         quantity_frame.grid_columnconfigure(1, weight=1)
 
         quantity_var = ctk.IntVar(value=1)
@@ -163,18 +162,18 @@ class menu_module(ctk.CTkFrame):
             width=30,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            height=30,
+            height=28,
             corner_radius=6,
             command=lambda var=quantity_var: self.change_quantity(var, -1),
         )
-        decrement_btn.grid(row=0, column=0, padx=(0, 5))
+        decrement_btn.grid(row=0, column=0, padx=(0, 3))
 
         quantity_label = ctk.CTkLabel(
             quantity_frame,
             textvariable=quantity_var,
-            width=40,
+            width=35,
             anchor="center",
-            font=("Arial", 14, "bold"),
+            font=("Arial", 13, "bold"),
         )
         quantity_label.grid(row=0, column=1)
 
@@ -184,11 +183,11 @@ class menu_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             width=30,
-            height=30,
+            height=28,
             corner_radius=6,
             command=lambda var=quantity_var: self.change_quantity(var, 1),
         )
-        increment_btn.grid(row=0, column=2, padx=(5, 0))
+        increment_btn.grid(row=0, column=2, padx=(3, 0))
 
         add_btn = ctk.CTkButton(
             card,
@@ -203,7 +202,7 @@ class menu_module(ctk.CTkFrame):
             ),
         )
 
-        add_btn.pack(side="bottom", fill="x", padx=15, pady=15)
+        add_btn.pack(side="bottom", fill="x", padx=10, pady=(0, 10))
 
     def setup_menu_scroll(self):
         # Makes it Scrollable

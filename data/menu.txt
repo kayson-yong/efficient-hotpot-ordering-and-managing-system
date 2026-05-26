@@ -3,10 +3,9 @@ MB01|MB01 Mala Spicy Soup Base|19.99|menu_images/soup_mala.png
 MB02|MB02 Tomato Soup Base|19.99|menu_images/soup_tomato.png
 MB03|MB03 Tom Yum Soup Base|19.99|menu_images/soup_tomyum.png
 MB04|MB04 Mushroom Soup Base|19.99|menu_images/soup_mushroom.png
-MB05|MB05 Sichuan Pickled Soup Base|19.99|menu_images/soup_sichuan.png
-MB06|MB06 Bak Kut Teh Soup Base|19.99|menu_images/soup_bakkutteh.png
-MB07|MB07 Milk Tea Base|19.99|menu_images/soup_milktea.png
-MB08|MB08 Water Soup Base|0.99|menu_images/soup_water.png
+MB05|MB06 Bak Kut Teh Soup Base|19.99|menu_images/soup_bakkutteh.png
+MB06|MB07 Milk Tea Base|19.99|menu_images/soup_milktea.png
+MB07|MB08 Water Soup Base|0.99|menu_images/soup_water.png
 
 [Pork Meat]
 MP01|MP01 Pork Belly|19.99|menu_images/pork_belly.png

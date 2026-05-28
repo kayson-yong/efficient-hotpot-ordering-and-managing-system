@@ -214,21 +214,21 @@ class reservation_module(ctk.CTkFrame):
 # To allow employees to clock-in and clock-out
 
 
-class clockin_clockout_module(ctk.CTkFrame):
+class my_wallet_module(ctk.CTkFrame):
     def __init__(self, reservation, username):
         super().__init__(reservation)
 
-        self.clockin_clockout = reservation
+        self.my_wallet = my_wallet
         self.username = username
 
-        self.clockin_clockout_module(username)
+        self.my_wallet_module(username)
 
     # Clear all widgets in current frame
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
 
-    def clockin_clockout_module(self, username):
+    def my_wallet_module(self, username):
         self.clear_frame()
 
         self.grid_columnconfigure(0, weight=1)
@@ -255,3 +255,7 @@ class clockin_clockout_module(ctk.CTkFrame):
         # image=self.background_image, text="", master=self)
         # self.background_image_label.grid(
         # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+
+        self.title_label = ctk.CTkLabel(self, text="My Wallet")
+        self.title_label.grid(
+            row=1, column=1, columnspan=6, pady=(40, 30), padx=20)

@@ -319,6 +319,17 @@ class menu_module(ctk.CTkFrame):
 
         clear_cart_btn.pack(pady=10)
 
+        self.pay_cart_btn = ctk.CTkButton(
+            self.checkout_page,
+            text="Pay Now",
+            font=("Arial", 20, "bold"),
+            fg_color="#2d8aff",
+            hover_color="#3b95ff",
+            command=self.pay_cart,
+        )
+
+        self.pay_cart_btn.pack(pady=10)
+
     def show_menu_page(self):
         # Back to menu from checkout page
         self.checkout_page.grid_forget()
@@ -380,6 +391,32 @@ class menu_module(ctk.CTkFrame):
         self.update_cart_summary()
         self.refresh_checkout_items()
 
+    def pay_cart(self):
+        if not self.cart_items:
+            messagebox.showwarning(
+                "Cart is Empty",
+                "Your cart is empty. Add items before paying."
+            )
+            return
+
+        total_price = sum(
+            item["Price"] * item["Quantity"] for item in self.cart_items.values()
+        )
+
+        confirm = messagebox.askyesno(
+            "Confirm Payment",
+            f"Total amount due is RM{total_price:.2f}. Proceed to pay?"
+        )
+        if not confirm:
+            return
+
+        messagebox.showinfo(
+            "Payment Successful",
+            f"Payment of RM{total_price:.2f} completed. Thank you for your order!"
+        )
+
+        self.clear_cart()
+
     def update_cart_summary(self):
         total_items = sum(item["Quantity"]
                           for item in self.cart_items.values())
@@ -395,15 +432,17 @@ class menu_module(ctk.CTkFrame):
             widget.destroy()
 
         if not self.cart_items:
-            messagebox.showwarning(
-                "Cart is Empty",
-                "Your cart is empty!"
+            self.checkout_status_label.configure(
+                text="Your cart is empty!", font=("Arial", 30, "bold")
             )
+            self.total_label.configure(text="Total: RM0.00")
+            self.pay_cart_btn.configure(state="disabled")
             return
 
         self.checkout_status_label.configure(
             text="Your Cart", font=("Arial", 30, "bold")
         )
+        self.pay_cart_btn.configure(state="normal")
 
         for row, (item_id, item) in enumerate(self.cart_items.items()):
             item_row = ctk.CTkFrame(

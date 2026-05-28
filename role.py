@@ -251,8 +251,39 @@ class employee_module(ctk.CTkFrame):
         )
         logout_button.grid(row=5, column=2, pady=5)
 
+        def clockin_clockout_module(self, username):
+            self.clear_frame()
+
+            self.grid_columnconfigure(0, weight=1)
+            self.grid_columnconfigure(1, weight=0)
+            self.grid_columnconfigure(2, weight=0)
+            self.grid_columnconfigure(3, weight=0)
+            self.grid_columnconfigure(4, weight=0)
+            self.grid_columnconfigure(5, weight=0)
+            self.grid_columnconfigure(6, weight=0)
+            self.grid_columnconfigure(7, weight=1)
+
+            self.grid_rowconfigure(0, weight=1)
+            self.grid_rowconfigure(1, weight=0)
+            self.grid_rowconfigure(2, weight=0)
+            self.grid_rowconfigure(3, weight=0)
+            self.grid_rowconfigure(4, weight=0)
+            self.grid_rowconfigure(5, weight=0)
+            self.grid_rowconfigure(6, weight=0)
+            self.grid_rowconfigure(7, weight=1)
+
+            # self.background_image = ctk.CTkImage(Image.open(
+            # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+            # self.background_image_label = ctk.CTkLabel(
+            # image=self.background_image, text="", master=self)
+            # self.background_image_label.grid(
+            # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+
+            # START CODE HERE
 
 # Manager module
+
+
 class manager_module(ctk.CTkFrame):
     def __init__(self, manager, username):
         super().__init__(manager)
@@ -381,3 +412,63 @@ class manager_module(ctk.CTkFrame):
             command=self.manager.show_auth_page
         )
         logout_button.grid(row=5, column=2, pady=5)
+
+        def review_feedback_module(self, username):
+            self.clear_frame()
+
+            self.grid_columnconfigure(0, weight=1)
+            self.grid_columnconfigure(1, weight=0)
+            self.grid_columnconfigure(2, weight=0)
+            self.grid_columnconfigure(3, weight=0)
+            self.grid_columnconfigure(4, weight=0)
+            self.grid_columnconfigure(5, weight=0)
+            self.grid_columnconfigure(6, weight=0)
+            self.grid_columnconfigure(7, weight=1)
+
+            self.grid_rowconfigure(0, weight=1)
+            self.grid_rowconfigure(1, weight=0)
+            self.grid_rowconfigure(2, weight=0)
+            self.grid_rowconfigure(3, weight=0)
+            self.grid_rowconfigure(4, weight=0)
+            self.grid_rowconfigure(5, weight=0)
+            self.grid_rowconfigure(6, weight=0)
+            self.grid_rowconfigure(7, weight=1)
+
+            # self.background_image = ctk.CTkImage(Image.open(
+            # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+            # self.background_image_label = ctk.CTkLabel(
+            # image=self.background_image, text="", master=self)
+            # self.background_image_label.grid(
+            # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+
+            # START CODE HERE
+
+        def check_income_module(self, username):
+            self.clear_frame()
+
+            self.grid_columnconfigure(0, weight=1)
+            self.grid_columnconfigure(1, weight=0)
+            self.grid_columnconfigure(2, weight=0)
+            self.grid_columnconfigure(3, weight=0)
+            self.grid_columnconfigure(4, weight=0)
+            self.grid_columnconfigure(5, weight=0)
+            self.grid_columnconfigure(6, weight=0)
+            self.grid_columnconfigure(7, weight=1)
+
+            self.grid_rowconfigure(0, weight=1)
+            self.grid_rowconfigure(1, weight=0)
+            self.grid_rowconfigure(2, weight=0)
+            self.grid_rowconfigure(3, weight=0)
+            self.grid_rowconfigure(4, weight=0)
+            self.grid_rowconfigure(5, weight=0)
+            self.grid_rowconfigure(6, weight=0)
+            self.grid_rowconfigure(7, weight=1)
+
+            # self.background_image = ctk.CTkImage(Image.open(
+            # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+            # self.background_image_label = ctk.CTkLabel(
+            # image=self.background_image, text="", master=self)
+            # self.background_image_label.grid(
+            # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+
+            # START CODE HERE

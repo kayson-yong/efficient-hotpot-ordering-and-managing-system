@@ -219,6 +219,8 @@ class employee_module(ctk.CTkFrame):
             text="Take-away/Delivery",
             width=220,
             height=45,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=lambda: self.employee.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
@@ -228,6 +230,8 @@ class employee_module(ctk.CTkFrame):
             text="My Wallet",
             width=220,
             height=45,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             # command=
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
@@ -237,6 +241,8 @@ class employee_module(ctk.CTkFrame):
             text="Clock-in/Clock-out",
             width=220,
             height=45,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             # command=
         )
         clockin_clockout_button.grid(row=2, column=5, padx=40, pady=(0, 40))
@@ -348,7 +354,8 @@ class manager_module(ctk.CTkFrame):
             text="Dine-in",
             width=220,
             height=45,
-
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=lambda: self.manager.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
@@ -358,7 +365,8 @@ class manager_module(ctk.CTkFrame):
             text="Make a Reservation",
             width=220,
             height=45,
-
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=lambda: self.manager.show_reservation_page(self.username)
         )
         reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
@@ -368,7 +376,8 @@ class manager_module(ctk.CTkFrame):
             text="Take-away/Delivery",
             width=220,
             height=45,
-
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             command=lambda: self.manager.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
@@ -378,7 +387,8 @@ class manager_module(ctk.CTkFrame):
             text="My Wallet",
             width=220,
             height=45,
-
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             # command=
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
@@ -388,7 +398,8 @@ class manager_module(ctk.CTkFrame):
             text="Review Customer Feedback",
             width=220,
             height=45,
-
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             # command=
         )
         review_feedback_button.grid(row=2, column=5, padx=40, pady=(0, 40))
@@ -398,7 +409,8 @@ class manager_module(ctk.CTkFrame):
             text="Check Income",
             width=220,
             height=45,
-
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
             # command=
         )
         check_income_button.grid(row=2, column=6, padx=40, pady=(0, 40))

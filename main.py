@@ -1,15 +1,11 @@
 # Efficient Hotpot Ordering and Managing System
 # Main module
 import customtkinter as ctk
-import tkinter
-
-from tkcalendar import DateEntry
-from datetime import datetime
 
 from auth import auth_module
 from role import customer_module, employee_module, manager_module
-from menu import *
-from others import *
+from menu import menu_module
+from others import reservation_module
 
 
 # Dragon King Palace Launcher

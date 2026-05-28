@@ -1,6 +1,13 @@
 import customtkinter as ctk
+from tkinter import messagebox
 from tkcalendar import DateEntry
 from datetime import datetime
+
+
+import customtkinter as ctk
+from tkcalendar import DateEntry
+from datetime import datetime
+import os
 
 
 class reservation_module(ctk.CTkFrame):
@@ -17,85 +24,137 @@ class reservation_module(ctk.CTkFrame):
         for widget in self.winfo_children():
             widget.destroy()
 
+    def get_user_role(self, username):
+        users_file = os.path.join(
+            os.path.dirname(__file__), "data", "users.txt")
+        try:
+            with open(users_file, "r", encoding="utf-8") as file:
+                for line in file:
+                    line = line.strip()
+                    if not line or line.startswith("username,"):
+                        continue
+                    parts = [part.strip() for part in line.split(",")]
+                    if len(parts) >= 3 and parts[0] == username:
+                        return parts[2]
+        except FileNotFoundError:
+            pass
+        return "customer"
+
+    def return_to_main_menu(self):
+        role = self.get_user_role(self.username)
+        if role == "employee":
+            self.reservation.show_employee_page(self.username)
+        elif role == "manager":
+            self.reservation.show_manager_page(self.username)
+        else:
+            self.reservation.show_customer_page(self.username)
+
     def reservation_module(self, username):
         self.clear_frame()
 
-        # self.grid_columnconfigure(0, weight=1)
-        # self.grid_columnconfigure(1, weight=0)
-        # self.grid_columnconfigure(2, weight=1)
-
-        # self.grid_rowconfigure(0, weight=1)
-        # self.grid_rowconfigure(1, weight=0)
-        # self.grid_rowconfigure(2, weight=0)
-        # self.grid_rowconfigure(3, weight=0)
-        # self.grid_rowconfigure(4, weight=0)
-        # self.grid_rowconfigure(5, weight=1)
-
-        # self.background_image = ctk.CTkImage(Image.open(
-        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-        # self.background_image_label = ctk.CTkLabel(
-        # image=self.background_image, text="", master=self)
-        # self.background_image_label.grid(
-        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
-
         self.grid_columnconfigure((0, 1), weight=1, pad=10)
+        self.grid_rowconfigure(0, weight=0)
+        self.grid_rowconfigure(9, weight=1)
 
-        self.title_label = ctk.CTkLabel(self, text="Reservation Form")
+        self.title_label = ctk.CTkLabel(
+            self,
+            text="Reservation Form",
+            font=("Arial", 40, "bold"),
+            text_color="#FFB81C",
+        )
         self.title_label.grid(
-            row=0, column=0, columnspan=2, pady=(40, 30), padx=20)
+            row=0, column=0, columnspan=2, pady=(24, 12), padx=20)
 
-        def create_entry_pair(self, text, placeholder, width=300):
-            label = ctk.CTkLabel(self, text=text, anchor="w")
+        self.status_label = ctk.CTkLabel(
+            self,
+            text="Reserve your table and we will confirm your booking soon.",
+            font=("Arial", 18),
+            text_color="#FFB81C",
+        )
+        self.status_label.grid(row=1, column=0, columnspan=2, pady=(0, 12))
+
+        def create_entry_pair(text, placeholder, width=320):
+            label = ctk.CTkLabel(self, text=text, anchor="w",
+                                 font=("Arial", 18, "bold"))
             entry = ctk.CTkEntry(
                 self,
                 placeholder_text=placeholder,
                 width=width,
-                height=35,
-                corner_radius=5,
-                border_color="#CED4DA",
-                text_color="#212529",
+                height=36,
+                corner_radius=8,
+                border_color="#AA381E",
+                fg_color="#2b2b2b",
+                text_color="white",
             )
             return label, entry
 
-        self.email_label, self.email_entry = create_entry_pair(
-            self, "Email", "e.g., example@email.com", width=300
+        self.first_name_label, self.first_name_entry = create_entry_pair(
+            "First Name", "e.g., Alex"
         )
-        self.email_label.grid(row=3, column=0, padx=(
-            40, 20), pady=(10, 5), sticky="w")
-        self.email_entry.grid(row=4, column=0, padx=(40, 20), pady=(0, 15))
+        self.first_name_label.grid(
+            row=2, column=0, padx=(40, 8), pady=(6, 2), sticky="w")
+        self.first_name_entry.grid(
+            row=3, column=0, padx=(40, 8), pady=(0, 6), sticky="ew")
+
+        self.last_name_label, self.last_name_entry = create_entry_pair(
+            "Last Name", "e.g., Tan"
+        )
+        self.last_name_label.grid(
+            row=2, column=1, padx=(8, 40), pady=(6, 2), sticky="w")
+        self.last_name_entry.grid(row=3, column=1, padx=(
+            8, 40), pady=(0, 6), sticky="ew")
+
+        self.email_label, self.email_entry = create_entry_pair(
+            "Email", "e.g., example@email.com"
+        )
+        self.email_label.grid(row=4, column=0, padx=(
+            40, 8), pady=(6, 2), sticky="w")
+        self.email_entry.grid(row=5, column=0, padx=(
+            40, 8), pady=(0, 6), sticky="ew")
 
         self.phone_label, self.phone_entry = create_entry_pair(
-            self, "Phone", "e.g., 012-3456789", width=300
+            "Phone", "e.g., 012-3456789"
         )
-        self.phone_label.grid(row=3, column=1, padx=(
-            20, 40), pady=(10, 5), sticky="w")
-        self.phone_entry.grid(row=4, column=1, padx=(20, 40), pady=(0, 15))
+        self.phone_label.grid(row=4, column=1, padx=(
+            8, 40), pady=(6, 2), sticky="w")
+        self.phone_entry.grid(row=5, column=1, padx=(
+            8, 40), pady=(0, 6), sticky="ew")
 
         self.date_label = ctk.CTkLabel(
-            self, text="Reservation Date", anchor="w")
-        self.date_label.grid(row=5, column=0, padx=(
-            40, 20), pady=(10, 5), sticky="w")
+            self,
+            text="Reservation Date",
+            anchor="w",
+            font=("Arial", 18, "bold"),
+        )
+        self.date_label.grid(row=6, column=0, padx=(
+            40, 8), pady=(8, 2), sticky="w")
 
-        # Wrapping tkcalendar DateEntry within a CTkFrame to maintain visual styling
         self.date_frame = ctk.CTkFrame(self, fg_color="transparent")
-        self.date_frame.grid(row=6, column=0, padx=(
-            40, 20), pady=(0, 15), sticky="w")
+        self.date_frame.grid(row=7, column=0, padx=(
+            40, 8), pady=(0, 6), sticky="w")
+        self.date_frame.grid_columnconfigure(0, weight=1)
 
         self.date_entry = DateEntry(
             self.date_frame,
-            width=28,  # Standard DateEntry width
+            width=38,
             foreground="white",
+            background="#AA381E",
+            selectbackground="#AA381E",
+            selectforeground="white",
             date_pattern="mm/dd/yyyy",
-            mindate=datetime.now().date(),  # Prevent past dates
+            mindate=datetime.now().date(),
         )
-        self.date_entry.pack()
+        self.date_entry.pack(fill="x", expand=True)
 
         self.time_label = ctk.CTkLabel(
-            self, text="Reservation Time", anchor="w")
-        self.time_label.grid(row=5, column=1, padx=(
-            20, 40), pady=(10, 5), sticky="w")
+            self,
+            text="Reservation Time",
+            anchor="w",
+            font=("Arial", 18, "bold"),
+        )
+        self.time_label.grid(row=6, column=1, padx=(
+            8, 40), pady=(6, 2), sticky="w")
 
-        # OptionMenu for specific time slots
         time_options = [
             "10:00 AM",
             "10:30 AM",
@@ -118,69 +177,98 @@ class reservation_module(ctk.CTkFrame):
             "07:00 PM",
             "07:30 PM",
             "08:00 PM",
-            "8:30 PM",
+            "08:30 PM",
             "09:00 PM",
         ]
         self.time_menu = ctk.CTkOptionMenu(
             self,
             values=time_options,
-            width=300,
-            height=35,
-            corner_radius=5,
-            text_color="#212529",
+            width=320,
+            height=36,
+            corner_radius=8,
+            fg_color="#408e53",
+            button_color="#1b572a",
+            button_hover_color="#FFB81C",
+            text_color="white",
         )
-        self.time_menu.grid(row=6, column=1, padx=(20, 40), pady=(0, 15))
+        self.time_menu.grid(row=7, column=1, padx=(8, 40),
+                            pady=(0, 6), sticky="ew")
         self.time_menu.set("Select a time slot")
 
-        # --- ROW 4: PERSON COUNT (Typed Custom Entry field) ---
-        self.person_label = ctk.CTkLabel(self, text="Pax", anchor="w")
-        self.person_label.grid(row=7, column=0, padx=40,
-                               pady=(15, 5), sticky="w")
-
-        self.person_entry = ctk.CTkEntry(
+        self.person_label = ctk.CTkLabel(
             self,
-            placeholder_text="e.g., 2",
-            width=300,
-            height=35,
-            corner_radius=5,
-            border_color="#CED4DA",
-            text_color="#212529",
+            text="Pax",
+            anchor="w",
+            font=("Arial", 18, "bold"),
         )
-        self.person_entry.grid(row=8, column=0, padx=40,
-                               pady=(0, 15), sticky="w")
+        self.person_label.grid(row=8, column=0, padx=(
+            40, 8), pady=(2, 0), sticky="w")
 
-        # --- ROW 5: NOTES (Full width) ---
-        self.notes_label = ctk.CTkLabel(self, text="Special Notes", anchor="w")
+        person_options = [str(count) for count in range(1, 13)]
+        self.person_menu = ctk.CTkOptionMenu(
+            self,
+            values=person_options,
+            width=320,
+            height=36,
+            corner_radius=8,
+            fg_color="#408e53",
+            button_color="#1b572a",
+            button_hover_color="#FFB81C",
+            text_color="white",
+        )
+        self.person_menu.grid(row=9, column=0, padx=(
+            40, 8), pady=(0, 0), sticky="ew")
+        self.person_menu.set("Select count")
+
+        self.notes_label = ctk.CTkLabel(
+            self,
+            text="Special Notes",
+            anchor="w",
+            font=("Arial", 18, "bold"),
+        )
         self.notes_label.grid(
-            row=9, column=0, columnspan=2, padx=40, pady=(15, 5), sticky="w"
+            row=8, column=1, padx=(8, 40), pady=(10, 2), sticky="w"
         )
 
         self.notes_text = ctk.CTkTextbox(
             self,
-            width=620,
-            height=100,
-            corner_radius=5,
-            border_color="#CED4DA",
-            text_color="#212529",
-        )
-        self.notes_text.grid(
-            row=10, column=0, columnspan=2, padx=40, pady=(0, 20))
-
-        # --- ROW 6: SUBMIT BUTTON (Full width, green) ---
-        self.submit_btn = ctk.CTkButton(
-            self,
-            text="SUBMIT",
-            command=self.validate_and_submit,
-            height=50,
-            width=200,
-            corner_radius=25,
+            width=320,
+            height=120,
+            corner_radius=8,
+            border_color="#AA381E",
+            fg_color="#2b2b2b",
             text_color="white",
         )
-        self.submit_btn.grid(row=11, column=0, columnspan=2, pady=(20, 30))
+        self.notes_text.configure(state="normal")
+        self.notes_text.grid(
+            row=9, column=1, padx=(8, 40), pady=(0, 6), sticky="nsew"
+        )
 
-    # Placeholder function for processing the form data
+        self.submit_btn = ctk.CTkButton(
+            self,
+            text="SUBMIT RESERVATION",
+            command=self.validate_and_submit,
+            height=50,
+            width=260,
+            corner_radius=25,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            font=("Arial", 20, "bold"),
+            text_color="white",
+        )
+        self.submit_btn.grid(row=10, column=0, columnspan=2, pady=(8, 10))
+
+        self.back_btn = ctk.CTkButton(
+            self,
+            text="← Back to Menu",
+            font=("Arial", 18, "bold"),
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            command=self.return_to_main_menu,
+        )
+        self.back_btn.grid(row=11, column=0, columnspan=2, pady=(0, 16))
+
     def validate_and_submit(self):
-        # Gather data
         first_name = self.first_name_entry.get().strip()
         last_name = self.last_name_entry.get().strip()
         email = self.email_entry.get().strip()
@@ -190,72 +278,33 @@ class reservation_module(ctk.CTkFrame):
         persons = self.person_menu.get()
         notes = self.notes_text.get("1.0", "end-1c").strip()
 
-        # Basic validation checks
         errors = []
-        if not first_name or not last_name:
-            errors.append("Full Name is required.")
+        if not first_name:
+            errors.append("First name is required.")
+        if not last_name:
+            errors.append("Last name is required.")
         if not email or "@" not in email:
-            errors.append("Valid Email is required.")
+            errors.append("A valid email is required.")
         if not phone:
             errors.append("Phone number is required.")
         if time == "Select a time slot":
-            errors.append("Please select a time.")
+            errors.append("Please select a reservation time.")
         if persons == "Select count":
-            errors.append("Please select a person count.")
+            errors.append("Please select the number of guests.")
 
         if errors:
-            # Display errors professionally (a status label or popup would go here)
-            print("Validation Errors:\n" + "\n".join(errors))
-        else:
-            # All checks passed! Proceed to booking logic
-            success_msg = f"--- Reservation Request Confirmed! ---\n\nName: {first_name} {last_name}\nEmail: {email}\nPhone: {phone}\nDate: {date} at {time}\nGuests: {persons}\nNotes: {notes if notes else 'None'}"
-            print(success_msg)
+            self.status_label.configure(
+                text="Please fix the following: " + " ".join(errors),
+                text_color="#FFB81C",
+            )
+            return
 
-# To allow employees to clock-in and clock-out
-
-
-class my_wallet_module(ctk.CTkFrame):
-    def __init__(self, reservation, username):
-        super().__init__(reservation)
-
-        self.my_wallet = my_wallet
-        self.username = username
-
-        self.my_wallet_module(username)
-
-    # Clear all widgets in current frame
-    def clear_frame(self):
-        for widget in self.winfo_children():
-            widget.destroy()
-
-    def my_wallet_module(self, username):
-        self.clear_frame()
-
-        self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=0)
-        self.grid_columnconfigure(3, weight=0)
-        self.grid_columnconfigure(4, weight=0)
-        self.grid_columnconfigure(5, weight=0)
-        self.grid_columnconfigure(6, weight=0)
-        self.grid_columnconfigure(7, weight=1)
-
-        self.grid_rowconfigure(0, weight=1)
-        self.grid_rowconfigure(1, weight=0)
-        self.grid_rowconfigure(2, weight=0)
-        self.grid_rowconfigure(3, weight=0)
-        self.grid_rowconfigure(4, weight=0)
-        self.grid_rowconfigure(5, weight=0)
-        self.grid_rowconfigure(6, weight=0)
-        self.grid_rowconfigure(7, weight=1)
-
-        # self.background_image = ctk.CTkImage(Image.open(
-        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-        # self.background_image_label = ctk.CTkLabel(
-        # image=self.background_image, text="", master=self)
-        # self.background_image_label.grid(
-        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
-
-        self.title_label = ctk.CTkLabel(self, text="My Wallet")
-        self.title_label.grid(
-            row=1, column=1, columnspan=6, pady=(40, 30), padx=20)
+        success_message = (
+            f"Reservation confirmed for {first_name} {last_name} on {date} at {time} "
+            f"for {persons} guests."
+        )
+        self.status_label.configure(
+            text=success_message,
+            text_color="#FFB81C",
+        )
+        self.notes_text.delete("1.0", "end")

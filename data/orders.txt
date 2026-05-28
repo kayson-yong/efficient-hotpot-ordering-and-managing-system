@@ -1,1 +1,3 @@
 order_id,username,order_type,items,total,payment_method,date,time,status
+ORD20260528222859760146,Guest,Dine-in,MB01 Mala Spicy Soup Base x1,19.99,Cash,2026-05-28,22:28:59,PAID
+ORD20260528223416370493,Guest,Dine-in,MB01 Mala Spicy Soup Base x3,59.97,Cash,2026-05-28,22:34:16,PAID

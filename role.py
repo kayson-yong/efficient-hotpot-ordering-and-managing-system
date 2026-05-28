@@ -1,5 +1,6 @@
 import customtkinter as ctk
 import tkinter
+import os
 
 from auth import auth_module
 
@@ -257,35 +258,6 @@ class employee_module(ctk.CTkFrame):
         )
         logout_button.grid(row=5, column=2, pady=5)
 
-        def clockin_clockout_module(self, username):
-            self.clear_frame()
-
-            self.grid_columnconfigure(0, weight=1)
-            self.grid_columnconfigure(1, weight=0)
-            self.grid_columnconfigure(2, weight=0)
-            self.grid_columnconfigure(3, weight=0)
-            self.grid_columnconfigure(4, weight=0)
-            self.grid_columnconfigure(5, weight=0)
-            self.grid_columnconfigure(6, weight=0)
-            self.grid_columnconfigure(7, weight=1)
-
-            self.grid_rowconfigure(0, weight=1)
-            self.grid_rowconfigure(1, weight=0)
-            self.grid_rowconfigure(2, weight=0)
-            self.grid_rowconfigure(3, weight=0)
-            self.grid_rowconfigure(4, weight=0)
-            self.grid_rowconfigure(5, weight=0)
-            self.grid_rowconfigure(6, weight=0)
-            self.grid_rowconfigure(7, weight=1)
-
-            # self.background_image = ctk.CTkImage(Image.open(
-            # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-            # self.background_image_label = ctk.CTkLabel(
-            # image=self.background_image, text="", master=self)
-            # self.background_image_label.grid(
-            # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
-
-            # START CODE HERE
 
 # Manager module
 
@@ -356,6 +328,7 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
+
             command=lambda: self.manager.show_menu_page(self.username)
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
@@ -378,6 +351,7 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
+
             command=lambda: self.manager.show_menu_page(self.username)
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
@@ -389,6 +363,7 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
+
             # command=
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
@@ -400,7 +375,7 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            # command=
+            command=lambda: self.review_feedback_module(self.username)
         )
         review_feedback_button.grid(row=2, column=5, padx=40, pady=(0, 40))
 
@@ -411,6 +386,7 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
+
             # command=
         )
         check_income_button.grid(row=2, column=6, padx=40, pady=(0, 40))
@@ -425,62 +401,191 @@ class manager_module(ctk.CTkFrame):
         )
         logout_button.grid(row=5, column=2, pady=5)
 
-        def review_feedback_module(self, username):
-            self.clear_frame()
+    def review_feedback_module(self, username):
+        self.clear_frame()
 
-            self.grid_columnconfigure(0, weight=1)
-            self.grid_columnconfigure(1, weight=0)
-            self.grid_columnconfigure(2, weight=0)
-            self.grid_columnconfigure(3, weight=0)
-            self.grid_columnconfigure(4, weight=0)
-            self.grid_columnconfigure(5, weight=0)
-            self.grid_columnconfigure(6, weight=0)
-            self.grid_columnconfigure(7, weight=1)
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=0)
+        self.grid_columnconfigure(5, weight=0)
+        self.grid_columnconfigure(6, weight=0)
+        self.grid_columnconfigure(7, weight=1)
 
-            self.grid_rowconfigure(0, weight=1)
-            self.grid_rowconfigure(1, weight=0)
-            self.grid_rowconfigure(2, weight=0)
-            self.grid_rowconfigure(3, weight=0)
-            self.grid_rowconfigure(4, weight=0)
-            self.grid_rowconfigure(5, weight=0)
-            self.grid_rowconfigure(6, weight=0)
-            self.grid_rowconfigure(7, weight=1)
+        self.grid_rowconfigure(0, weight=0)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=1)
+        self.grid_rowconfigure(3, weight=0)
 
-            # self.background_image = ctk.CTkImage(Image.open(
-            # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-            # self.background_image_label = ctk.CTkLabel(
-            # image=self.background_image, text="", master=self)
-            # self.background_image_label.grid(
-            # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+        title = ctk.CTkLabel(
+            self,
+            text="Customer Feedback",
+            font=("Arial", 32, "bold"),
+            text_color="#FFB81C",
+        )
+        title.grid(row=0, column=0, columnspan=8,
+                   padx=40, pady=(40, 10), sticky="w")
 
-            # START CODE HERE
+        subtitle = ctk.CTkLabel(
+            self,
+            text="Review all suggestions submitted by customers after payment.",
+            font=("Arial", 18),
+            text_color="#212529",
+        )
+        subtitle.grid(row=1, column=0, columnspan=8,
+                      padx=40, pady=(0, 20), sticky="w")
 
-        def check_income_module(self, username):
-            self.clear_frame()
+        scroll_frame = ctk.CTkScrollableFrame(
+            self,
+            corner_radius=12,
+            fg_color="#f5f5f5",
+        )
+        scroll_frame.grid(row=2, column=0, columnspan=8,
+                          sticky="nsew", padx=40, pady=(0, 20))
 
-            self.grid_columnconfigure(0, weight=1)
-            self.grid_columnconfigure(1, weight=0)
-            self.grid_columnconfigure(2, weight=0)
-            self.grid_columnconfigure(3, weight=0)
-            self.grid_columnconfigure(4, weight=0)
-            self.grid_columnconfigure(5, weight=0)
-            self.grid_columnconfigure(6, weight=0)
-            self.grid_columnconfigure(7, weight=1)
+        feedback_file = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "data", "feedback.txt"
+        )
 
-            self.grid_rowconfigure(0, weight=1)
-            self.grid_rowconfigure(1, weight=0)
-            self.grid_rowconfigure(2, weight=0)
-            self.grid_rowconfigure(3, weight=0)
-            self.grid_rowconfigure(4, weight=0)
-            self.grid_rowconfigure(5, weight=0)
-            self.grid_rowconfigure(6, weight=0)
-            self.grid_rowconfigure(7, weight=1)
+        if os.path.exists(feedback_file):
+            with open(feedback_file, "r", encoding="utf-8") as file:
+                lines = [line.strip()
+                         for line in file.readlines() if line.strip()]
 
-            # self.background_image = ctk.CTkImage(Image.open(
-            # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-            # self.background_image_label = ctk.CTkLabel(
-            # image=self.background_image, text="", master=self)
-            # self.background_image_label.grid(
-            # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+            if not lines:
+                no_feedback = ctk.CTkLabel(
+                    scroll_frame,
+                    text="No customer feedback has been submitted yet.",
+                    font=("Arial", 18),
+                    anchor="w",
+                )
+                no_feedback.pack(fill="x", padx=10, pady=10)
+            else:
+                if lines[0].lower().startswith("username,date,time,suggestion"):
+                    data_lines = lines[1:]
+                else:
+                    data_lines = lines
 
-            # START CODE HERE
+                if not data_lines:
+                    no_feedback = ctk.CTkLabel(
+                        scroll_frame,
+                        text="No customer feedback has been submitted yet.",
+                        font=("Arial", 18),
+                        anchor="w",
+                    )
+                    no_feedback.pack(fill="x", padx=10, pady=10)
+                else:
+                    for line in data_lines:
+                        parts = line.split(",", 3)
+                        if len(parts) < 4:
+                            continue
+
+                        username_value, date_str, time_str, suggestion = parts
+                        entry_frame = ctk.CTkFrame(
+                            scroll_frame,
+                            fg_color="white",
+                            corner_radius=12,
+                        )
+                        entry_frame.pack(fill="x", padx=10, pady=8)
+
+                        header = ctk.CTkLabel(
+                            entry_frame,
+                            text=f"{username_value} — {date_str} {time_str}",
+                            font=("Arial", 16, "bold"),
+                            anchor="w",
+                        )
+                        header.pack(fill="x", padx=12, pady=(12, 0))
+
+                        body = ctk.CTkLabel(
+                            entry_frame,
+                            text=suggestion,
+                            font=("Arial", 16),
+                            anchor="w",
+                            justify="left",
+                            wraplength=1080,
+                        )
+                        body.pack(fill="x", padx=12, pady=(8, 12))
+        else:
+            no_feedback = ctk.CTkLabel(
+                scroll_frame,
+                text="No customer feedback file found.",
+                font=("Arial", 18),
+                anchor="w",
+            )
+            no_feedback.pack(fill="x", padx=10, pady=10)
+
+        back_button = ctk.CTkButton(
+            self,
+            text="Back",
+            width=220,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            command=lambda: self.manager.show_manager_page(self.username),
+        )
+        back_button.grid(row=3, column=0, columnspan=8, pady=(0, 30))
+
+
+# Clock in and clock out module for employees
+
+
+def clockin_clockout_module(self, username):
+    self.clear_frame()
+
+    self.grid_columnconfigure(0, weight=1)
+    self.grid_columnconfigure(1, weight=0)
+    self.grid_columnconfigure(2, weight=0)
+    self.grid_columnconfigure(3, weight=0)
+    self.grid_columnconfigure(4, weight=0)
+    self.grid_columnconfigure(5, weight=0)
+    self.grid_columnconfigure(6, weight=0)
+    self.grid_columnconfigure(7, weight=1)
+
+    self.grid_rowconfigure(0, weight=1)
+    self.grid_rowconfigure(1, weight=0)
+    self.grid_rowconfigure(2, weight=0)
+    self.grid_rowconfigure(3, weight=0)
+    self.grid_rowconfigure(4, weight=0)
+    self.grid_rowconfigure(5, weight=0)
+    self.grid_rowconfigure(6, weight=0)
+    self.grid_rowconfigure(7, weight=1)
+
+    # self.background_image = ctk.CTkImage(Image.open(
+    # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+    # self.background_image_label = ctk.CTkLabel(
+    # image=self.background_image, text="", master=self)
+    # self.background_image_label.grid(
+    # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+
+    # START CODE HERE
+
+
+def check_income_module(self, username):
+    self.clear_frame()
+
+    self.grid_columnconfigure(0, weight=1)
+    self.grid_columnconfigure(1, weight=0)
+    self.grid_columnconfigure(2, weight=0)
+    self.grid_columnconfigure(3, weight=0)
+    self.grid_columnconfigure(4, weight=0)
+    self.grid_columnconfigure(5, weight=0)
+    self.grid_columnconfigure(6, weight=0)
+    self.grid_columnconfigure(7, weight=1)
+
+    self.grid_rowconfigure(0, weight=1)
+    self.grid_rowconfigure(1, weight=0)
+    self.grid_rowconfigure(2, weight=0)
+    self.grid_rowconfigure(3, weight=0)
+    self.grid_rowconfigure(4, weight=0)
+    self.grid_rowconfigure(5, weight=0)
+    self.grid_rowconfigure(6, weight=0)
+    self.grid_rowconfigure(7, weight=1)
+
+    # self.background_image = ctk.CTkImage(Image.open(
+    # "other_images/background_launch_image.jpg"), size=(1920, 1080))
+    # self.background_image_label = ctk.CTkLabel(
+    # image=self.background_image, text="", master=self)
+    # self.background_image_label.grid(
+    # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+
+    # START CODE HERE

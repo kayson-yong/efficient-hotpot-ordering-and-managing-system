@@ -222,11 +222,13 @@ class auth_module(ctk.CTkFrame):
                     line = line.strip()
 
                     if line != "":
-                        username, password, role, points = line.split(",")
+                        username, password, role, wallet, points = line.split(
+                            ",")
                         users.append({
                             "username": username,
                             "password": password,
                             "role": role,
+                            "wallet": wallet,
                             "points": points
                         })
 
@@ -317,7 +319,7 @@ class auth_module(ctk.CTkFrame):
                 return
 
         with open(users_data_file, "a") as user_file:
-            user_file.write(f"{username},{password},customer,0\n")
+            user_file.write(f"{username},{password},customer,0,0\n")
 
         messagebox.showinfo("Success", "Account registered successfully!")
         self.login_page()

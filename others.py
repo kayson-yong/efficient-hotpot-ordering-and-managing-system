@@ -122,13 +122,15 @@ class reservation_module(ctk.CTkFrame):
             anchor="w",
             font=("Arial", 18, "bold"),
         )
-        self.date_label.grid(row=6, column=0, padx=(
+        self.date_label.grid(row=8, column=0, padx=(
             40, 8), pady=(8, 2), sticky="w")
 
         self.date_frame = ctk.CTkFrame(self, fg_color="transparent")
-        self.date_frame.grid(row=7, column=0, padx=(
-            40, 8), pady=(0, 6), sticky="w")
+
+        self.date_frame.grid(row=8, column=0, padx=(
+            40, 8), pady=(60, 6), sticky="w")
         self.date_frame.grid_columnconfigure(0, weight=1)
+
 
         self.date_entry = DateEntry(
             self.date_frame,
@@ -139,6 +141,7 @@ class reservation_module(ctk.CTkFrame):
             selectforeground="white",
             date_pattern="mm/dd/yyyy",
             mindate=datetime.now().date(),
+            font=("Arial",16)
         )
         self.date_entry.pack(fill="x", expand=True)
 
@@ -197,8 +200,8 @@ class reservation_module(ctk.CTkFrame):
             anchor="w",
             font=("Arial", 18, "bold"),
         )
-        self.person_label.grid(row=8, column=0, padx=(
-            40, 8), pady=(0, 5), sticky="w")
+        self.person_label.grid(row=6, column=0, padx=(
+            40, 8), pady=(0, 0), sticky="w")
 
         person_options = [str(count) for count in range(1, 13)]
         self.person_menu = ctk.CTkOptionMenu(
@@ -212,8 +215,8 @@ class reservation_module(ctk.CTkFrame):
             button_hover_color="#FFB81C",
             text_color="white",
         )
-        self.person_menu.grid(row=8, column=0, padx=(
-            40, 8), pady=(60, 0), sticky="w")
+        self.person_menu.grid(row=7, column=0, padx=(
+            40, 8), pady=(0, 0), sticky="w")
         self.person_menu.set("Select count")
 
         self.notes_label = ctk.CTkLabel(

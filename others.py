@@ -57,7 +57,7 @@ class reservation_module(ctk.CTkFrame):
             text="Reservation Form",
             font=("Arial", 40, "bold"),
             text_color="#FFB81C")
-        
+
         self.title_label.grid(
             row=0, column=0, columnspan=2, pady=(24, 12), padx=20)
 
@@ -66,7 +66,7 @@ class reservation_module(ctk.CTkFrame):
             text="Reserve your table and we will confirm your booking soon.",
             font=("Arial", 18),
             text_color="#FFB81C")
-        
+
         self.status_label.grid(row=1, column=0, columnspan=2, pady=(0, 12))
 
         def create_entry_pair(text, placeholder, width=320):
@@ -81,12 +81,12 @@ class reservation_module(ctk.CTkFrame):
                 border_color="#AA381E",
                 fg_color="#2b2b2b",
                 text_color="white")
-            
+
             return label, entry
 
         self.first_name_label, self.first_name_entry = create_entry_pair(
             "First Name", "e.g., Alex")
-        
+
         self.first_name_label.grid(
             row=2, column=0, padx=(40, 8), pady=(6, 2), sticky="w")
         self.first_name_entry.grid(
@@ -94,7 +94,7 @@ class reservation_module(ctk.CTkFrame):
 
         self.last_name_label, self.last_name_entry = create_entry_pair(
             "Last Name", "e.g., Tan")
-        
+
         self.last_name_label.grid(
             row=2, column=1, padx=(8, 40), pady=(6, 2), sticky="w")
         self.last_name_entry.grid(row=3, column=1, padx=(
@@ -102,7 +102,7 @@ class reservation_module(ctk.CTkFrame):
 
         self.email_label, self.email_entry = create_entry_pair(
             "Email", "e.g., example@email.com")
-        
+
         self.email_label.grid(row=4, column=0, padx=(
             40, 8), pady=(6, 2), sticky="w")
         self.email_entry.grid(row=5, column=0, padx=(
@@ -110,7 +110,7 @@ class reservation_module(ctk.CTkFrame):
 
         self.phone_label, self.phone_entry = create_entry_pair(
             "Phone", "e.g., 012-3456789")
-        
+
         self.phone_label.grid(row=4, column=1, padx=(
             8, 40), pady=(6, 2), sticky="w")
         self.phone_entry.grid(row=5, column=1, padx=(
@@ -121,7 +121,7 @@ class reservation_module(ctk.CTkFrame):
             text="Reservation Date",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         self.date_label.grid(row=8, column=0, padx=(
             40, 8), pady=(8, 2), sticky="w")
 
@@ -140,13 +140,8 @@ class reservation_module(ctk.CTkFrame):
             selectforeground="white",
             date_pattern="mm/dd/yyyy",
             mindate=datetime.now().date(),
-<<<<<<< HEAD
-            font=("Arial",16))
-        
-=======
-            font=("Arial", 16)
-        )
->>>>>>> 86133e1ddc7c915c65ceef6adf4bd836c0eb672c
+            font=("Arial", 16))
+
         self.date_entry.pack(fill="x", expand=True)
 
         self.time_label = ctk.CTkLabel(
@@ -154,7 +149,7 @@ class reservation_module(ctk.CTkFrame):
             text="Reservation Time",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         self.time_label.grid(row=6, column=1, padx=(
             8, 40), pady=(6, 2), sticky="w")
 
@@ -193,7 +188,7 @@ class reservation_module(ctk.CTkFrame):
             button_color="#AA381E",
             button_hover_color="#FFB81C",
             text_color="white")
-        
+
         self.time_menu.grid(row=7, column=1, padx=(8, 40),
                             pady=(0, 6), sticky="ew")
         self.time_menu.set("Select a time slot")
@@ -203,7 +198,7 @@ class reservation_module(ctk.CTkFrame):
             text="Pax",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         self.person_label.grid(row=6, column=0, padx=(
             40, 8), pady=(0, 0), sticky="w")
 
@@ -218,7 +213,7 @@ class reservation_module(ctk.CTkFrame):
             button_color="#AA381E",
             button_hover_color="#FFB81C",
             text_color="white")
-        
+
         self.person_menu.grid(row=7, column=0, padx=(
             40, 8), pady=(0, 0), sticky="w")
         self.person_menu.set("Select count")
@@ -228,10 +223,9 @@ class reservation_module(ctk.CTkFrame):
             text="Special Notes",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         self.notes_label.grid(
             row=8, column=1, padx=(8, 40), pady=(5, 2), sticky="w")
-        
 
         self.notes_text = ctk.CTkTextbox(
             self,
@@ -241,11 +235,10 @@ class reservation_module(ctk.CTkFrame):
             border_color="#AA381E",
             fg_color="#ffffff",
             text_color="black")
-        
+
         self.notes_text.configure(state="normal")
         self.notes_text.grid(
             row=9, column=1, padx=(8, 40), pady=(0, 6), sticky="nw")
-        
 
         self.submit_btn = ctk.CTkButton(
             self,
@@ -258,7 +251,7 @@ class reservation_module(ctk.CTkFrame):
             hover_color="#FFB81C",
             font=("Arial", 20, "bold"),
             text_color="white")
-        
+
         self.submit_btn.grid(row=9, column=0, columnspan=2, pady=(8, 10))
 
         self.back_btn = ctk.CTkButton(
@@ -268,7 +261,7 @@ class reservation_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=self.return_to_main_menu)
-        
+
         self.back_btn.grid(row=9, column=0, columnspan=2, pady=(160, 16))
 
     def validate_and_submit(self):
@@ -299,17 +292,17 @@ class reservation_module(ctk.CTkFrame):
             self.status_label.configure(
                 text="Please fix the following: " + " ".join(errors),
                 text_color="#FFB81C")
-            
+
             return
 
         success_message = (
             f"Reservation confirmed for {first_name} {last_name} on {date} at {time} "
             f"for {persons} guests.")
-        
+
         self.status_label.configure(
             text=success_message,
             text_color="#FFB81C")
-        
+
         self.notes_text.delete("1.0", "end")
 
 
@@ -367,13 +360,13 @@ def clockin_clockout_module(self, username):
         text="Attendance",
         font=("Arial", 32, "bold"),
         text_color="#FFB81C")
-    
+
     title.grid(row=0, column=0, columnspan=8,
                padx=40, pady=(40, 10), sticky="w")
 
     attendance_file = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "data", "attendance.txt")
-    
+
     os.makedirs(os.path.dirname(attendance_file), exist_ok=True)
 
     if not os.path.exists(attendance_file):
@@ -428,20 +421,20 @@ def clockin_clockout_module(self, username):
                 text="No attendance records yet.",
                 font=("Arial", 18),
                 anchor="w")
-            
+
             no_record_label.pack(fill="x", padx=10, pady=10)
             return
 
         for record in reversed(records[-10:]):
             line_text = (
                 f"{record['date']}  |  In: {record['clock_in']}  |  Out: {record['clock_out'] or '---'}")
-            
+
             record_label = ctk.CTkLabel(
                 history_frame,
                 text=line_text,
                 font=("Arial", 16),
                 anchor="w")
-            
+
             record_label.pack(fill="x", padx=10, pady=6)
 
     def refresh_status():
@@ -454,14 +447,14 @@ def clockin_clockout_module(self, username):
                 f"Date: {open_record['date']}\n"
                 f"Clock in: {open_record['clock_in']}\n"
                 f"Clock out: not recorded yet")
-            
+
         elif latest_record:
             status_text = (
                 f"Status: CLOCKED OUT\n"
                 f"Date: {latest_record['date']}\n"
                 f"Clock in: {latest_record['clock_in']}\n"
                 f"Clock out: {latest_record['clock_out'] or '---'}")
-            
+
         else:
             status_text = "Status: No attendance records found for you."
 
@@ -473,7 +466,7 @@ def clockin_clockout_module(self, username):
             messagebox.showwarning(
                 "Already clocked in",
                 "You already have an active clock-in record. Please clock out first.")
-            
+
             return
 
         today = datetime.now().date().isoformat()
@@ -493,7 +486,7 @@ def clockin_clockout_module(self, username):
             messagebox.showwarning(
                 "Clock Out Error",
                 "No attendance file found. Please clock in first.")
-            
+
             return
 
         header = []
@@ -518,7 +511,7 @@ def clockin_clockout_module(self, username):
             messagebox.showwarning(
                 "Clock Out Error",
                 "No open clock-in record found. Please clock in before clocking out.")
-            
+
             return
 
         with open(attendance_file, "w") as file:
@@ -533,7 +526,7 @@ def clockin_clockout_module(self, username):
         font=("Arial", 18),
         anchor="w",
         justify="left")
-    
+
     status_label.grid(row=1, column=0, columnspan=8,
                       padx=40, pady=(0, 20), sticky="w")
 
@@ -545,7 +538,7 @@ def clockin_clockout_module(self, username):
         fg_color="#408e53",
         hover_color="#59b864",
         command=append_clock_in)
-    
+
     clock_in_button.grid(row=2, column=2, padx=10, pady=(0, 10))
 
     clock_out_button = ctk.CTkButton(
@@ -556,14 +549,14 @@ def clockin_clockout_module(self, username):
         fg_color="#AA381E",
         hover_color="#FFB81C",
         command=append_clock_out)
-    
+
     clock_out_button.grid(row=2, column=3, padx=10, pady=(0, 10))
 
     history_frame = ctk.CTkScrollableFrame(
         self,
         corner_radius=12,
         fg_color="#f5f5f5")
-    
+
     history_frame.grid(row=4, column=0, columnspan=8,
                        sticky="nsew", padx=40, pady=(0, 20))
 
@@ -574,11 +567,10 @@ def clockin_clockout_module(self, username):
         fg_color="#AA381E",
         hover_color="#FFB81C",
         command=lambda: self.employee.show_employee_page(username))
-    
+
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))
 
     refresh_status()
-<<<<<<< HEAD
 
 
 def check_income_module(self, username):
@@ -607,7 +599,7 @@ def check_income_module(self, username):
         text="Income Summary",
         font=("Arial", 32, "bold"),
         text_color="#FFB81C")
-    
+
     title.grid(row=0, column=0, columnspan=8,
                padx=40, pady=(40, 10), sticky="w")
 
@@ -636,7 +628,6 @@ def check_income_module(self, username):
         f"Previous day ({yesterday.strftime('%Y-%m-%d')}): RM{previous_day_total:.2f}\n"
         f"Previous month ({last_day_of_previous_month.strftime('%B %Y')}): RM{previous_month_total:.2f}\n"
         f"Previous year ({previous_year}): RM{previous_year_total:.2f}")
-    
 
     totals_label = ctk.CTkLabel(
         self,
@@ -645,7 +636,7 @@ def check_income_module(self, username):
         text_color="#212529",
         justify="left",
         anchor="w")
-    
+
     totals_label.grid(row=2, column=0, columnspan=8,
                       padx=40, pady=(20, 10), sticky="w")
 
@@ -656,7 +647,7 @@ def check_income_module(self, username):
         text_color="#212529",
         justify="left",
         anchor="w")
-    
+
     note_label.grid(row=3, column=0, columnspan=8,
                     padx=40, pady=(0, 20), sticky="w")
 
@@ -667,7 +658,5 @@ def check_income_module(self, username):
         fg_color="#AA381E",
         hover_color="#FFB81C",
         command=lambda: self.manager.show_manager_page(username))
-    
+
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))
-=======
->>>>>>> 86133e1ddc7c915c65ceef6adf4bd836c0eb672c

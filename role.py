@@ -8,6 +8,7 @@ from auth import auth_module
 from others import clockin_clockout_module, read_payment_records, parse_payment_date, parse_payment_amount
 
 
+# For dine in (table number and pax)
 def dinein_details(parent):
     table_number = simpledialog.askinteger(
         title="Dine-In Details",
@@ -29,13 +30,14 @@ def dinein_details(parent):
         "pax": pax}
 
 
+# For takeaway and delivery (time)
 def takeaway_delivery_details(parent, title, prompt):
-    time_str = simpledialog.askstring(
+    takeaway_delivery_time = simpledialog.askstring(
         title=title,
         prompt=prompt,
         parent=parent)
 
-    if not time_str:
+    if not takeaway_delivery_time:
         messagebox.showwarning(
             title="Time Required",
             message="Please enter a valid time in HH:MM format.",
@@ -43,18 +45,19 @@ def takeaway_delivery_details(parent, title, prompt):
 
         return None
 
-    time_str = time_str.strip()
-    if not re.match(r"^([01]\d|2[0-3]):[0-5]\d$", time_str):
+    takeaway_delivery_time = takeaway_delivery_time.strip()
+    if not re.match(r"^([01]\d|2[0-3]):[0-5]\d$", takeaway_delivery_time):
         messagebox.showwarning(
             title="Invalid Time",
-            message="Please enter time in HH:MM format, e.g. 14:30.",
+            message="Please enter time in HH:MM format.",
             parent=parent)
 
         return None
 
-    return time_str
+    return takeaway_delivery_time
 
 
+# Ask for address if delivery
 def request_takeaway_delivery_details(parent):
     delivery = messagebox.askyesno(
         title="Takeaway or Delivery",
@@ -111,18 +114,17 @@ class customer_module(ctk.CTkFrame):
 
         self.customer_module(username)
 
-    # Clear all widgets in current frame
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
 
-    def prompt_dine_in_then_menu(self):
+    def dinein_prompt(self):
         order_info = dinein_details(self)
         if order_info:
             self.customer.show_menu_page(
                 self.username, role="customer", order_info=order_info)
 
-    def prompt_takeaway_delivery_then_menu(self):
+    def takeaway_delivery_prompt(self):
         order_info = request_takeaway_delivery_details(self)
         if order_info:
             self.customer.show_menu_page(
@@ -131,6 +133,7 @@ class customer_module(ctk.CTkFrame):
     def customer_module(self, username):
         self.clear_frame()
 
+        # Set grid for buttons and texts
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=0)
         self.grid_columnconfigure(2, weight=0)
@@ -145,33 +148,33 @@ class customer_module(ctk.CTkFrame):
         self.grid_rowconfigure(4, weight=0)
         self.grid_rowconfigure(5, weight=1)
 
-        welcome_title = ctk.CTkLabel(
+        customer_welcome = ctk.CTkLabel(
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 60, "bold"),
             text_color="#FFB81C")
 
-        welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
+        customer_welcome.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
 
-        task_subtitle = ctk.CTkLabel(
+        customer_task = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
             font=("Arial", 26))
 
-        task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
+        customer_task.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
 
-        dinein_button = ctk.CTkButton(
+        customer_dinein = ctk.CTkButton(
             self,
             text="Dine-in",
             width=275,
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.prompt_dine_in_then_menu)
+            command=self.dinein_prompt)
 
-        dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
+        customer_dinein.grid(row=2, column=1, padx=40, pady=(0, 40))
 
-        reservation_button = ctk.CTkButton(
+        customer_reservation = ctk.CTkButton(
             self,
             text="Make a Reservation",
             width=275,
@@ -180,9 +183,9 @@ class customer_module(ctk.CTkFrame):
             hover_color="#FFB81C",
             command=lambda: self.customer.show_reservation_page(self.username))
 
-        reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
+        customer_reservation.grid(row=2, column=2, padx=40, pady=(0, 40))
 
-        takeaway_delivery_button = ctk.CTkButton(
+        customer_takeaway_delivery = ctk.CTkButton(
             self,
             text="Take-away/Delivery",
 
@@ -190,9 +193,9 @@ class customer_module(ctk.CTkFrame):
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.prompt_takeaway_delivery_then_menu)
+            command=self.takeaway_delivery_prompt)
 
-        takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
+        customer_takeaway_delivery.grid(row=2, column=3, padx=40, pady=(0, 40))
 
         if username != "Guest":
             my_wallet_button = ctk.CTkButton(
@@ -245,13 +248,13 @@ class employee_module(ctk.CTkFrame):
         for widget in self.winfo_children():
             widget.destroy()
 
-    def prompt_dine_in_then_menu(self):
+    def dinein_prompt(self):
         order_info = request_dine_in_details(self)
         if order_info:
             self.employee.show_menu_page(
                 self.username, role="employee", order_info=order_info)
 
-    def prompt_takeaway_delivery_then_menu(self):
+    def takeaway_delivery_prompt(self):
         order_info = request_takeaway_delivery_details(self)
         if order_info:
             self.employee.show_menu_page(
@@ -278,20 +281,20 @@ class employee_module(ctk.CTkFrame):
         self.grid_rowconfigure(5, weight=0)
         self.grid_rowconfigure(6, weight=1)
 
-        welcome_title = ctk.CTkLabel(
+        employee_welcome = ctk.CTkLabel(
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 60, "bold"),
             text_color="#FFB81C")
 
-        welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
+        employee_welcome.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
 
-        task_subtitle = ctk.CTkLabel(
+        employee_task = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
             font=("Arial", 18))
 
-        task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
+        employee_task.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
 
         dinein_button = ctk.CTkButton(
             self,
@@ -300,7 +303,7 @@ class employee_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.prompt_dine_in_then_menu)
+            command=self.dinein_prompt)
 
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -322,7 +325,7 @@ class employee_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.prompt_takeaway_delivery_then_menu)
+            command=self.takeaway_delivery_prompt)
 
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
@@ -364,8 +367,6 @@ class employee_module(ctk.CTkFrame):
 
 
 # Manager module
-
-
 class manager_module(ctk.CTkFrame):
     def __init__(self, manager, username):
         super().__init__(manager)
@@ -380,13 +381,13 @@ class manager_module(ctk.CTkFrame):
         for widget in self.winfo_children():
             widget.destroy()
 
-    def prompt_dine_in_then_menu(self):
+    def dinein_prompt(self):
         order_info = request_dine_in_details(self)
         if order_info:
             self.manager.show_menu_page(
                 self.username, role="manager", order_info=order_info)
 
-    def prompt_takeaway_delivery_then_menu(self):
+    def takeaway_delivery_prompt(self):
         order_info = request_takeaway_delivery_details(self)
         if order_info:
             self.manager.show_menu_page(
@@ -413,7 +414,7 @@ class manager_module(ctk.CTkFrame):
         self.grid_rowconfigure(5, weight=0)
         self.grid_rowconfigure(6, weight=1)
 
-        welcome_title = ctk.CTkLabel(
+        manager_welcome = ctk.CTkLabel(
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 60, "bold"),
@@ -422,10 +423,10 @@ class manager_module(ctk.CTkFrame):
             justify="center"
         )
 
-        welcome_title.grid(row=1, column=2, columnspan=4,
-                           padx=40, pady=(40, 10), sticky="ew")
+        manager_welcome.grid(row=1, column=2, columnspan=4,
+                             padx=40, pady=(40, 10), sticky="ew")
 
-        task_subtitle = ctk.CTkLabel(
+        manager_task = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
             font=("Arial", 18),
@@ -433,8 +434,8 @@ class manager_module(ctk.CTkFrame):
             justify="center"
         )
 
-        task_subtitle.grid(row=2, column=2, columnspan=4,
-                           padx=40, pady=(10, 40), sticky="ew")
+        manager_task.grid(row=2, column=2, columnspan=4,
+                          padx=40, pady=(10, 40), sticky="ew")
 
         dinein_button = ctk.CTkButton(
             self,
@@ -444,7 +445,7 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=self.prompt_dine_in_then_menu)
+            command=self.dinein_prompt)
 
         dinein_button.grid(row=3, column=1, padx=15, pady=(0, 40))
 
@@ -467,7 +468,7 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=self.prompt_takeaway_delivery_then_menu)
+            command=self.takeaway_delivery_prompt)
 
         takeaway_delivery_button.grid(row=3, column=3, padx=15, pady=(0, 40))
 

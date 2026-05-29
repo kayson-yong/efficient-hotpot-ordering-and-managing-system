@@ -36,7 +36,7 @@ class dragon_king_palace_program(ctk.CTk):
 
         self.show_auth_page()
 
-    # Used for clearing widgets in a page
+    # Used for clearing widgets in a frame
     # Will appear a lot in this program, but I will only write comment about it here
 
     def clear_window(self):

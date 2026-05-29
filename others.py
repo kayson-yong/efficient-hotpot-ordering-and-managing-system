@@ -198,7 +198,7 @@ class reservation_module(ctk.CTkFrame):
             font=("Arial", 18, "bold"),
         )
         self.person_label.grid(row=8, column=0, padx=(
-            40, 8), pady=(2, 0), sticky="w")
+            40, 8), pady=(0, 5), sticky="w")
 
         person_options = [str(count) for count in range(1, 13)]
         self.person_menu = ctk.CTkOptionMenu(
@@ -212,8 +212,8 @@ class reservation_module(ctk.CTkFrame):
             button_hover_color="#FFB81C",
             text_color="white",
         )
-        self.person_menu.grid(row=9, column=0, padx=(
-            40, 8), pady=(0, 0), sticky="ew")
+        self.person_menu.grid(row=8, column=0, padx=(
+            40, 8), pady=(60, 0), sticky="w")
         self.person_menu.set("Select count")
 
         self.notes_label = ctk.CTkLabel(
@@ -223,7 +223,7 @@ class reservation_module(ctk.CTkFrame):
             font=("Arial", 18, "bold"),
         )
         self.notes_label.grid(
-            row=8, column=1, padx=(8, 40), pady=(10, 2), sticky="w"
+            row=8, column=1, padx=(8, 40), pady=(5, 2), sticky="w"
         )
 
         self.notes_text = ctk.CTkTextbox(
@@ -237,7 +237,7 @@ class reservation_module(ctk.CTkFrame):
         )
         self.notes_text.configure(state="normal")
         self.notes_text.grid(
-            row=9, column=1, padx=(8, 40), pady=(0, 6), sticky="nsew"
+            row=9, column=1, padx=(8, 40), pady=(0, 6), sticky="nw"
         )
 
         self.submit_btn = ctk.CTkButton(
@@ -252,7 +252,7 @@ class reservation_module(ctk.CTkFrame):
             font=("Arial", 20, "bold"),
             text_color="white",
         )
-        self.submit_btn.grid(row=10, column=0, columnspan=2, pady=(8, 10))
+        self.submit_btn.grid(row=9, column=0, columnspan=2, pady=(8, 10))
 
         self.back_btn = ctk.CTkButton(
             self,
@@ -262,7 +262,7 @@ class reservation_module(ctk.CTkFrame):
             hover_color="#FFB81C",
             command=self.return_to_main_menu,
         )
-        self.back_btn.grid(row=11, column=0, columnspan=2, pady=(0, 16))
+        self.back_btn.grid(row=9, column=0, columnspan=2, pady=(160, 16))
 
     def validate_and_submit(self):
         first_name = self.first_name_entry.get().strip()
@@ -447,7 +447,7 @@ def clockin_clockout_module(self, username):
                 f"Status: CLOCKED IN\n"
                 f"Date: {open_record['date']}\n"
                 f"Clock in: {open_record['clock_in']}\n"
-                "Clock out: not recorded yet"
+                f"Clock out: not recorded yet"
             )
         elif latest_record:
             status_text = (

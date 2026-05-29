@@ -1,3 +1,6 @@
 order_id,username,order_type,items,total,payment_method,date,time,status
 ORD20260529101702205875,Guest,Dine-in,MB04 Mushroom Soup Base x3,59.97,Cash,2026-05-29,10:17:02,PAID
 ORD20260529111124034806,Guest,Dine-in,MB03 Tom Yum Soup Base x1,19.99,Cash,2026-05-29,11:11:24,PAID
+ORD20260529125633972981,Guest,Dine-in,MB02 Tomato Soup Base x3; MB04 Mushroom Soup Base x1,79.96,Cash,2026-05-29,12:56:33,PAID
+ORD20260529131717920858,alice,Wallet Top-Up,Wallet Top Up x1,10.00,Credit Card,2026-05-29,13:17:17,PAID
+ORD20260529132045287083,alice,Wallet Top-Up,Wallet Top Up x1,10.00,Credit Card,2026-05-29,13:20:45,PAID

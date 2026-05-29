@@ -134,7 +134,7 @@ class my_wallet_module(ctk.CTkFrame):
         self.balance_label = ctk.CTkLabel(
             self,
             text=f"Current Balance: ${balance:.2f}",
-            text_color="#212529",
+            text_color="#FFFFFF",
             font=("Arial", 30)
         )
         self.balance_label.grid(
@@ -143,7 +143,7 @@ class my_wallet_module(ctk.CTkFrame):
         self.points_label = ctk.CTkLabel(
             self,
             text=f"Current Points: {points}",
-            text_color="#212529",
+            text_color="#FFFFFF",
             font=("Arial", 30)
         )
         self.points_label.grid(row=3, column=1, columnspan=3, padx=40, pady=20)
@@ -182,7 +182,7 @@ class my_wallet_module(ctk.CTkFrame):
         use_gift_card_button.grid(row=4, column=3, padx=40, pady=40)
 
         self.form_frame = ctk.CTkScrollableFrame(
-            self, fg_color="#f8f8f8", corner_radius=12)
+            self, fg_color="transparent", corner_radius=12)
         self.form_frame.grid(row=5, column=1, columnspan=3,
                              padx=40, pady=20, sticky="nsew")
         self.grid_rowconfigure(5, weight=1)
@@ -209,7 +209,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Choose an action to top up your wallet, redeem earned points, or apply a gift card.",
             font=("Arial", 16),
-            text_color="#212529",
+            text_color="#FFFFFF",
             wraplength=720,
             justify="left"
         )
@@ -222,7 +222,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Enter top up amount:",
             font=("Arial", 18),
-            text_color="#212529"
+            text_color="#FFFFFF"
         )
         amount_label.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="w")
 
@@ -235,7 +235,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Select payment method:",
             font=("Arial", 18),
-            text_color="#212529"
+            text_color="#FFFFFF"
         )
         payment_method_title.grid(
             row=2, column=0, padx=20, pady=(10, 5), sticky="w")
@@ -257,7 +257,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Enter payment details to complete the top up.",
             font=("Arial", 16),
-            text_color="#212529",
+            text_color="#FFFFFF",
             justify="left",
             anchor="w"
         )
@@ -548,7 +548,7 @@ class my_wallet_module(ctk.CTkFrame):
                 self.form_frame,
                 text=f"You need at least {self.POINTS_PER_DOLLAR} points to redeem.",
                 font=("Arial", 18),
-                text_color="#212529"
+                text_color="#FFFFFF"
             )
             empty_label.grid(row=0, column=0, padx=20, pady=20, sticky="w")
             return
@@ -557,7 +557,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text=f"Available points: {points}",
             font=("Arial", 18),
-            text_color="#212529"
+            text_color="#FFFFFF"
         )
         points_label.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="w")
 
@@ -565,7 +565,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text=f"Enter points to redeem ({self.POINTS_PER_DOLLAR} points = $1):",
             font=("Arial", 18),
-            text_color="#212529"
+            text_color="#FFFFFF"
         )
         redeem_label.grid(row=1, column=0, padx=20, pady=(0, 10), sticky="w")
 
@@ -621,7 +621,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Enter gift card code:",
             font=("Arial", 18),
-            text_color="#212529"
+            text_color="#FFFFFF"
         )
         code_label.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="w")
 

@@ -36,14 +36,14 @@ class PaymentProcessor:
 
     def _ensure_file(self, file_path, header):
         if not os.path.exists(file_path):
-            with open(file_path, "w", encoding="utf-8", newline="") as file:
+            with open(file_path, "w", newline="") as file:
                 writer = csv.writer(file, lineterminator="\n")
                 writer.writerow(header)
         else:
-            with open(file_path, "r", encoding="utf-8") as file:
+            with open(file_path, "r") as file:
                 content = file.read()
             if content and not content.endswith("\n"):
-                with open(file_path, "a", encoding="utf-8") as file:
+                with open(file_path, "a") as file:
                     file.write("\n")
 
     def available_payment_methods(self):
@@ -112,11 +112,11 @@ class PaymentProcessor:
             "0",
         ]
 
-        with open(self.orders_file, "a", encoding="utf-8", newline="") as order_file:
+        with open(self.orders_file, "a", newline="") as order_file:
             writer = csv.writer(order_file, lineterminator="\n")
             writer.writerow(order_record)
 
-        with open(self.payments_file, "a", encoding="utf-8", newline="") as payment_file:
+        with open(self.payments_file, "a", newline="") as payment_file:
             writer = csv.writer(payment_file, lineterminator="\n")
             writer.writerow(payment_record)
 

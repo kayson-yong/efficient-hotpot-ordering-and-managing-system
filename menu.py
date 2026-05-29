@@ -58,7 +58,7 @@ class menu_module(ctk.CTkFrame):
             menu_data = {}
             current_category = None
 
-            with open(menu_file, 'r', encoding='utf-8') as f:
+            with open(menu_file, 'r') as f:
                 for line in f:
                     line = line.strip()
 
@@ -781,7 +781,7 @@ class menu_module(ctk.CTkFrame):
         feedback_file = os.path.join(data_dir, "feedback.txt")
 
         if not os.path.exists(feedback_file):
-            with open(feedback_file, "w", encoding="utf-8", newline="") as file:
+            with open(feedback_file, "w", newline="") as file:
                 file.write("username,date,time,suggestion\n")
 
         now = datetime.now()
@@ -789,7 +789,7 @@ class menu_module(ctk.CTkFrame):
         time_str = now.strftime("%H:%M:%S")
 
         sanitized_suggestion = suggestion.replace("\n", " ").replace("\r", " ")
-        with open(feedback_file, "a", encoding="utf-8", newline="") as file:
+        with open(feedback_file, "a", newline="") as file:
             writer = csv.writer(file)
             writer.writerow(
                 [username, date_str, time_str, sanitized_suggestion])

@@ -28,7 +28,7 @@ class reservation_module(ctk.CTkFrame):
         users_file = os.path.join(
             os.path.dirname(__file__), "data", "users.txt")
         try:
-            with open(users_file, "r", encoding="utf-8") as file:
+            with open(users_file, "r") as file:
                 for line in file:
                     line = line.strip()
                     if not line or line.startswith("username,"):

@@ -8,26 +8,20 @@ from auth import auth_module
 from others import clockin_clockout_module, read_payment_records, parse_payment_date, parse_payment_amount
 
 
-def request_dine_in_details(parent):
+def dinein_details(parent):
     table_number = simpledialog.askinteger(
         title="Dine-In Details",
         prompt="Enter your table number:",
         parent=parent,
         minvalue=1,
-        maxvalue=100)
-
-    if table_number is None:
-        return None
+        maxvalue=20)
 
     pax = simpledialog.askinteger(
         title="Dine-In Details",
         prompt="Enter number of guests (pax):",
         parent=parent,
         minvalue=1,
-        maxvalue=20)
-
-    if pax is None:
-        return None
+        maxvalue=12)
 
     return {
         "order_type": "Dine-in",
@@ -35,7 +29,7 @@ def request_dine_in_details(parent):
         "pax": pax}
 
 
-def request_time(parent, title, prompt):
+def takeaway_delivery_details(parent, title, prompt):
     time_str = simpledialog.askstring(
         title=title,
         prompt=prompt,
@@ -123,7 +117,7 @@ class customer_module(ctk.CTkFrame):
             widget.destroy()
 
     def prompt_dine_in_then_menu(self):
-        order_info = request_dine_in_details(self)
+        order_info = dinein_details(self)
         if order_info:
             self.customer.show_menu_page(
                 self.username, role="customer", order_info=order_info)

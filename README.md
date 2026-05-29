@@ -9,8 +9,10 @@
     a. If the code produces error, it means customtkinter is not installed in your current python version
     
     b. If the code works, the tutorial for launching the program ENDS HERE for you
-5. IF customtkinter is not installed in your current version, do not quit the terminal. just type "pip install customtkinter" after the error code
-6. After installing, it should work.
+5. IF customtkinter is not installed in your current version, do not quit the terminal. just type
+   ```pip install customtkinter```
+   after the error code
+7. After installing, it should work.
 
 ## IF IT STILL DOESN'T WORK:
 1. It means the package is installed in the wrong python version (package = customtkinter)
@@ -19,4 +21,4 @@
 4. It should work now
 
 IF PIP IS NOT INSTALLED (RARELY):
-1. Run `py -m ensurepip --upgrade`
+1. Run ```py -m ensurepip --upgrade```

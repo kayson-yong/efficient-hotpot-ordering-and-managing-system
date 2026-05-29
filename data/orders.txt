@@ -4,3 +4,5 @@ ORD20260529111124034806,Guest,Dine-in,MB03 Tom Yum Soup Base x1,19.99,Cash,2026-
 ORD20260529125633972981,Guest,Dine-in,MB02 Tomato Soup Base x3; MB04 Mushroom Soup Base x1,79.96,Cash,2026-05-29,12:56:33,PAID
 ORD20260529131717920858,alice,Wallet Top-Up,Wallet Top Up x1,10.00,Credit Card,2026-05-29,13:17:17,PAID
 ORD20260529132045287083,alice,Wallet Top-Up,Wallet Top Up x1,10.00,Credit Card,2026-05-29,13:20:45,PAID
+ORD20260529140836341488,user123,Dine-in,MB03 Tom Yum Soup Base x4; SD01 Spring rolls x6,106.96,Cash,2026-05-29,14:08:36,PAID
+ORD20260529141210278693,user123,Dine-in,MB01 Mala Spicy Soup Base x15; MB03 Tom Yum Soup Base x1; MB04 Mushroom Soup Base x1; MB02 Tomato Soup Base x1,359.82,Cash,2026-05-29,14:12:10,PAID

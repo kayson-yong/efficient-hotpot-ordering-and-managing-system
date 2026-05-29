@@ -1,6 +1,8 @@
-# Efficient Hotpot Ordering and Managing System
-# Main module
+# Hello!! Welcome to the hotpot ordering and managing system
+# We have named our hotpot store as Dragon King Palace
+# This is the launcher. Run the program here, and it should work fine
 import customtkinter as ctk
+
 
 from auth import auth_module
 from role import customer_module, employee_module, manager_module
@@ -9,14 +11,14 @@ from others import reservation_module
 from wallet import my_wallet_module
 
 
-# Dragon King Palace Launcher
-class dragon_king_palace_app(ctk.CTk):
+# Launcher of the program
+class dragon_king_palace_program(ctk.CTk):
     def __init__(self):
         super().__init__()
 
         self.title("Dragon King Palace")
 
-        # Center the application window instead of fullscreen
+        # Make the screen center
         screen_width = self.winfo_screenwidth()
         screen_height = self.winfo_screenheight()
         window_width = min(1920, screen_width - 80)
@@ -28,16 +30,21 @@ class dragon_king_palace_app(ctk.CTk):
         ctk.set_appearance_mode("default")
         ctk.set_default_color_theme("green")
 
-        # Allow frame to fill all space in window
+        # For configuring the grid layout
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
         self.show_auth_page()
 
+    # Used for clearing widgets in a page
+    # Will appear a lot in this program, but I will only write comment about it here
+
     def clear_window(self):
         for widget in self.winfo_children():
             widget.destroy()
 
+    # Below are self explainatory functions
+    # Called by other modules
     def show_auth_page(self):
         self.clear_window()
         auth_module(self).grid(row=0, column=0, rowspan=5,
@@ -60,7 +67,8 @@ class dragon_king_palace_app(ctk.CTk):
 
     def show_menu_page(self, username, role="customer", order_info=None):
         self.clear_window()
-        menu_module(self, username, role, order_info).grid(row=0, column=0, sticky="nsew")
+        menu_module(self, username, role, order_info).grid(
+            row=0, column=0, sticky="nsew")
 
     def show_reservation_page(self, username):
         self.clear_window()
@@ -74,5 +82,5 @@ class dragon_king_palace_app(ctk.CTk):
 
 # Start the loop
 if __name__ == "__main__":
-    app = dragon_king_palace_app()
+    app = dragon_king_palace_program()
     app.mainloop()

@@ -15,12 +15,15 @@ class dragon_king_palace_app(ctk.CTk):
         super().__init__()
 
         self.title("Dragon King Palace")
-                   
 
-        # Read user screen dimensions for full screen display
-        userwidth = self.winfo_screenwidth()
-        userheight = self.winfo_screenheight()
-        self.geometry("%dx%d" % (userwidth, userheight))
+        # Center the application window instead of fullscreen
+        screen_width = self.winfo_screenwidth()
+        screen_height = self.winfo_screenheight()
+        window_width = min(1920, screen_width - 80)
+        window_height = min(1080, screen_height - 80)
+        x = (screen_width - window_width) // 2
+        y = (screen_height - window_height) // 2
+        self.geometry(f"{window_width}x{window_height}+{x}+{y}")
 
         ctk.set_appearance_mode("default")
         ctk.set_default_color_theme("green")
@@ -65,7 +68,8 @@ class dragon_king_palace_app(ctk.CTk):
 
     def show_wallet_page(self, username, role="customer"):
         self.clear_window()
-        my_wallet_module(self, username, role).grid(row=0, column=0, sticky="nsew")
+        my_wallet_module(self, username, role).grid(
+            row=0, column=0, sticky="nsew")
 
 
 # Start the loop

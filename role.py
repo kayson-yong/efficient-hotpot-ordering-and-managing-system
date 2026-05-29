@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from tkinter import messagebox, simpledialog
 import os
+import re
 from datetime import datetime
 
 from auth import auth_module
@@ -35,6 +36,32 @@ def request_dine_in_details(parent):
     }
 
 
+def request_time(parent, title, prompt):
+    time_str = simpledialog.askstring(
+        title=title,
+        prompt=prompt,
+        parent=parent,
+    )
+    if not time_str:
+        messagebox.showwarning(
+            title="Time Required",
+            message="Please enter a valid time in HH:MM format.",
+            parent=parent,
+        )
+        return None
+
+    time_str = time_str.strip()
+    if not re.match(r"^([01]\d|2[0-3]):[0-5]\d$", time_str):
+        messagebox.showwarning(
+            title="Invalid Time",
+            message="Please enter time in HH:MM format, e.g. 14:30.",
+            parent=parent,
+        )
+        return None
+
+    return time_str
+
+
 def request_takeaway_delivery_details(parent):
     delivery = messagebox.askyesno(
         title="Takeaway or Delivery",
@@ -55,12 +82,32 @@ def request_takeaway_delivery_details(parent):
             )
             return None
 
+        delivery_time = request_time(
+            parent,
+            title="Delivery Time",
+            prompt="Enter your preferred delivery time (HH:MM):",
+        )
+        if delivery_time is None:
+            return None
+
         return {
             "order_type": "Delivery",
             "address": address.strip(),
+            "delivery_time": delivery_time,
         }
 
-    return {"order_type": "Takeaway"}
+    pickup_time = request_time(
+        parent,
+        title="Pickup Time",
+        prompt="Enter your preferred pickup time (HH:MM):",
+    )
+    if pickup_time is None:
+        return None
+
+    return {
+        "order_type": "Takeaway",
+        "pickup_time": pickup_time,
+    }
 
 
 # Customer module

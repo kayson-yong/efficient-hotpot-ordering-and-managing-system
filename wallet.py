@@ -181,7 +181,7 @@ class my_wallet_module(ctk.CTkFrame):
         )
         use_gift_card_button.grid(row=4, column=3, padx=40, pady=40)
 
-        self.form_frame = ctk.CTkFrame(
+        self.form_frame = ctk.CTkScrollableFrame(
             self, fg_color="#f8f8f8", corner_radius=12)
         self.form_frame.grid(row=5, column=1, columnspan=3,
                              padx=40, pady=20, sticky="nsew")
@@ -227,8 +227,9 @@ class my_wallet_module(ctk.CTkFrame):
         amount_label.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="w")
 
         self.top_up_amount_entry = ctk.CTkEntry(
-            self.form_frame, placeholder_text="Amount in dollars")
-        self.top_up_amount_entry.grid(row=1, column=0, padx=20, pady=(0, 20), sticky="ew")
+            self.form_frame, placeholder_text="Amount in Ringgit Malaysia")
+        self.top_up_amount_entry.grid(
+            row=1, column=0, padx=20, pady=(0, 20), sticky="ew")
 
         payment_method_title = ctk.CTkLabel(
             self.form_frame,
@@ -236,7 +237,8 @@ class my_wallet_module(ctk.CTkFrame):
             font=("Arial", 18),
             text_color="#212529"
         )
-        payment_method_title.grid(row=2, column=0, padx=20, pady=(10, 5), sticky="w")
+        payment_method_title.grid(
+            row=2, column=0, padx=20, pady=(10, 5), sticky="w")
 
         self.top_up_payment_method_selector = ctk.CTkOptionMenu(
             self.form_frame,
@@ -248,7 +250,8 @@ class my_wallet_module(ctk.CTkFrame):
             button_hover_color="#FFB81C",
             command=self.update_top_up_payment_form
         )
-        self.top_up_payment_method_selector.grid(row=3, column=0, padx=20, pady=(0, 20), sticky="ew")
+        self.top_up_payment_method_selector.grid(
+            row=3, column=0, padx=20, pady=(0, 20), sticky="ew")
 
         self.top_up_summary_label = ctk.CTkLabel(
             self.form_frame,
@@ -258,10 +261,18 @@ class my_wallet_module(ctk.CTkFrame):
             justify="left",
             anchor="w"
         )
-        self.top_up_summary_label.grid(row=4, column=0, padx=20, pady=(0, 20), sticky="w")
+        self.top_up_summary_label.grid(
+            row=4, column=0, padx=20, pady=(0, 20), sticky="w")
 
-        self.card_fields_frame = ctk.CTkFrame(self.form_frame, fg_color="transparent")
-        self.card_fields_frame.grid(row=5, column=0, sticky="ew", padx=20, pady=(0, 10))
+        self.form_frame.grid_columnconfigure(0, weight=1)
+        self.form_frame.grid_rowconfigure(5, weight=1)
+        self.form_frame.grid_rowconfigure(6, weight=1)
+
+        self.card_fields_frame = ctk.CTkFrame(
+            self.form_frame, fg_color="transparent")
+        self.card_fields_frame.grid(
+            row=5, column=0, sticky="ew", padx=20, pady=(0, 10))
+        self.card_fields_frame.grid_columnconfigure(0, weight=1)
 
         card_holder_label = ctk.CTkLabel(
             self.card_fields_frame,
@@ -311,8 +322,11 @@ class my_wallet_module(ctk.CTkFrame):
             self.card_fields_frame, placeholder_text="123", font=("Arial", 16))
         self.card_cvv_entry.grid(row=7, column=0, sticky="ew", pady=(0, 10))
 
-        self.phone_fields_frame = ctk.CTkFrame(self.form_frame, fg_color="transparent")
-        self.phone_fields_frame.grid(row=6, column=0, sticky="ew", padx=20, pady=(0, 10))
+        self.phone_fields_frame = ctk.CTkFrame(
+            self.form_frame, fg_color="transparent")
+        self.phone_fields_frame.grid(
+            row=6, column=0, sticky="ew", padx=20, pady=(0, 10))
+        self.phone_fields_frame.grid_columnconfigure(0, weight=1)
 
         country_code_label = ctk.CTkLabel(
             self.phone_fields_frame,
@@ -324,7 +338,8 @@ class my_wallet_module(ctk.CTkFrame):
 
         self.country_code_entry = ctk.CTkEntry(
             self.phone_fields_frame, placeholder_text="e.g. +60", font=("Arial", 16))
-        self.country_code_entry.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        self.country_code_entry.grid(
+            row=1, column=0, sticky="ew", pady=(0, 10))
 
         phone_number_label = ctk.CTkLabel(
             self.phone_fields_frame,
@@ -336,7 +351,8 @@ class my_wallet_module(ctk.CTkFrame):
 
         self.phone_number_entry = ctk.CTkEntry(
             self.phone_fields_frame, placeholder_text="e.g. 123456789", font=("Arial", 16))
-        self.phone_number_entry.grid(row=3, column=0, sticky="ew", pady=(0, 10))
+        self.phone_number_entry.grid(
+            row=3, column=0, sticky="ew", pady=(0, 10))
 
         self.top_up_status_label = ctk.CTkLabel(
             self.form_frame,
@@ -346,7 +362,8 @@ class my_wallet_module(ctk.CTkFrame):
             justify="left",
             anchor="w"
         )
-        self.top_up_status_label.grid(row=7, column=0, padx=20, pady=(0, 20), sticky="w")
+        self.top_up_status_label.grid(
+            row=7, column=0, padx=20, pady=(0, 20), sticky="w")
 
         confirm_button = ctk.CTkButton(
             self.form_frame,
@@ -458,7 +475,8 @@ class my_wallet_module(ctk.CTkFrame):
         if payment_method in ("Touch 'n Go", "Boost"):
             is_valid, details_or_message = self._validate_phone_details()
             if not is_valid:
-                messagebox.showerror("Missing Payment Details", details_or_message)
+                messagebox.showerror(
+                    "Missing Payment Details", details_or_message)
                 self.top_up_status_label.configure(
                     text=f"Payment blocked: {details_or_message}")
                 return
@@ -466,7 +484,8 @@ class my_wallet_module(ctk.CTkFrame):
         elif payment_method in ("Credit Card", "Debit Card"):
             is_valid, details_or_message = self._validate_card_details()
             if not is_valid:
-                messagebox.showerror("Missing Payment Details", details_or_message)
+                messagebox.showerror(
+                    "Missing Payment Details", details_or_message)
                 self.top_up_status_label.configure(
                     text=f"Payment blocked: {details_or_message}")
                 return
@@ -490,9 +509,11 @@ class my_wallet_module(ctk.CTkFrame):
             username=self.username,
             amount=amount,
             payment_method=payment_method,
-            order_items={"wallet_topup": {"Name": "Wallet Top Up", "Price": amount, "Quantity": 1}},
+            order_items={"wallet_topup": {
+                "Name": "Wallet Top Up", "Price": amount, "Quantity": 1}},
             order_type="Wallet Top-Up",
-            card_details=payment_details if isinstance(payment_details, dict) else None,
+            card_details=payment_details if isinstance(
+                payment_details, dict) else None,
         )
 
         if result["status"] == "success":

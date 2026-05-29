@@ -6,6 +6,7 @@ from auth import auth_module
 from role import customer_module, employee_module, manager_module
 from menu import menu_module
 from others import reservation_module
+from wallet import my_wallet_module
 
 
 # Dragon King Palace Launcher
@@ -60,6 +61,10 @@ class dragon_king_palace_app(ctk.CTk):
     def show_reservation_page(self, username):
         self.clear_window()
         reservation_module(self, username).grid(row=0, column=0, sticky="nsew")
+
+    def show_wallet_page(self, username):
+        self.clear_window()
+        my_wallet_module(self, username).grid(row=0, column=0, sticky="nsew")
 
 
 # Start the loop

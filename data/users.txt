@@ -1,5 +1,5 @@
 username,password,role,wallet,points
 guest,guest,customer,0,0
 user123,User1$,customer,100.00,7
-employee1,Employee1$,employee,0,0
+employee1,Employee1$,employee,1000000000000000000.00,0
 boss1,Bo$$1,manager,0,0

@@ -426,12 +426,12 @@ class manager_module(ctk.CTkFrame):
         self.clear_frame()
 
         self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=0)
-        self.grid_columnconfigure(2, weight=0)
-        self.grid_columnconfigure(3, weight=0)
-        self.grid_columnconfigure(4, weight=0)
-        self.grid_columnconfigure(5, weight=0)
-        self.grid_columnconfigure(6, weight=0)
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(2, weight=1)
+        self.grid_columnconfigure(3, weight=1)
+        self.grid_columnconfigure(4, weight=1)
+        self.grid_columnconfigure(5, weight=1)
+        self.grid_columnconfigure(6, weight=1)
         self.grid_columnconfigure(7, weight=1)
 
         self.grid_rowconfigure(0, weight=1)
@@ -440,111 +440,99 @@ class manager_module(ctk.CTkFrame):
         self.grid_rowconfigure(3, weight=0)
         self.grid_rowconfigure(4, weight=0)
         self.grid_rowconfigure(5, weight=0)
-        self.grid_rowconfigure(6, weight=0)
-        self.grid_rowconfigure(7, weight=1)
-
-        # self.background_image = ctk.CTkImage(Image.open(
-        # "other_images/background_launch_image.jpg"), size=(1920, 1080))
-        # self.background_image_label = ctk.CTkLabel(
-        # image=self.background_image, text="", master=self)
-        # self.background_image_label.grid(
-        # row=0, column=0, rowspan=5, columnspan=5, sticky="nsew")
+        self.grid_rowconfigure(6, weight=1)
 
         welcome_title = ctk.CTkLabel(
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 32, "bold"),
-
-        )
-        welcome_title.grid(row=0, column=1, columnspan=4, padx=40, pady=40)
+            justify="center",
+            anchor="center")
+        welcome_title.grid(row=0, column=0, columnspan=8,
+                           padx=40, pady=40, sticky="ew")
 
         task_subtitle = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
             font=("Arial", 18),
+            justify="center",
+            anchor="center")
+        task_subtitle.grid(row=1, column=0, columnspan=8,
+                           padx=40, pady=40, sticky="ew")
 
-        )
-        task_subtitle.grid(row=1, column=1, columnspan=4, padx=40, pady=40)
+        button_width = 220
+        button_height = 45
 
         dinein_button = ctk.CTkButton(
             self,
             text="Dine-in",
-            width=220,
-            height=45,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-
-            command=self.prompt_dine_in_then_menu
-        )
-        dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
+            command=self.prompt_dine_in_then_menu)
+        dinein_button.grid(row=2, column=1, padx=20, pady=(0, 20))
 
         reservation_button = ctk.CTkButton(
             self,
             text="Make a Reservation",
-            width=220,
-            height=45,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.manager.show_reservation_page(self.username)
-        )
-        reservation_button.grid(row=2, column=2, padx=40, pady=(0, 40))
+            command=lambda: self.manager.show_reservation_page(self.username))
+        reservation_button.grid(row=2, column=2, padx=20, pady=(0, 20))
 
         takeaway_delivery_button = ctk.CTkButton(
             self,
             text="Take-away/Delivery",
-            width=220,
-            height=45,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-
-            command=self.prompt_takeaway_delivery_then_menu
-        )
-        takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
+            command=self.prompt_takeaway_delivery_then_menu)
+        takeaway_delivery_button.grid(row=2, column=3, padx=20, pady=(0, 20))
 
         my_wallet_button = ctk.CTkButton(
             self,
             text="My Wallet",
-            width=220,
-            height=45,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=lambda: self.manager.show_wallet_page(
-                self.username, role="manager")
-        )
-        my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
+                self.username, role="manager"))
+        my_wallet_button.grid(row=3, column=1, padx=20, pady=(0, 20))
 
         review_feedback_button = ctk.CTkButton(
             self,
             text="Review Customer Feedback",
-            width=220,
-            height=45,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.review_feedback_module(self.username)
-        )
-        review_feedback_button.grid(row=2, column=5, padx=40, pady=(0, 40))
+            command=lambda: self.review_feedback_module(self.username))
+        review_feedback_button.grid(row=3, column=2, padx=20, pady=(0, 20))
 
         check_income_button = ctk.CTkButton(
             self,
             text="Check Income",
-            width=220,
-            height=45,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-
-            # command=
-        )
-        check_income_button.grid(row=2, column=6, padx=40, pady=(0, 40))
+            command=lambda: check_income_module(self.username))
+        check_income_button.grid(row=3, column=3, padx=20, pady=(0, 20))
 
         logout_button = ctk.CTkButton(
             self,
             text="Log Out",
-            width=300,
+            width=button_width,
+            height=button_height,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.manager.show_auth_page
-        )
-        logout_button.grid(row=5, column=2, pady=5)
+            command=self.manager.show_auth_page)
+        logout_button.grid(row=4, column=2, pady=20)
 
     def review_feedback_module(self, username):
         self.clear_frame()

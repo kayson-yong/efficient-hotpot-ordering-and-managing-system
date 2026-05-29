@@ -508,7 +508,7 @@ class menu_module(ctk.CTkFrame):
         self.payment_success_details_label = ctk.CTkLabel(
             self.payment_success_frame,
             text="Your payment was completed successfully.",
-            font=("Arial", 18),
+            font=("Arial", 26),
             text_color="white")
         
         self.payment_success_details_label.pack(pady=(0, 15))
@@ -824,10 +824,12 @@ class menu_module(ctk.CTkFrame):
             payment_details = {}
 
         confirm = messagebox.askyesno(
-            "Confirm Payment"(
+            "Confirm Payment",
+            (
                 f"Payment method: {payment_method}\n"
                 f"Total amount due is RM{total_price:.2f}.\n"
-                "Proceed to pay?"))
+                "Proceed to pay?"
+            ))
             
         if not confirm:
             return

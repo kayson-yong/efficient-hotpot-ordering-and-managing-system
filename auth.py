@@ -61,8 +61,8 @@ class auth_module(ctk.CTkFrame):
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.login_page
-        )
+            command=self.login_page)
+    
         login_button.grid(row=3, column=1, padx=40, pady=(0, 40))
 
         register_button = ctk.CTkButton(
@@ -72,8 +72,8 @@ class auth_module(ctk.CTkFrame):
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.register_page
-        )
+            command=self.register_page)
+        
         register_button.grid(row=3, column=2, padx=40, pady=(0, 40))
 
         guest_button = ctk.CTkButton(
@@ -83,8 +83,8 @@ class auth_module(ctk.CTkFrame):
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.guest_login
-        )
+            command=self.guest_login)
+        
         guest_button.grid(row=3, column=3, padx=40, pady=(0, 40))
 
     # Login page
@@ -110,23 +110,23 @@ class auth_module(ctk.CTkFrame):
         title = ctk.CTkLabel(
             self,
             text="Login",
-            font=("Arial", 70, "bold")
-        )
+            font=("Arial", 70, "bold"))
+        
         title.grid(row=1, column=2, padx=50, pady=50)
 
         self.login_username_entry = ctk.CTkEntry(
             self,
             placeholder_text="Enter Username",
-            width=300
-        )
+            width=300)
+        
         self.login_username_entry.grid(row=2, column=2, pady=5)
 
         self.login_password_entry = ctk.CTkEntry(
             self,
             placeholder_text="Enter Password",
             show="*",
-            width=300
-        )
+            width=300)
+        
         self.login_password_entry.grid(row=3, column=2, pady=5)
 
         login_button = ctk.CTkButton(
@@ -135,8 +135,8 @@ class auth_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             width=300,
-            command=self.login_user
-        )
+            command=self.login_user)
+        
         login_button.grid(row=5, column=2, pady=(45, 5))
 
         back_button = ctk.CTkButton(
@@ -145,8 +145,8 @@ class auth_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             width=300,
-            command=self.auth_module
-        )
+            command=self.auth_module)
+        
         back_button.grid(row=6, column=2, pady=5)
 
     # Register page
@@ -171,23 +171,23 @@ class auth_module(ctk.CTkFrame):
         title = ctk.CTkLabel(
             self,
             text="Register",
-            font=("Arial", 70, "bold")
-        )
+            font=("Arial", 70, "bold"))
+        
         title.grid(row=1, column=2, padx=50, pady=50)
 
         self.register_username_entry = ctk.CTkEntry(
             self,
             placeholder_text="Enter Username",
-            width=300
-        )
+            width=300)
+        
         self.register_username_entry.grid(row=2, column=2, pady=5)
 
         self.register_password_entry = ctk.CTkEntry(
             self,
             placeholder_text="Create password",
             show="*",
-            width=300
-        )
+            width=300)
+        
         self.register_password_entry.grid(row=3, column=2, pady=5)
 
         register_button = ctk.CTkButton(
@@ -196,8 +196,8 @@ class auth_module(ctk.CTkFrame):
             width=300,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.register_user
-        )
+            command=self.register_user)
+        
         register_button.grid(row=4, column=2, pady=(45, 5))
 
         back_button = ctk.CTkButton(
@@ -206,8 +206,8 @@ class auth_module(ctk.CTkFrame):
             width=300,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.auth_module
-        )
+            command=self.auth_module)
+        
         back_button.grid(row=5, column=2, pady=5)
 
     # Read data from users.txt and determine username, password and role of each line
@@ -229,8 +229,8 @@ class auth_module(ctk.CTkFrame):
                             "password": password,
                             "role": role,
                             "wallet": wallet,
-                            "points": points
-                        })
+                            "points": points})
+                        
 
         except FileNotFoundError:  # If data is not found, error message printed
             print("Error: users.txt file not found.")

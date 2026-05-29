@@ -1,6 +1,8 @@
 import os
+import re
 import customtkinter as ctk
 from tkinter import messagebox
+from payment import PaymentProcessor
 
 
 class my_wallet_module(ctk.CTkFrame):
@@ -17,6 +19,12 @@ class my_wallet_module(ctk.CTkFrame):
         self.my_wallet = my_wallet
         self.username = username
         self.role = role
+        self.payment_processor = PaymentProcessor()
+        self.top_up_payment_method_var = ctk.StringVar(value="Credit Card")
+        self.top_up_payment_methods = [
+            method for method in self.payment_processor.available_payment_methods()
+            if method != "Wallet"
+        ]
         self.show_wallet_page()
 
     # Clear all widgets in current frame
@@ -209,6 +217,7 @@ class my_wallet_module(ctk.CTkFrame):
 
     def show_top_up_form(self):
         self.clear_form_frame()
+
         amount_label = ctk.CTkLabel(
             self.form_frame,
             text="Enter top up amount:",
@@ -217,20 +226,216 @@ class my_wallet_module(ctk.CTkFrame):
         )
         amount_label.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="w")
 
-        amount_entry = ctk.CTkEntry(
+        self.top_up_amount_entry = ctk.CTkEntry(
             self.form_frame, placeholder_text="Amount in dollars")
-        amount_entry.grid(row=1, column=0, padx=20, pady=(0, 20), sticky="ew")
+        self.top_up_amount_entry.grid(row=1, column=0, padx=20, pady=(0, 20), sticky="ew")
+
+        payment_method_title = ctk.CTkLabel(
+            self.form_frame,
+            text="Select payment method:",
+            font=("Arial", 18),
+            text_color="#212529"
+        )
+        payment_method_title.grid(row=2, column=0, padx=20, pady=(10, 5), sticky="w")
+
+        self.top_up_payment_method_selector = ctk.CTkOptionMenu(
+            self.form_frame,
+            variable=self.top_up_payment_method_var,
+            values=self.top_up_payment_methods,
+            font=("Arial", 16),
+            fg_color="#408e53",
+            button_color="#1b572a",
+            button_hover_color="#FFB81C",
+            command=self.update_top_up_payment_form
+        )
+        self.top_up_payment_method_selector.grid(row=3, column=0, padx=20, pady=(0, 20), sticky="ew")
+
+        self.top_up_summary_label = ctk.CTkLabel(
+            self.form_frame,
+            text="Enter payment details to complete the top up.",
+            font=("Arial", 16),
+            text_color="#212529",
+            justify="left",
+            anchor="w"
+        )
+        self.top_up_summary_label.grid(row=4, column=0, padx=20, pady=(0, 20), sticky="w")
+
+        self.card_fields_frame = ctk.CTkFrame(self.form_frame, fg_color="transparent")
+        self.card_fields_frame.grid(row=5, column=0, sticky="ew", padx=20, pady=(0, 10))
+
+        card_holder_label = ctk.CTkLabel(
+            self.card_fields_frame,
+            text="Card Holder Name",
+            font=("Arial", 16),
+            anchor="w"
+        )
+        card_holder_label.grid(row=0, column=0, sticky="w", pady=(0, 5))
+
+        self.card_holder_entry = ctk.CTkEntry(
+            self.card_fields_frame, placeholder_text="Name on card", font=("Arial", 16))
+        self.card_holder_entry.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+
+        card_number_label = ctk.CTkLabel(
+            self.card_fields_frame,
+            text="Card Number",
+            font=("Arial", 16),
+            anchor="w"
+        )
+        card_number_label.grid(row=2, column=0, sticky="w", pady=(0, 5))
+
+        self.card_number_entry = ctk.CTkEntry(
+            self.card_fields_frame, placeholder_text="1234567890123456", font=("Arial", 16))
+        self.card_number_entry.grid(row=3, column=0, sticky="ew", pady=(0, 10))
+
+        card_expiry_label = ctk.CTkLabel(
+            self.card_fields_frame,
+            text="Expiry (MM/YY)",
+            font=("Arial", 16),
+            anchor="w"
+        )
+        card_expiry_label.grid(row=4, column=0, sticky="w", pady=(0, 5))
+
+        self.card_expiry_entry = ctk.CTkEntry(
+            self.card_fields_frame, placeholder_text="12/29", font=("Arial", 16))
+        self.card_expiry_entry.grid(row=5, column=0, sticky="ew", pady=(0, 10))
+
+        card_cvv_label = ctk.CTkLabel(
+            self.card_fields_frame,
+            text="CVV",
+            font=("Arial", 16),
+            anchor="w"
+        )
+        card_cvv_label.grid(row=6, column=0, sticky="w", pady=(0, 5))
+
+        self.card_cvv_entry = ctk.CTkEntry(
+            self.card_fields_frame, placeholder_text="123", font=("Arial", 16))
+        self.card_cvv_entry.grid(row=7, column=0, sticky="ew", pady=(0, 10))
+
+        self.phone_fields_frame = ctk.CTkFrame(self.form_frame, fg_color="transparent")
+        self.phone_fields_frame.grid(row=6, column=0, sticky="ew", padx=20, pady=(0, 10))
+
+        country_code_label = ctk.CTkLabel(
+            self.phone_fields_frame,
+            text="Country Code",
+            font=("Arial", 16),
+            anchor="w"
+        )
+        country_code_label.grid(row=0, column=0, sticky="w", pady=(0, 5))
+
+        self.country_code_entry = ctk.CTkEntry(
+            self.phone_fields_frame, placeholder_text="e.g. +60", font=("Arial", 16))
+        self.country_code_entry.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+
+        phone_number_label = ctk.CTkLabel(
+            self.phone_fields_frame,
+            text="Phone Number",
+            font=("Arial", 16),
+            anchor="w"
+        )
+        phone_number_label.grid(row=2, column=0, sticky="w", pady=(0, 5))
+
+        self.phone_number_entry = ctk.CTkEntry(
+            self.phone_fields_frame, placeholder_text="e.g. 123456789", font=("Arial", 16))
+        self.phone_number_entry.grid(row=3, column=0, sticky="ew", pady=(0, 10))
+
+        self.top_up_status_label = ctk.CTkLabel(
+            self.form_frame,
+            text="",
+            font=("Arial", 16),
+            text_color="#212529",
+            justify="left",
+            anchor="w"
+        )
+        self.top_up_status_label.grid(row=7, column=0, padx=20, pady=(0, 20), sticky="w")
 
         confirm_button = ctk.CTkButton(
             self.form_frame,
-            text="Add Funds",
+            text="Proceed to Pay",
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.process_top_up(amount_entry.get())
+            command=self.process_top_up
         )
-        confirm_button.grid(row=2, column=0, padx=20, pady=(0, 20), sticky="w")
+        confirm_button.grid(row=8, column=0, padx=20, pady=(0, 20), sticky="w")
 
-    def process_top_up(self, amount_text):
+        self.update_top_up_payment_form(self.top_up_payment_method_var.get())
+
+    def update_top_up_payment_form(self, selected_method=None):
+        method = selected_method or self.top_up_payment_method_var.get()
+
+        if method in ("Credit Card", "Debit Card"):
+            self.card_fields_frame.grid()
+            self.phone_fields_frame.grid_forget()
+            self.top_up_summary_label.configure(
+                text=f"Selected {method}. Enter your card details below.")
+        elif method in ("Touch 'n Go", "Boost"):
+            self.card_fields_frame.grid_forget()
+            self.phone_fields_frame.grid()
+            self.top_up_summary_label.configure(
+                text=f"Selected {method}. Enter your phone details below.")
+        else:
+            self.card_fields_frame.grid_forget()
+            self.phone_fields_frame.grid_forget()
+            self.top_up_summary_label.configure(
+                text=f"Selected {method}. No extra details are required.")
+
+    def _validate_card_details(self):
+        card_holder = self.card_holder_entry.get().strip()
+        card_number = self.card_number_entry.get().strip()
+        card_expiry = self.card_expiry_entry.get().strip()
+        card_cvv = self.card_cvv_entry.get().strip()
+
+        if not card_holder:
+            return False, "Please enter the card holder name."
+
+        if not card_number.isdigit() or len(card_number) < 13 or len(card_number) > 19:
+            return False, "Card number must contain 13 to 19 digits."
+
+        if not re.match(r"^(0[1-9]|1[0-2])/\d{2}$", card_expiry):
+            return False, "Expiry must be in MM/YY format."
+
+        if not card_cvv.isdigit() or len(card_cvv) not in (3, 4):
+            return False, "CVV must be 3 or 4 digits."
+
+        return True, {
+            "card_holder": card_holder,
+            "card_number": card_number,
+            "card_expiry": card_expiry,
+            "card_cvv": card_cvv,
+        }
+
+    def _validate_phone_details(self):
+        country_code = self.country_code_entry.get().strip()
+        phone_number = self.phone_number_entry.get().strip()
+
+        if not country_code:
+            return False, "Please enter your country code."
+
+        if not phone_number:
+            return False, "Please enter your phone number."
+
+        if not re.match(r"^\+?\d+$", country_code):
+            return False, "Country code should contain only numbers and an optional leading '+'."
+
+        if not phone_number.isdigit():
+            return False, "Phone number should contain only digits."
+
+        return True, {
+            "country_code": country_code,
+            "phone_number": phone_number,
+        }
+
+    def clear_card_inputs(self):
+        self.card_holder_entry.delete(0, "end")
+        self.card_number_entry.delete(0, "end")
+        self.card_expiry_entry.delete(0, "end")
+        self.card_cvv_entry.delete(0, "end")
+
+    def clear_phone_inputs(self):
+        self.country_code_entry.delete(0, "end")
+        self.phone_number_entry.delete(0, "end")
+
+    def process_top_up(self):
+        amount_text = self.top_up_amount_entry.get().strip()
         try:
             amount = float(amount_text)
         except ValueError:
@@ -243,12 +448,76 @@ class my_wallet_module(ctk.CTkFrame):
                 "Invalid Amount", "Top up amount must be greater than zero.")
             return
 
-        wallet, points = self.read_wallet_data()
-        wallet += amount
-        if self.write_wallet_data(wallet, points):
-            self.update_wallet_display(wallet, points)
-            messagebox.showinfo("Top Up Complete",
-                                f"${amount:.2f} added to your wallet.")
+        payment_method = self.top_up_payment_method_var.get()
+        if payment_method == "Wallet":
+            messagebox.showwarning(
+                "Invalid Method",
+                "Wallet cannot be used to top up the wallet. Please choose another payment method.")
+            return
+
+        if payment_method in ("Touch 'n Go", "Boost"):
+            is_valid, details_or_message = self._validate_phone_details()
+            if not is_valid:
+                messagebox.showerror("Missing Payment Details", details_or_message)
+                self.top_up_status_label.configure(
+                    text=f"Payment blocked: {details_or_message}")
+                return
+            payment_details = details_or_message
+        elif payment_method in ("Credit Card", "Debit Card"):
+            is_valid, details_or_message = self._validate_card_details()
+            if not is_valid:
+                messagebox.showerror("Missing Payment Details", details_or_message)
+                self.top_up_status_label.configure(
+                    text=f"Payment blocked: {details_or_message}")
+                return
+            payment_details = details_or_message
+        else:
+            payment_details = {}
+
+        confirm = messagebox.askyesno(
+            "Confirm Top Up",
+            f"Payment method: {payment_method}\n"
+            f"Top up amount: ${amount:.2f}\n"
+            "Proceed to pay?"
+        )
+        if not confirm:
+            return
+
+        self.top_up_status_label.configure(
+            text=f"Processing top-up via {payment_method}...")
+
+        result = self.payment_processor.process_payment(
+            username=self.username,
+            amount=amount,
+            payment_method=payment_method,
+            order_items={"wallet_topup": {"Name": "Wallet Top Up", "Price": amount, "Quantity": 1}},
+            order_type="Wallet Top-Up",
+            card_details=payment_details if isinstance(payment_details, dict) else None,
+        )
+
+        if result["status"] == "success":
+            wallet, points = self.read_wallet_data()
+            wallet += amount
+            if self.write_wallet_data(wallet, points):
+                self.update_wallet_display(wallet, points)
+                self.clear_card_inputs()
+                self.clear_phone_inputs()
+                self.top_up_status_label.configure(
+                    text=f"Top up successful via {payment_method}.")
+                messagebox.showinfo(
+                    "Top Up Complete",
+                    f"${amount:.2f} added to your wallet.")
+                self.show_wallet_info()
+            else:
+                messagebox.showerror(
+                    "Wallet Update Failed",
+                    "Payment succeeded but wallet update failed.")
+                self.top_up_status_label.configure(
+                    text="Payment succeeded, wallet update failed.")
+        else:
+            messagebox.showerror("Top Up Failed", result["message"])
+            self.top_up_status_label.configure(
+                text=f"Top-up failed: {result['message']}")
 
     def show_redeem_points_form(self):
         self.clear_form_frame()

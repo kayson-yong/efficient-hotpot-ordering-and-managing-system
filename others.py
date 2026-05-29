@@ -131,7 +131,6 @@ class reservation_module(ctk.CTkFrame):
             40, 8), pady=(60, 6), sticky="w")
         self.date_frame.grid_columnconfigure(0, weight=1)
 
-
         self.date_entry = DateEntry(
             self.date_frame,
             width=38,
@@ -141,8 +140,13 @@ class reservation_module(ctk.CTkFrame):
             selectforeground="white",
             date_pattern="mm/dd/yyyy",
             mindate=datetime.now().date(),
+<<<<<<< HEAD
             font=("Arial",16))
         
+=======
+            font=("Arial", 16)
+        )
+>>>>>>> 86133e1ddc7c915c65ceef6adf4bd836c0eb672c
         self.date_entry.pack(fill="x", expand=True)
 
         self.time_label = ctk.CTkLabel(
@@ -574,6 +578,7 @@ def clockin_clockout_module(self, username):
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))
 
     refresh_status()
+<<<<<<< HEAD
 
 
 def check_income_module(self, username):
@@ -664,3 +669,5 @@ def check_income_module(self, username):
         command=lambda: self.manager.show_manager_page(username))
     
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))
+=======
+>>>>>>> 86133e1ddc7c915c65ceef6adf4bd836c0eb672c

@@ -31,7 +31,7 @@ def dinein_details(parent):
 
 
 # For takeaway and delivery (time)
-def takeaway_delivery_details(parent, title, prompt):
+def takeaway_delivery_time(parent, title, prompt):
     takeaway_delivery_time = simpledialog.askstring(
         title=title,
         prompt=prompt,
@@ -78,7 +78,7 @@ def request_takeaway_delivery_details(parent):
 
             return None
 
-        delivery_time = request_time(
+        delivery_time = takeaway_delivery_time(
             parent,
             title="Delivery Time",
             prompt="Enter your preferred delivery time (HH:MM):")
@@ -91,7 +91,7 @@ def request_takeaway_delivery_details(parent):
             "address": address.strip(),
             "delivery_time": delivery_time}
 
-    pickup_time = request_time(
+    pickup_time = takeaway_delivery_time(
         parent,
         title="Pickup Time",
         prompt="Enter your preferred pickup time (HH:MM):")

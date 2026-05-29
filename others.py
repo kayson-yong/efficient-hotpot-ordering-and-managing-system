@@ -120,7 +120,6 @@ class reservation_module(ctk.CTkFrame):
             text="Reservation Date",
             anchor="w",
             font=("Arial", 18, "bold"))
-
         self.date_label.grid(row=8, column=0, padx=(
             40, 8), pady=(8, 2), sticky="w")
 
@@ -140,7 +139,6 @@ class reservation_module(ctk.CTkFrame):
             date_pattern="mm/dd/yyyy",
             mindate=datetime.now().date(),
             font=("Arial", 16))
-
         self.date_entry.pack(fill="x", expand=True)
 
         self.time_label = ctk.CTkLabel(
@@ -148,7 +146,6 @@ class reservation_module(ctk.CTkFrame):
             text="Reservation Time",
             anchor="w",
             font=("Arial", 18, "bold"))
-
         self.time_label.grid(row=6, column=1, padx=(
             8, 40), pady=(6, 2), sticky="w")
 
@@ -197,7 +194,6 @@ class reservation_module(ctk.CTkFrame):
             text="Pax",
             anchor="w",
             font=("Arial", 18, "bold"))
-
         self.person_label.grid(row=6, column=0, padx=(
             40, 8), pady=(0, 0), sticky="w")
 
@@ -222,7 +218,6 @@ class reservation_module(ctk.CTkFrame):
             text="Special Notes",
             anchor="w",
             font=("Arial", 18, "bold"))
-
         self.notes_label.grid(
             row=8, column=1, padx=(8, 40), pady=(5, 2), sticky="w")
 
@@ -234,7 +229,6 @@ class reservation_module(ctk.CTkFrame):
             border_color="#AA381E",
             fg_color="#ffffff",
             text_color="black")
-
         self.notes_text.configure(state="normal")
         self.notes_text.grid(
             row=9, column=1, padx=(8, 40), pady=(0, 6), sticky="nw")
@@ -250,7 +244,6 @@ class reservation_module(ctk.CTkFrame):
             hover_color="#FFB81C",
             font=("Arial", 20, "bold"),
             text_color="white")
-
         self.submit_btn.grid(row=9, column=0, columnspan=2, pady=(8, 10))
 
         self.back_btn = ctk.CTkButton(
@@ -260,7 +253,6 @@ class reservation_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=self.return_to_main_menu)
-
         self.back_btn.grid(row=9, column=0, columnspan=2, pady=(160, 16))
 
     def validate_and_submit(self):
@@ -392,8 +384,7 @@ def clockin_clockout_module(self, username):
                     "username": parts[0],
                     "date": parts[1],
                     "clock_in": parts[2],
-                    "clock_out": parts[3],
-                })
+                    "clock_out": parts[3], })
 
         return records
 
@@ -420,7 +411,6 @@ def clockin_clockout_module(self, username):
                 text="No attendance records yet.",
                 font=("Arial", 18),
                 anchor="w")
-
             no_record_label.pack(fill="x", padx=10, pady=10)
             return
 
@@ -433,7 +423,6 @@ def clockin_clockout_module(self, username):
                 text=line_text,
                 font=("Arial", 16),
                 anchor="w")
-
             record_label.pack(fill="x", padx=10, pady=6)
 
     def refresh_status():
@@ -525,7 +514,6 @@ def clockin_clockout_module(self, username):
         font=("Arial", 18),
         anchor="w",
         justify="left")
-
     status_label.grid(row=1, column=0, columnspan=8,
                       padx=40, pady=(0, 20), sticky="w")
 
@@ -537,7 +525,6 @@ def clockin_clockout_module(self, username):
         fg_color="#408e53",
         hover_color="#59b864",
         command=append_clock_in)
-
     clock_in_button.grid(row=2, column=2, padx=10, pady=(0, 10))
 
     clock_out_button = ctk.CTkButton(
@@ -548,14 +535,12 @@ def clockin_clockout_module(self, username):
         fg_color="#AA381E",
         hover_color="#FFB81C",
         command=append_clock_out)
-
     clock_out_button.grid(row=2, column=3, padx=10, pady=(0, 10))
 
     history_frame = ctk.CTkScrollableFrame(
         self,
         corner_radius=12,
         fg_color="#f5f5f5")
-
     history_frame.grid(row=4, column=0, columnspan=8,
                        sticky="nsew", padx=40, pady=(0, 20))
 
@@ -566,10 +551,11 @@ def clockin_clockout_module(self, username):
         fg_color="#AA381E",
         hover_color="#FFB81C",
         command=lambda: self.employee.show_employee_page(username))
-
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))
 
     refresh_status()
+
+# check income module for manager is here due to not enough space is role.py
 
 
 def check_income_module(self, username):
@@ -598,7 +584,6 @@ def check_income_module(self, username):
         text="Income Summary",
         font=("Arial", 32, "bold"),
         text_color="#FFB81C")
-
     title.grid(row=0, column=0, columnspan=8,
                padx=40, pady=(40, 10), sticky="w")
 
@@ -635,7 +620,6 @@ def check_income_module(self, username):
         text_color="#212529",
         justify="left",
         anchor="w")
-
     totals_label.grid(row=2, column=0, columnspan=8,
                       padx=40, pady=(20, 10), sticky="w")
 
@@ -646,7 +630,6 @@ def check_income_module(self, username):
         text_color="#212529",
         justify="left",
         anchor="w")
-
     note_label.grid(row=3, column=0, columnspan=8,
                     padx=40, pady=(0, 20), sticky="w")
 
@@ -657,5 +640,4 @@ def check_income_module(self, username):
         fg_color="#AA381E",
         hover_color="#FFB81C",
         command=lambda: self.manager.show_manager_page(username))
-
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))

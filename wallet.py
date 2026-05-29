@@ -126,8 +126,7 @@ class my_wallet_module(ctk.CTkFrame):
             self,
             text="My Wallet",
             text_color="#FFB81C",
-            font=("Arial", 60, "bold")
-        )
+            font=("Arial", 60, "bold"))
         title.grid(row=1, column=1, columnspan=3, padx=40, pady=40)
 
         balance, points = self.read_wallet_data()
@@ -135,8 +134,7 @@ class my_wallet_module(ctk.CTkFrame):
             self,
             text=f"Current Balance: RM{balance:.2f}",
             text_color="#FFFFFF",
-            font=("Arial", 30)
-        )
+            font=("Arial", 30))
         self.balance_label.grid(
             row=2, column=1, columnspan=3, padx=40, pady=20)
 
@@ -144,8 +142,7 @@ class my_wallet_module(ctk.CTkFrame):
             self,
             text=f"Current Points: {points}",
             text_color="#FFFFFF",
-            font=("Arial", 30)
-        )
+            font=("Arial", 30))
         self.points_label.grid(row=3, column=1, columnspan=3, padx=40, pady=20)
 
         top_up_button = ctk.CTkButton(
@@ -155,8 +152,7 @@ class my_wallet_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.show_top_up_form
-        )
+            command=self.show_top_up_form)
         top_up_button.grid(row=4, column=1, padx=40, pady=40)
 
         redeem_points_button = ctk.CTkButton(
@@ -166,8 +162,7 @@ class my_wallet_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.show_redeem_points_form
-        )
+            command=self.show_redeem_points_form)
         redeem_points_button.grid(row=4, column=2, padx=40, pady=40)
 
         use_gift_card_button = ctk.CTkButton(
@@ -177,8 +172,7 @@ class my_wallet_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.show_gift_card_form
-        )
+            command=self.show_gift_card_form)
         use_gift_card_button.grid(row=4, column=3, padx=40, pady=40)
 
         self.form_frame = ctk.CTkScrollableFrame(
@@ -195,8 +189,7 @@ class my_wallet_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.go_back
-        )
+            command=self.go_back)
         back_button.grid(row=6, column=1, columnspan=3, padx=40, pady=40)
 
     def clear_form_frame(self):
@@ -211,8 +204,7 @@ class my_wallet_module(ctk.CTkFrame):
             font=("Arial", 16),
             text_color="#FFFFFF",
             wraplength=720,
-            justify="left"
-        )
+            justify="left")
         description.grid(row=0, column=0, padx=20, pady=20, sticky="w")
 
     def show_top_up_form(self):
@@ -222,8 +214,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Enter top up amount:",
             font=("Arial", 18),
-            text_color="#FFFFFF"
-        )
+            text_color="#FFFFFF")
         amount_label.grid(row=0, column=0, padx=20, pady=(20, 10), sticky="w")
 
         self.top_up_amount_entry = ctk.CTkEntry(
@@ -235,8 +226,7 @@ class my_wallet_module(ctk.CTkFrame):
             self.form_frame,
             text="Select payment method:",
             font=("Arial", 18),
-            text_color="#FFFFFF"
-        )
+            text_color="#FFFFFF")
         payment_method_title.grid(
             row=2, column=0, padx=20, pady=(10, 5), sticky="w")
 
@@ -248,8 +238,7 @@ class my_wallet_module(ctk.CTkFrame):
             fg_color="#AA381E",
             button_color="#AA381E",
             button_hover_color="#FFB81C",
-            command=self.update_top_up_payment_form
-        )
+            command=self.update_top_up_payment_form)
         self.top_up_payment_method_selector.grid(
             row=3, column=0, padx=20, pady=(0, 20), sticky="ew")
 
@@ -259,8 +248,7 @@ class my_wallet_module(ctk.CTkFrame):
             font=("Arial", 16),
             text_color="#FFFFFF",
             justify="left",
-            anchor="w"
-        )
+            anchor="w")
         self.top_up_summary_label.grid(
             row=4, column=0, padx=20, pady=(0, 20), sticky="w")
 

@@ -13,7 +13,7 @@ class PaymentProcessor:
         self.users_file = os.path.join(self.base_dir, "data", "users.txt")
 
         os.makedirs(os.path.dirname(self.payments_file), exist_ok=True)
-        self._ensure_file(self.payments_file, [
+        self.ensure_file(self.payments_file, [
             "payment_id",
             "order_id",
             "username",
@@ -23,7 +23,7 @@ class PaymentProcessor:
             "time",
             "points_gained",
         ])
-        self._ensure_file(self.orders_file, [
+        self.ensure_file(self.orders_file, [
             "order_id",
             "username",
             "order_type",
@@ -35,7 +35,7 @@ class PaymentProcessor:
             "status",
         ])
 
-    def _ensure_file(self, file_path, header):
+    def ensure_file(self, file_path, header):
         if not os.path.exists(file_path):
             with open(file_path, "w", newline="") as file:
                 writer = csv.writer(file, lineterminator="\n")
@@ -47,7 +47,7 @@ class PaymentProcessor:
                 with open(file_path, "a") as file:
                     file.write("\n")
 
-    def _update_user_points(self, username, points):
+    def update_user_points(self, username, points):
         if not username or username.lower() == "guest":
             return False
 
@@ -98,15 +98,15 @@ class PaymentProcessor:
             "Boost",
         ]
 
-    def _timestamp(self):
+    def timestamp(self):
         now = datetime.now()
         return now.strftime("%Y-%m-%d"), now.strftime("%H:%M:%S")
 
-    def _generate_order_id(self):
+    def generate_order_id(self):
         now = datetime.now()
         return f"ORD{now.strftime('%Y%m%d%H%M%S')}{now.microsecond:06d}"
 
-    def _generate_payment_id(self):
+    def generate_payment_id(self):
         now = datetime.now()
         return f"PAY{now.strftime('%Y%m%d%H%M%S')}{now.microsecond:06d}"
 
@@ -167,7 +167,7 @@ class PaymentProcessor:
             writer.writerow(payment_record)
 
         points_message = ""
-        if points_awarded > 0 and self._update_user_points(username, points_awarded):
+        if points_awarded > 0 and self.update_user_points(username, points_awarded):
             points_message = f" You have earned {points_awarded} loyalty point{'s' if points_awarded != 1 else ''}."
 
         return {
@@ -182,4 +182,3 @@ class PaymentProcessor:
                 f"Order {order_id} has been recorded.{points_message}"
             ),
         }
-        

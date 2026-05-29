@@ -15,6 +15,7 @@ class dragon_king_palace_app(ctk.CTk):
         super().__init__()
 
         self.title("Dragon King Palace")
+                   
 
         # Read user screen dimensions for full screen display
         userwidth = self.winfo_screenwidth()

@@ -41,10 +41,10 @@ class auth_module(ctk.CTkFrame):
 
         title = ctk.CTkLabel(
             self,
-            text="DRAGON KING PALACE",
+            text="王 DRAGON KING PALACE 龙",
             text_color="#FFB81C",
-            font=("Arial", 60, "bold")
-        )
+            font=("Arial", 70, "bold"))
+        
         title.grid(row=1, column=1, columnspan=3, padx=40, pady=40)
 
         subtitle = ctk.CTkLabel(

@@ -126,5 +126,5 @@ class PaymentProcessor:
             "payment_id": payment_id,
             "payment_method": payment_method,
             "amount": amount,
-            "message": f"Payment of RM{amount:.2f} processed successfully via {payment_method}. Order {order_id} has been recorded.",
-        }
+            "message": f"Payment of RM{amount:.2f} processed successfully via {payment_method}. Order {order_id} has been recorded.",}
+        

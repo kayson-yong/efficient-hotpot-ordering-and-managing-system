@@ -1,1 +1,2 @@
 order_id,username,order_type,items,total,payment_method,date,time,status
+ORD20260529101702205875,Guest,Dine-in,MB04 Mushroom Soup Base x3,59.97,Cash,2026-05-29,10:17:02,PAID

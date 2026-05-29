@@ -419,17 +419,17 @@ class manager_module(ctk.CTkFrame):
         welcome_title = ctk.CTkLabel(
             self,
             text=f"Welcome, {self.username}.",
-            font=("Arial", 50, "bold"),
+            font=("Arial", 60, "bold"),
+            text_color="#FFB81C")
 
-        )
         welcome_title.grid(row=1, column=2, columnspan=4,
                            padx=40, pady=(40, 10))
 
         task_subtitle = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
-            font=("Arial", 18),
-        )
+            font=("Arial", 18))
+        
         task_subtitle.grid(row=2, column=2, columnspan=4,
                            padx=40, pady=(10, 40))
 
@@ -441,8 +441,8 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=self.prompt_dine_in_then_menu
-        )
+            command=self.prompt_dine_in_then_menu)
+        
         dinein_button.grid(row=3, column=1, padx=15, pady=(0, 40))
 
         reservation_button = ctk.CTkButton(
@@ -452,8 +452,8 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.manager.show_reservation_page(self.username)
-        )
+            command=lambda: self.manager.show_reservation_page(self.username))
+        
         reservation_button.grid(row=3, column=2, padx=15, pady=(0, 40))
 
         takeaway_delivery_button = ctk.CTkButton(
@@ -464,8 +464,8 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=self.prompt_takeaway_delivery_then_menu
-        )
+            command=self.prompt_takeaway_delivery_then_menu)
+        
         takeaway_delivery_button.grid(row=3, column=3, padx=15, pady=(0, 40))
 
         my_wallet_button = ctk.CTkButton(
@@ -476,8 +476,8 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=lambda: self.manager.show_wallet_page(
-                self.username, role="manager")
-        )
+                self.username, role="manager"))
+        
         my_wallet_button.grid(row=3, column=4, padx=15, pady=(0, 40))
 
         review_feedback_button = ctk.CTkButton(
@@ -487,8 +487,8 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.review_feedback_module(self.username)
-        )
+            command=lambda: self.review_feedback_module(self.username))
+        
         review_feedback_button.grid(row=3, column=5, padx=15, pady=(0, 40))
 
         check_income_button = ctk.CTkButton(
@@ -498,8 +498,8 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.check_income_module(self.username)
-        )
+            command=lambda: self.check_income_module(self.username))
+        
         check_income_button.grid(row=3, column=6, padx=15, pady=(0, 40))
 
         logout_button = ctk.CTkButton(
@@ -509,8 +509,8 @@ class manager_module(ctk.CTkFrame):
             height=25,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=self.manager.show_auth_page
-        )
+            command=self.manager.show_auth_page)
+        
         logout_button.grid(row=5, column=3, columnspan=2, pady=5)
 
     def review_feedback_module(self, username):
@@ -543,7 +543,7 @@ class manager_module(ctk.CTkFrame):
             self,
             text="Review all suggestions submitted by customers after payment.",
             font=("Arial", 18),
-            text_color="#000000")
+            text_color="#FFFFFF")
 
         subtitle.grid(row=1, column=0, columnspan=8,
                       padx=40, pady=(0, 20), sticky="w")

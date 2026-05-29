@@ -133,7 +133,7 @@ class my_wallet_module(ctk.CTkFrame):
         balance, points = self.read_wallet_data()
         self.balance_label = ctk.CTkLabel(
             self,
-            text=f"Current Balance: ${balance:.2f}",
+            text=f"Current Balance: RM{balance:.2f}",
             text_color="#FFFFFF",
             font=("Arial", 30)
         )
@@ -245,8 +245,8 @@ class my_wallet_module(ctk.CTkFrame):
             variable=self.top_up_payment_method_var,
             values=self.top_up_payment_methods,
             font=("Arial", 16),
-            fg_color="#408e53",
-            button_color="#1b572a",
+            fg_color="#AA381E",
+            button_color="#AA381E",
             button_hover_color="#FFB81C",
             command=self.update_top_up_payment_form
         )
@@ -496,7 +496,7 @@ class my_wallet_module(ctk.CTkFrame):
         confirm = messagebox.askyesno(
             "Confirm Top Up",
             f"Payment method: {payment_method}\n"
-            f"Top up amount: ${amount:.2f}\n"
+            f"Top up amount: RM{amount:.2f}\n"
             "Proceed to pay?"
         )
         if not confirm:
@@ -527,7 +527,7 @@ class my_wallet_module(ctk.CTkFrame):
                     text=f"Top up successful via {payment_method}.")
                 messagebox.showinfo(
                     "Top Up Complete",
-                    f"${amount:.2f} added to your wallet.")
+                    f"RM{amount:.2f} added to your wallet.")
                 self.show_wallet_info()
             else:
                 messagebox.showerror(
@@ -613,7 +613,7 @@ class my_wallet_module(ctk.CTkFrame):
         if self.write_wallet_data(wallet, points):
             self.update_wallet_display(wallet, points)
             messagebox.showinfo(
-                "Redeem Complete", f"Redeemed {redeem_points} points for ${credit:.2f}.")
+                "Redeem Complete", f"Redeemed {redeem_points} points for RM{credit:.2f}.")
 
     def show_gift_card_form(self):
         self.clear_form_frame()
@@ -655,11 +655,11 @@ class my_wallet_module(ctk.CTkFrame):
         if self.write_wallet_data(wallet, points):
             self.update_wallet_display(wallet, points)
             messagebox.showinfo(
-                "Gift Card Applied", f"${self.GIFT_CARD_VALUES[code]:.2f} has been added to your wallet.")
+                "Gift Card Applied", f"RM{self.GIFT_CARD_VALUES[code]:.2f} has been added to your wallet.")
 
     def update_wallet_display(self, wallet=None, points=None):
         if wallet is None or points is None:
             wallet, points = self.read_wallet_data()
 
-        self.balance_label.configure(text=f"Current Balance: ${wallet:.2f}")
+        self.balance_label.configure(text=f"Current Balance: RM{wallet:.2f}")
         self.points_label.configure(text=f"Current Points: {points}")

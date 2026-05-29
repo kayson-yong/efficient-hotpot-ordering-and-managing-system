@@ -97,6 +97,58 @@ class menu_module(ctk.CTkFrame):
             messagebox.showerror("Error", f"Failed to load menu: {e}")
             return {}
 
+    def users_data_file(self):
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "users.txt")
+
+    def read_user_wallet(self):
+        file_path = self.users_data_file()
+        try:
+            with open(file_path, "r") as f:
+                lines = [line.strip() for line in f.readlines() if line.strip()]
+        except FileNotFoundError:
+            return 0.0
+
+        for line in lines[1:]:
+            parts = [part.strip() for part in line.split(",")]
+            if len(parts) >= 4 and parts[0] == self.username:
+                try:
+                    return float(parts[3]) if parts[3] else 0.0
+                except ValueError:
+                    return 0.0
+
+        return 0.0
+
+    def write_user_wallet(self, wallet_amount):
+        file_path = self.users_data_file()
+        if not os.path.exists(file_path):
+            return False
+
+        with open(file_path, "r") as f:
+            lines = f.readlines()
+
+        with open(file_path, "w") as f:
+            for line in lines:
+                if line.strip() == "":
+                    continue
+                if line.startswith("username,"):
+                    f.write(line)
+                    continue
+
+                parts = [part.strip() for part in line.strip().split(",")]
+                if len(parts) < 4:
+                    f.write(line)
+                    continue
+
+                if parts[0] == self.username:
+                    if len(parts) < 5:
+                        parts += ["0"] * (5 - len(parts))
+                    parts[3] = f"{wallet_amount:.2f}"
+                    f.write(",".join(parts) + "\n")
+                else:
+                    f.write(line)
+
+        return True
+
     def setup_sidebar_menu_navigation(self):
         # Sidebar Menu Configurations
         self.sidebar = ctk.CTkFrame(self, width=200, corner_radius=0)
@@ -687,11 +739,15 @@ class menu_module(ctk.CTkFrame):
         elif method == "Wallet":
             self.card_fields_frame.pack_forget()
             self.phone_fields_frame.pack_forget()
+            wallet_balance = self.read_user_wallet()
             self.payment_instructions_label.configure(
-                text="Wallet payment integration is coming soon. This option is reserved for future wallet payments.")
+                text=(
+                    "Wallet payment will use your stored wallet balance. "
+                    f"Current balance: RM{wallet_balance:.2f}."
+                ))
 
             self.payment_status_label.configure(
-                text="Selected Wallet. Wallet command is currently empty.")
+                text="Selected Wallet. Your balance will be checked at payment time.")
 
         else:
             self.card_fields_frame.pack_forget()
@@ -826,14 +882,31 @@ class menu_module(ctk.CTkFrame):
                 return
             payment_details = card_details_or_message
         elif payment_method == "Wallet":
-            messagebox.showinfo(
-                "Wallet Payment",
-                "Wallet payment is not linked yet. Please select another payment method.")
+            if self.username == "Guest":
+                messagebox.showerror(
+                    "Wallet Unavailable",
+                    "Wallet payment is not available for guest checkout.")
+                self.payment_status_label.configure(
+                    text="Wallet payment is not available for Guest.")
+                return
 
-            self.payment_status_label.configure(
-                text="Wallet payment is currently unavailable.")
+            wallet_balance = self.read_user_wallet()
+            if total_price > wallet_balance:
+                messagebox.showerror(
+                    "Insufficient Wallet Balance",
+                    f"Your wallet balance is RM{wallet_balance:.2f}, which is insufficient for this purchase.")
+                self.payment_status_label.configure(
+                    text="Wallet payment blocked: insufficient funds.")
+                return
 
-            return
+            payment_details = {}
+            if not self.write_user_wallet(wallet_balance - total_price):
+                messagebox.showerror(
+                    "Wallet Update Failed",
+                    "Could not deduct the amount from your wallet. Please try again.")
+                self.payment_status_label.configure(
+                    text="Failed to update wallet balance.")
+                return
         else:
             payment_details = {}
 

@@ -108,7 +108,7 @@ class customer_module(ctk.CTkFrame):
                 height=45,
                 fg_color="#AA381E",
                 hover_color="#FFB81C",
-                command=lambda: self.customer.show_wallet_page(self.username)
+                command=lambda: self.customer.show_wallet_page(self.username, role="customer")
             )
             my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
 
@@ -234,7 +234,7 @@ class employee_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.employee.show_wallet_page(self.username)
+            command=lambda: self.employee.show_wallet_page(self.username, role="employee")
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
 
@@ -367,7 +367,7 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.manager.show_wallet_page(self.username)
+            command=lambda: self.manager.show_wallet_page(self.username, role="manager")
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
 

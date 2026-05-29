@@ -80,7 +80,6 @@ class dragon_king_palace_program(ctk.CTk):
             row=0, column=0, sticky="nsew")
 
 
-# Start the loop
 if __name__ == "__main__":
     app = dragon_king_palace_program()
     app.mainloop()

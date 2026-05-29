@@ -2,10 +2,10 @@ import customtkinter as ctk
 from tkinter import messagebox, simpledialog
 import os
 import re
-from datetime import datetime
+from datetime import datetime, date, timedelta
 
 from auth import auth_module
-from others import check_income_module, clockin_clockout_module
+from others import clockin_clockout_module, read_payment_records, parse_payment_date, parse_payment_amount
 
 
 def request_dine_in_details(parent):
@@ -169,7 +169,7 @@ class customer_module(ctk.CTkFrame):
         dinein_button = ctk.CTkButton(
             self,
             text="Dine-in",
-            width=300,
+            width=275,
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
@@ -180,7 +180,7 @@ class customer_module(ctk.CTkFrame):
         reservation_button = ctk.CTkButton(
             self,
             text="Make a Reservation",
-            width=300,
+            width=275,
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
@@ -192,7 +192,7 @@ class customer_module(ctk.CTkFrame):
             self,
             text="Take-away/Delivery",
 
-            width=300,
+            width=275,
             height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
@@ -204,8 +204,8 @@ class customer_module(ctk.CTkFrame):
             my_wallet_button = ctk.CTkButton(
                 self,
                 text="My Wallet",
-                width=220,
-                height=45,
+                width=275,
+                height=60,
                 fg_color="#AA381E",
                 hover_color="#FFB81C",
                 command=lambda: self.customer.show_wallet_page(
@@ -216,17 +216,19 @@ class customer_module(ctk.CTkFrame):
             logout_button = ctk.CTkButton(
                 self,
                 text="Log Out",
-                width=300,
+                width=275,
+                height=30,
                 fg_color="#AA381E",
                 hover_color="#FFB81C",
                 command=self.customer.show_auth_page)
 
-            logout_button.grid(row=5, column=2, pady=5)
+            logout_button.grid(row=5, column=2, columnspan=2, pady=5)
         else:
             back_button = ctk.CTkButton(
                 self,
                 text="Back",
-                width=300,
+                width=275,
+                height=30,
                 fg_color="#AA381E",
                 hover_color="#FFB81C",
                 command=self.customer.show_auth_page)
@@ -358,7 +360,8 @@ class employee_module(ctk.CTkFrame):
         logout_button = ctk.CTkButton(
             self,
             text="Log Out",
-            width=300,
+            width=275,
+            height=60,
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=self.employee.show_auth_page)
@@ -420,18 +423,24 @@ class manager_module(ctk.CTkFrame):
             self,
             text=f"Welcome, {self.username}.",
             font=("Arial", 60, "bold"),
-            text_color="#FFB81C")
+            text_color="#FFB81C",
+            anchor="center",
+            justify="center"
+        )
 
         welcome_title.grid(row=1, column=2, columnspan=4,
-                           padx=40, pady=(40, 10))
+                           padx=40, pady=(40, 10), sticky="ew")
 
         task_subtitle = ctk.CTkLabel(
             self,
             text="What would you like to do today?",
-            font=("Arial", 18))
-        
+            font=("Arial", 18),
+            anchor="center",
+            justify="center"
+        )
+
         task_subtitle.grid(row=2, column=2, columnspan=4,
-                           padx=40, pady=(10, 40))
+                           padx=40, pady=(10, 40), sticky="ew")
 
         dinein_button = ctk.CTkButton(
             self,
@@ -442,7 +451,7 @@ class manager_module(ctk.CTkFrame):
             hover_color="#FFB81C",
 
             command=self.prompt_dine_in_then_menu)
-        
+
         dinein_button.grid(row=3, column=1, padx=15, pady=(0, 40))
 
         reservation_button = ctk.CTkButton(
@@ -453,7 +462,7 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=lambda: self.manager.show_reservation_page(self.username))
-        
+
         reservation_button.grid(row=3, column=2, padx=15, pady=(0, 40))
 
         takeaway_delivery_button = ctk.CTkButton(
@@ -465,7 +474,7 @@ class manager_module(ctk.CTkFrame):
             hover_color="#FFB81C",
 
             command=self.prompt_takeaway_delivery_then_menu)
-        
+
         takeaway_delivery_button.grid(row=3, column=3, padx=15, pady=(0, 40))
 
         my_wallet_button = ctk.CTkButton(
@@ -477,7 +486,7 @@ class manager_module(ctk.CTkFrame):
             hover_color="#FFB81C",
             command=lambda: self.manager.show_wallet_page(
                 self.username, role="manager"))
-        
+
         my_wallet_button.grid(row=3, column=4, padx=15, pady=(0, 40))
 
         review_feedback_button = ctk.CTkButton(
@@ -488,7 +497,7 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=lambda: self.review_feedback_module(self.username))
-        
+
         review_feedback_button.grid(row=3, column=5, padx=15, pady=(0, 40))
 
         check_income_button = ctk.CTkButton(
@@ -499,18 +508,18 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=lambda: self.check_income_module(self.username))
-        
+
         check_income_button.grid(row=3, column=6, padx=15, pady=(0, 40))
 
         logout_button = ctk.CTkButton(
             self,
             text="Log Out",
-            width=150,
-            height=25,
+            width=175,
+            height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=self.manager.show_auth_page)
-        
+
         logout_button.grid(row=5, column=3, columnspan=2, pady=5)
 
     def review_feedback_module(self, username):
@@ -569,6 +578,7 @@ class manager_module(ctk.CTkFrame):
                     scroll_frame,
                     text="No customer feedback has been submitted yet.",
                     font=("Arial", 18),
+                    text_color="#FFB81C",
                     anchor="w")
 
                 no_feedback.pack(fill="x", padx=10, pady=10)
@@ -622,6 +632,7 @@ class manager_module(ctk.CTkFrame):
                 scroll_frame,
                 text="No customer feedback file found.",
                 font=("Arial", 18),
+                text_color="#FFB81C",
                 anchor="w")
 
             no_feedback.pack(fill="x", padx=10, pady=10)
@@ -635,3 +646,93 @@ class manager_module(ctk.CTkFrame):
             command=lambda: self.manager.show_manager_page(self.username))
 
         back_button.grid(row=3, column=0, columnspan=8, pady=(0, 30))
+
+    def check_income_module(self, username):
+        self.clear_frame()
+
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=0)
+        self.grid_columnconfigure(2, weight=0)
+        self.grid_columnconfigure(3, weight=0)
+        self.grid_columnconfigure(4, weight=0)
+        self.grid_columnconfigure(5, weight=0)
+        self.grid_columnconfigure(6, weight=0)
+        self.grid_columnconfigure(7, weight=1)
+
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_rowconfigure(3, weight=0)
+        self.grid_rowconfigure(4, weight=0)
+        self.grid_rowconfigure(5, weight=0)
+        self.grid_rowconfigure(6, weight=0)
+        self.grid_rowconfigure(7, weight=1)
+
+        title = ctk.CTkLabel(
+            self,
+            text="Income Summary",
+            font=("Arial", 32, "bold"),
+            text_color="#FFB81C",
+        )
+        title.grid(row=0, column=0, columnspan=8,
+                   padx=40, pady=(40, 10), sticky="w")
+
+        records = []
+        for record in read_payment_records():
+            record_date = parse_payment_date(record)
+            if record_date is not None:
+                records.append((record_date, parse_payment_amount(record)))
+
+        today = date.today()
+        yesterday = today - timedelta(days=1)
+        first_day_of_this_month = today.replace(day=1)
+        last_day_of_previous_month = first_day_of_this_month - \
+            timedelta(days=1)
+        previous_month = last_day_of_previous_month.month
+        previous_month_year = last_day_of_previous_month.year
+        previous_year = today.year - 1
+
+        previous_day_total = sum(amount for record_date,
+                                 amount in records if record_date == yesterday)
+        previous_month_total = sum(amount for record_date, amount in records if record_date.year ==
+                                   previous_month_year and record_date.month == previous_month)
+        previous_year_total = sum(
+            amount for record_date, amount in records if record_date.year == previous_year)
+
+        totals_text = (
+            f"Previous day ({yesterday.strftime('%Y-%m-%d')}): RM{previous_day_total:.2f}\n"
+            f"Previous month ({last_day_of_previous_month.strftime('%B %Y')}): RM{previous_month_total:.2f}\n"
+            f"Previous year ({previous_year}): RM{previous_year_total:.2f}"
+        )
+
+        totals_label = ctk.CTkLabel(
+            self,
+            text=totals_text,
+            font=("Arial", 22),
+            text_color="#FFB81C",
+            justify="left",
+            anchor="w",
+        )
+        totals_label.grid(row=2, column=0, columnspan=8,
+                          padx=40, pady=(20, 10), sticky="w")
+
+        note_label = ctk.CTkLabel(
+            self,
+            text="This summary is generated from recorded payment transactions.",
+            font=("Arial", 16),
+            text_color="#FFB81C",
+            justify="left",
+            anchor="w",
+        )
+        note_label.grid(row=3, column=0, columnspan=8,
+                        padx=40, pady=(0, 20), sticky="w")
+
+        back_button = ctk.CTkButton(
+            self,
+            text="Back",
+            width=220,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            command=lambda: self.manager.show_manager_page(username),
+        )
+        back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))

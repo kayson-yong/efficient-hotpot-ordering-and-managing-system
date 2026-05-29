@@ -131,7 +131,6 @@ class reservation_module(ctk.CTkFrame):
             40, 8), pady=(60, 6), sticky="w")
         self.date_frame.grid_columnconfigure(0, weight=1)
 
-
         self.date_entry = DateEntry(
             self.date_frame,
             width=38,
@@ -141,7 +140,7 @@ class reservation_module(ctk.CTkFrame):
             selectforeground="white",
             date_pattern="mm/dd/yyyy",
             mindate=datetime.now().date(),
-            font=("Arial",16)
+            font=("Arial", 16)
         )
         self.date_entry.pack(fill="x", expand=True)
 
@@ -575,93 +574,3 @@ def clockin_clockout_module(self, username):
     back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))
 
     refresh_status()
-
-
-def check_income_module(self, username):
-    self.clear_frame()
-
-    self.grid_columnconfigure(0, weight=1)
-    self.grid_columnconfigure(1, weight=0)
-    self.grid_columnconfigure(2, weight=0)
-    self.grid_columnconfigure(3, weight=0)
-    self.grid_columnconfigure(4, weight=0)
-    self.grid_columnconfigure(5, weight=0)
-    self.grid_columnconfigure(6, weight=0)
-    self.grid_columnconfigure(7, weight=1)
-
-    self.grid_rowconfigure(0, weight=1)
-    self.grid_rowconfigure(1, weight=0)
-    self.grid_rowconfigure(2, weight=0)
-    self.grid_rowconfigure(3, weight=0)
-    self.grid_rowconfigure(4, weight=0)
-    self.grid_rowconfigure(5, weight=0)
-    self.grid_rowconfigure(6, weight=0)
-    self.grid_rowconfigure(7, weight=1)
-
-    title = ctk.CTkLabel(
-        self,
-        text="Income Summary",
-        font=("Arial", 32, "bold"),
-        text_color="#FFB81C",
-    )
-    title.grid(row=0, column=0, columnspan=8,
-               padx=40, pady=(40, 10), sticky="w")
-
-    records = []
-    for record in read_payment_records():
-        record_date = parse_payment_date(record)
-        if record_date is not None:
-            records.append((record_date, parse_payment_amount(record)))
-
-    today = date.today()
-    yesterday = today - timedelta(days=1)
-    first_day_of_this_month = today.replace(day=1)
-    last_day_of_previous_month = first_day_of_this_month - timedelta(days=1)
-    previous_month = last_day_of_previous_month.month
-    previous_month_year = last_day_of_previous_month.year
-    previous_year = today.year - 1
-
-    previous_day_total = sum(amount for record_date,
-                             amount in records if record_date == yesterday)
-    previous_month_total = sum(amount for record_date, amount in records if record_date.year ==
-                               previous_month_year and record_date.month == previous_month)
-    previous_year_total = sum(
-        amount for record_date, amount in records if record_date.year == previous_year)
-
-    totals_text = (
-        f"Previous day ({yesterday.strftime('%Y-%m-%d')}): RM{previous_day_total:.2f}\n"
-        f"Previous month ({last_day_of_previous_month.strftime('%B %Y')}): RM{previous_month_total:.2f}\n"
-        f"Previous year ({previous_year}): RM{previous_year_total:.2f}"
-    )
-
-    totals_label = ctk.CTkLabel(
-        self,
-        text=totals_text,
-        font=("Arial", 22),
-        text_color="#212529",
-        justify="left",
-        anchor="w",
-    )
-    totals_label.grid(row=2, column=0, columnspan=8,
-                      padx=40, pady=(20, 10), sticky="w")
-
-    note_label = ctk.CTkLabel(
-        self,
-        text="This summary is generated from recorded payment transactions.",
-        font=("Arial", 16),
-        text_color="#212529",
-        justify="left",
-        anchor="w",
-    )
-    note_label.grid(row=3, column=0, columnspan=8,
-                    padx=40, pady=(0, 20), sticky="w")
-
-    back_button = ctk.CTkButton(
-        self,
-        text="Back",
-        width=220,
-        fg_color="#AA381E",
-        hover_color="#FFB81C",
-        command=lambda: self.manager.show_manager_page(username),
-    )
-    back_button.grid(row=6, column=0, columnspan=8, pady=(0, 30))

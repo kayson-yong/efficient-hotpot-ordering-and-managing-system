@@ -16,7 +16,7 @@ translations = {
         "language": "Change Language",
     },
     "Chinese": {
-        "subtitle": "请登录、注册或以游客身份继。",
+        "subtitle": "请登录，注册或以游客身份继续。",
         "login": "登录",
         "register": "注册",
         "guest": "以游客身份订购",

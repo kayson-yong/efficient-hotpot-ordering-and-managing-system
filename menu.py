@@ -18,23 +18,23 @@ class menu_module(ctk.CTkFrame):
         self.role = role
         self.order_info = order_info or {}
 
-        # Load MENU DATA from text file
+        # Load menu info from text file
         self.menu_data = self.load_menu_data()
-        self.image_cache = {}  # Cache images to avoid reloading
+        self.image_cache = {}  # To avoid reloading
 
         # Tracking to know current categories
         self.category_frames = {}
         self.category_buttons = {}
         self.active_category = None
 
-        # Memory for Cart Items
+        # BRAIN for cart items
         self.cart_items = {}
 
         # Payment integration
         self.payment_processor = PaymentProcessor()
         self.payment_method_var = ctk.StringVar(value="Credit Card")
 
-        # Menu Data Container
+        # Menu grid setup
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
@@ -43,7 +43,7 @@ class menu_module(ctk.CTkFrame):
         self.menu_page.grid_columnconfigure(0, weight=1)
         self.menu_page.grid_rowconfigure(0, weight=1)
 
-        # Setup Components
+        # Run functions
         self.setup_sidebar_menu_navigation()
         self.setup_menu_scroll()
         self.setup_checkout_bottom_bar()
@@ -97,60 +97,8 @@ class menu_module(ctk.CTkFrame):
             messagebox.showerror("Error", f"Failed to load menu: {e}")
             return {}
 
-    def users_data_file(self):
-        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "users.txt")
-
-    def read_user_wallet(self):
-        file_path = self.users_data_file()
-        try:
-            with open(file_path, "r") as f:
-                lines = [line.strip() for line in f.readlines() if line.strip()]
-        except FileNotFoundError:
-            return 0.0
-
-        for line in lines[1:]:
-            parts = [part.strip() for part in line.split(",")]
-            if len(parts) >= 4 and parts[0] == self.username:
-                try:
-                    return float(parts[3]) if parts[3] else 0.0
-                except ValueError:
-                    return 0.0
-
-        return 0.0
-
-    def write_user_wallet(self, wallet_amount):
-        file_path = self.users_data_file()
-        if not os.path.exists(file_path):
-            return False
-
-        with open(file_path, "r") as f:
-            lines = f.readlines()
-
-        with open(file_path, "w") as f:
-            for line in lines:
-                if line.strip() == "":
-                    continue
-                if line.startswith("username,"):
-                    f.write(line)
-                    continue
-
-                parts = [part.strip() for part in line.strip().split(",")]
-                if len(parts) < 4:
-                    f.write(line)
-                    continue
-
-                if parts[0] == self.username:
-                    if len(parts) < 5:
-                        parts += ["0"] * (5 - len(parts))
-                    parts[3] = f"{wallet_amount:.2f}"
-                    f.write(",".join(parts) + "\n")
-                else:
-                    f.write(line)
-
-        return True
-
     def setup_sidebar_menu_navigation(self):
-        # Sidebar Menu Configurations
+        # Sidebar menu setting
         self.sidebar = ctk.CTkFrame(self, width=200, corner_radius=0)
         self.sidebar.grid(row=0, column=0, sticky="nsew", padx=0, pady=0)
         self.sidebar.grid_propagate(False)
@@ -185,7 +133,6 @@ class menu_module(ctk.CTkFrame):
         back_button.pack(side="bottom", fill="x", padx=10, pady=20)
 
     def create_food_frame(self, parent, item, row, col, category):
-        # To Label Name and Price of Items
         card = ctk.CTkFrame(parent, corner_radius=12, height=280)
         card.grid(row=row, column=col, padx=10, pady=10, sticky="nsew")
         card.grid_propagate(False)
@@ -197,7 +144,6 @@ class menu_module(ctk.CTkFrame):
 
         if image_path and os.path.exists(full_image_path):
             try:
-                # Cache images for performance
                 if full_image_path not in self.image_cache:
                     pil_image = Image.open(full_image_path)
                     pil_image.thumbnail((280, 130), Image.Resampling.LANCZOS)
@@ -208,13 +154,12 @@ class menu_module(ctk.CTkFrame):
                     card, image=self.image_cache[full_image_path], text="")
                 image_label.pack(fill="both", expand=True, padx=5, pady=(5, 0))
             except Exception as e:
-                # If image loading fails, show placeholder
-                placeholder = ctk.CTkLabel(card, text="🍜", font=("Arial", 40))
+                placeholder = ctk.CTkLabel(
+                    card, text="Food", font=("Arial", 40))
                 placeholder.pack(fill="both", expand=True, padx=5, pady=(5, 0))
         else:
-            # Show placeholder if image doesn't exist
             placeholder = ctk.CTkLabel(
-                card, text="🍜", font=("Arial", 40), fg_color="gray20")
+                card, text="Food", font=("Arial", 40), fg_color="gray20")
             placeholder.pack(fill="both", expand=True, padx=5, pady=(5, 0))
 
         name_label = ctk.CTkLabel(
@@ -252,7 +197,6 @@ class menu_module(ctk.CTkFrame):
             width=35,
             anchor="center",
             font=("Arial", 13, "bold"))
-
         quantity_label.grid(row=0, column=1)
 
         increment_btn = ctk.CTkButton(
@@ -276,7 +220,6 @@ class menu_module(ctk.CTkFrame):
             command=lambda: self.add_to_cart(
                 item["Name"], item["Price"], quantity_var.get(
                 ), item["ID"], category))
-
         add_btn.pack(side="bottom", fill="x", padx=10, pady=(0, 10))
 
     def setup_menu_scroll(self):
@@ -334,8 +277,6 @@ class menu_module(ctk.CTkFrame):
             text="Cart: 0 items (RM0.00)",
             text_color="white",
             font=("Arial", 20, "bold"))
-
-        # padx will move the cart, increase = more left, decrease =  more right
         self.cart_label.pack(side="left", padx=10)
 
         view_cart_btn = ctk.CTkButton(
@@ -345,16 +286,15 @@ class menu_module(ctk.CTkFrame):
             fg_color="#1b572a",
             hover_color="#286643",
             command=self.show_checkout_page)
-
         view_cart_btn.pack(side="right", padx=30, pady=5)
 
     def setup_checkout_page(self):
         # Checkout Page Configurations
         self.checkout_page = ctk.CTkScrollableFrame(self, corner_radius=0)
 
-        title = ctk.CTkLabel(
+        checkout_title = ctk.CTkLabel(
             self.checkout_page, text="Checkout", font=("Arial", 50, "bold"))
-        title.pack(pady=30)
+        checkout_title.pack(pady=30)
 
         self.checkout_status_label = ctk.CTkLabel(
             self.checkout_page, text="Your cart is empty!", font=("Arial", 30))
@@ -404,9 +344,9 @@ class menu_module(ctk.CTkFrame):
     def setup_payment_page(self):
         self.payment_page = ctk.CTkScrollableFrame(self, corner_radius=0)
 
-        title = ctk.CTkLabel(
+        payment_title = ctk.CTkLabel(
             self.payment_page, text="Payment", font=("Arial", 50, "bold"))
-        title.pack(pady=30)
+        payment_title.pack(pady=30)
 
         self.payment_summary_label = ctk.CTkLabel(
             self.payment_page,
@@ -739,15 +679,11 @@ class menu_module(ctk.CTkFrame):
         elif method == "Wallet":
             self.card_fields_frame.pack_forget()
             self.phone_fields_frame.pack_forget()
-            wallet_balance = self.read_user_wallet()
             self.payment_instructions_label.configure(
-                text=(
-                    "Wallet payment will use your stored wallet balance. "
-                    f"Current balance: RM{wallet_balance:.2f}."
-                ))
+                text="Wallet payment integration is coming soon. This option is reserved for future wallet payments.")
 
             self.payment_status_label.configure(
-                text="Selected Wallet. Your balance will be checked at payment time.")
+                text="Selected Wallet. Wallet command is currently empty.")
 
         else:
             self.card_fields_frame.pack_forget()
@@ -882,31 +818,14 @@ class menu_module(ctk.CTkFrame):
                 return
             payment_details = card_details_or_message
         elif payment_method == "Wallet":
-            if self.username == "Guest":
-                messagebox.showerror(
-                    "Wallet Unavailable",
-                    "Wallet payment is not available for guest checkout.")
-                self.payment_status_label.configure(
-                    text="Wallet payment is not available for Guest.")
-                return
+            messagebox.showinfo(
+                "Wallet Payment",
+                "Wallet payment is not linked yet. Please select another payment method.")
 
-            wallet_balance = self.read_user_wallet()
-            if total_price > wallet_balance:
-                messagebox.showerror(
-                    "Insufficient Wallet Balance",
-                    f"Your wallet balance is RM{wallet_balance:.2f}, which is insufficient for this purchase.")
-                self.payment_status_label.configure(
-                    text="Wallet payment blocked: insufficient funds.")
-                return
+            self.payment_status_label.configure(
+                text="Wallet payment is currently unavailable.")
 
-            payment_details = {}
-            if not self.write_user_wallet(wallet_balance - total_price):
-                messagebox.showerror(
-                    "Wallet Update Failed",
-                    "Could not deduct the amount from your wallet. Please try again.")
-                self.payment_status_label.configure(
-                    text="Failed to update wallet balance.")
-                return
+            return
         else:
             payment_details = {}
 

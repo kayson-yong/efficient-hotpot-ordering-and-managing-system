@@ -15,7 +15,6 @@ class reservation_module(ctk.CTkFrame):
 
         self.reservation_module(username)
 
-    # Clear all widgets in current frame
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()

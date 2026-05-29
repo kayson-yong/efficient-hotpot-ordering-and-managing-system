@@ -10,7 +10,9 @@
     
     b. If the code works, the tutorial for launching the program ENDS HERE for you
 5. IF customtkinter is not installed in your current version, do not quit the terminal. just type
-   ```pip install customtkinter```
+   ```bash
+   pip install customtkinter
+   ```
    after the error code
 7. After installing, it should work.
 
@@ -21,4 +23,7 @@
 4. It should work now
 
 IF PIP IS NOT INSTALLED (RARELY):
-1. Run ```py -m ensurepip --upgrade```
+1. Run
+   ```bash
+   py -m ensurepip --upgrade
+   ```

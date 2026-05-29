@@ -108,7 +108,7 @@ class menu_module(ctk.CTkFrame):
                 hover_color=("#FFB81C"),
                 anchor="w",
                 font=("Arial", 16),
-                command=lambda cat=category: self.show_category(cat),)
+                command=lambda cat=category: self.show_category(cat))
             btn.pack(fill="x", pady=5, padx=10)
             self.category_buttons[category] = btn
 

@@ -1,10 +1,66 @@
 import customtkinter as ctk
-from tkinter import messagebox
+from tkinter import messagebox, simpledialog
 import os
 from datetime import datetime
 
 from auth import auth_module
 from others import check_income_module, clockin_clockout_module
+
+
+def request_dine_in_details(parent):
+    table_number = simpledialog.askinteger(
+        title="Dine-In Details",
+        prompt="Enter your table number:",
+        parent=parent,
+        minvalue=1,
+        maxvalue=100,
+    )
+    if table_number is None:
+        return None
+
+    pax = simpledialog.askinteger(
+        title="Dine-In Details",
+        prompt="Enter number of guests (pax):",
+        parent=parent,
+        minvalue=1,
+        maxvalue=20,
+    )
+    if pax is None:
+        return None
+
+    return {
+        "order_type": "Dine-in",
+        "table_number": table_number,
+        "pax": pax,
+    }
+
+
+def request_takeaway_delivery_details(parent):
+    delivery = messagebox.askyesno(
+        title="Takeaway or Delivery",
+        message="Is this a delivery order? Click Yes for Delivery, No for Takeaway.",
+        parent=parent,
+    )
+    if delivery:
+        address = simpledialog.askstring(
+            title="Delivery Address",
+            prompt="Enter your delivery address:",
+            parent=parent,
+        )
+        if not address:
+            messagebox.showwarning(
+                title="Address Required",
+                message="Delivery address is required for delivery orders.",
+                parent=parent,
+            )
+            return None
+
+        return {
+            "order_type": "Delivery",
+            "address": address.strip(),
+        }
+
+    return {"order_type": "Takeaway"}
 
 
 # Customer module
@@ -21,6 +77,18 @@ class customer_module(ctk.CTkFrame):
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
+
+    def prompt_dine_in_then_menu(self):
+        order_info = request_dine_in_details(self)
+        if order_info:
+            self.customer.show_menu_page(
+                self.username, role="customer", order_info=order_info)
+
+    def prompt_takeaway_delivery_then_menu(self):
+        order_info = request_takeaway_delivery_details(self)
+        if order_info:
+            self.customer.show_menu_page(
+                self.username, role="customer", order_info=order_info)
 
     def customer_module(self, username):
         self.clear_frame()
@@ -71,7 +139,7 @@ class customer_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=lambda: self.customer.show_menu_page(self.username)
+            command=self.prompt_dine_in_then_menu
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -96,7 +164,7 @@ class customer_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=lambda: self.customer.show_menu_page(self.username)
+            command=self.prompt_takeaway_delivery_then_menu
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
@@ -108,7 +176,8 @@ class customer_module(ctk.CTkFrame):
                 height=45,
                 fg_color="#AA381E",
                 hover_color="#FFB81C",
-                command=lambda: self.customer.show_wallet_page(self.username, role="customer")
+                command=lambda: self.customer.show_wallet_page(
+                    self.username, role="customer")
             )
             my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
 
@@ -147,6 +216,18 @@ class employee_module(ctk.CTkFrame):
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
+
+    def prompt_dine_in_then_menu(self):
+        order_info = request_dine_in_details(self)
+        if order_info:
+            self.employee.show_menu_page(
+                self.username, role="employee", order_info=order_info)
+
+    def prompt_takeaway_delivery_then_menu(self):
+        order_info = request_takeaway_delivery_details(self)
+        if order_info:
+            self.employee.show_menu_page(
+                self.username, role="employee", order_info=order_info)
 
     # Launch page for manager module
     def employee_module(self, username):
@@ -200,7 +281,7 @@ class employee_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=lambda: self.employee.show_menu_page(self.username)
+            command=self.prompt_dine_in_then_menu
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -223,7 +304,7 @@ class employee_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.employee.show_menu_page(self.username)
+            command=self.prompt_takeaway_delivery_then_menu
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
@@ -234,7 +315,8 @@ class employee_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.employee.show_wallet_page(self.username, role="employee")
+            command=lambda: self.employee.show_wallet_page(
+                self.username, role="employee")
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
 
@@ -279,6 +361,18 @@ class manager_module(ctk.CTkFrame):
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
+
+    def prompt_dine_in_then_menu(self):
+        order_info = request_dine_in_details(self)
+        if order_info:
+            self.manager.show_menu_page(
+                self.username, role="manager", order_info=order_info)
+
+    def prompt_takeaway_delivery_then_menu(self):
+        order_info = request_takeaway_delivery_details(self)
+        if order_info:
+            self.manager.show_menu_page(
+                self.username, role="manager", order_info=order_info)
 
     # Launch page for manager module
     def manager_module(self, username):
@@ -333,7 +427,7 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=lambda: self.manager.show_menu_page(self.username)
+            command=self.prompt_dine_in_then_menu
         )
         dinein_button.grid(row=2, column=1, padx=40, pady=(0, 40))
 
@@ -356,7 +450,7 @@ class manager_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
 
-            command=lambda: self.manager.show_menu_page(self.username)
+            command=self.prompt_takeaway_delivery_then_menu
         )
         takeaway_delivery_button.grid(row=2, column=3, padx=40, pady=(0, 40))
 
@@ -367,7 +461,8 @@ class manager_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.manager.show_wallet_page(self.username, role="manager")
+            command=lambda: self.manager.show_wallet_page(
+                self.username, role="manager")
         )
         my_wallet_button.grid(row=2, column=4, padx=40, pady=(0, 40))
 

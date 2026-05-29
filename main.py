@@ -58,9 +58,9 @@ class dragon_king_palace_app(ctk.CTk):
         manager_module(self, username).grid(row=0, column=0, rowspan=5,
                                             columnspan=8, sticky="nsew")
 
-    def show_menu_page(self, username):
+    def show_menu_page(self, username, role="customer", order_info=None):
         self.clear_window()
-        menu_module(self, username).grid(row=0, column=0, sticky="nsew")
+        menu_module(self, username, role, order_info).grid(row=0, column=0, sticky="nsew")
 
     def show_reservation_page(self, username):
         self.clear_window()

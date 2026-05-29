@@ -10,11 +10,13 @@ from payment import PaymentProcessor
 
 
 class menu_module(ctk.CTkFrame):
-    def __init__(self, master, username):
+    def __init__(self, master, username, role="customer", order_info=None):
         super().__init__(master)
 
         self.master = master
         self.username = username
+        self.role = role
+        self.order_info = order_info or {}
 
         # Load MENU DATA from text file
         self.menu_data = self.load_menu_data()
@@ -48,6 +50,14 @@ class menu_module(ctk.CTkFrame):
         self.setup_checkout_page()
         self.setup_payment_page()
 
+    def go_back(self):
+        if self.role == "manager":
+            self.master.show_manager_page(self.username)
+        elif self.role == "employee":
+            self.master.show_employee_page(self.username)
+        else:
+            self.master.show_customer_page(self.username)
+
     def load_menu_data(self):
         """Load menu data from text file"""
         try:
@@ -79,7 +89,7 @@ class menu_module(ctk.CTkFrame):
                                 "Name": parts[1],
                                 "Price": float(parts[2]),
                                 "Image": parts[3]}
-                            
+
                             menu_data[current_category].append(item)
 
             return menu_data
@@ -111,6 +121,16 @@ class menu_module(ctk.CTkFrame):
                 command=lambda cat=category: self.show_category(cat))
             btn.pack(fill="x", pady=5, padx=10)
             self.category_buttons[category] = btn
+
+        back_button = ctk.CTkButton(
+            self.sidebar,
+            text="Back",
+            width=220,
+            height=45,
+            fg_color="#AA381E",
+            hover_color="#FFB81C",
+            command=self.go_back)
+        back_button.pack(side="bottom", fill="x", padx=10, pady=20)
 
     def create_food_frame(self, parent, item, row, col, category):
         # To Label Name and Price of Items
@@ -180,7 +200,7 @@ class menu_module(ctk.CTkFrame):
             width=35,
             anchor="center",
             font=("Arial", 13, "bold"))
-        
+
         quantity_label.grid(row=0, column=1)
 
         increment_btn = ctk.CTkButton(
@@ -212,7 +232,7 @@ class menu_module(ctk.CTkFrame):
         for category, items in self.menu_data.items():
             scroll_frame = ctk.CTkScrollableFrame(
                 self.menu_page, corner_radius=0, fg_color="transparent")
-            
+
             scroll_frame.grid_columnconfigure(
                 (0, 1), weight=1, uniform="equal")
 
@@ -233,7 +253,7 @@ class menu_module(ctk.CTkFrame):
                     fg_color="#AA381E",
                     hover_color="#AA381E",
                     text_color="white",)
-                
+
             else:
                 btn.configure(
                     fg_color="transparent",
@@ -341,14 +361,14 @@ class menu_module(ctk.CTkFrame):
             text="Order total: RM0.00",
             font=("Arial", 24, "bold"),
             text_color="#FFB81C")
-        
+
         self.payment_summary_label.pack(pady=(0, 10))
 
         payment_method_title = ctk.CTkLabel(
             self.payment_page,
             text="Select Payment Method",
             font=("Arial", 24, "bold"))
-        
+
         payment_method_title.pack(pady=(0, 5))
 
         self.payment_method_selector = ctk.CTkOptionMenu(
@@ -360,19 +380,19 @@ class menu_module(ctk.CTkFrame):
             button_color="#1b572a",
             button_hover_color="#FFB81C",
             command=self.update_payment_form)
-        
+
         self.payment_method_selector.pack(pady=(0, 10))
 
         self.payment_instructions_label = ctk.CTkLabel(
             self.payment_page,
             text="Enter your card details to complete the payment.",
             font=("Arial", 18))
-        
+
         self.payment_instructions_label.pack(pady=(0, 10))
 
         self.card_fields_frame = ctk.CTkFrame(
             self.payment_page, fg_color="transparent")
-        
+
         self.card_fields_frame.pack(fill="x", padx=20, pady=10)
 
         card_holder_label = ctk.CTkLabel(
@@ -380,14 +400,14 @@ class menu_module(ctk.CTkFrame):
             text="Card Holder Name",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         card_holder_label.pack(fill="x", pady=(0, 5))
 
         self.card_holder_entry = ctk.CTkEntry(
             self.card_fields_frame,
             placeholder_text="Name on card",
             font=("Arial", 18))
-        
+
         self.card_holder_entry.pack(fill="x", pady=(0, 10))
 
         card_number_label = ctk.CTkLabel(
@@ -395,14 +415,14 @@ class menu_module(ctk.CTkFrame):
             text="Card Number",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         card_number_label.pack(fill="x", pady=(0, 5))
 
         self.card_number_entry = ctk.CTkEntry(
             self.card_fields_frame,
             placeholder_text="1234567890123456",
             font=("Arial", 18))
-        
+
         self.card_number_entry.pack(fill="x", pady=(0, 10))
 
         card_expiry_label = ctk.CTkLabel(
@@ -410,14 +430,14 @@ class menu_module(ctk.CTkFrame):
             text="Expiry (MM/YY)",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         card_expiry_label.pack(fill="x", pady=(0, 5))
 
         self.card_expiry_entry = ctk.CTkEntry(
             self.card_fields_frame,
             placeholder_text="12/29",
             font=("Arial", 18))
-        
+
         self.card_expiry_entry.pack(fill="x", pady=(0, 10))
 
         card_cvv_label = ctk.CTkLabel(
@@ -425,14 +445,14 @@ class menu_module(ctk.CTkFrame):
             text="CVV",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         card_cvv_label.pack(fill="x", pady=(0, 5))
 
         self.card_cvv_entry = ctk.CTkEntry(
             self.card_fields_frame,
             placeholder_text="123",
             font=("Arial", 18))
-        
+
         self.card_cvv_entry.pack(fill="x", pady=(0, 10))
 
         self.payment_status_label = ctk.CTkLabel(
@@ -440,24 +460,24 @@ class menu_module(ctk.CTkFrame):
             text="Choose a payment method and fill in card details if required.",
             font=("Arial", 16),
             text_color="#FFB81C")
-        
+
         self.payment_status_label.pack(pady=(0, 10))
 
         self.phone_fields_frame = ctk.CTkFrame(
             self.payment_page, fg_color="transparent")
-        
+
         self.country_code_label = ctk.CTkLabel(
             self.phone_fields_frame,
             text="Country Code",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         self.country_code_label.pack(fill="x", pady=(0, 5))
         self.country_code_entry = ctk.CTkEntry(
             self.phone_fields_frame,
             placeholder_text="e.g. +60",
             font=("Arial", 18))
-        
+
         self.country_code_entry.pack(fill="x", pady=(0, 10))
 
         self.phone_number_label = ctk.CTkLabel(
@@ -465,20 +485,20 @@ class menu_module(ctk.CTkFrame):
             text="Phone Number",
             anchor="w",
             font=("Arial", 18, "bold"))
-        
+
         self.phone_number_label.pack(fill="x", pady=(0, 5))
         self.phone_number_entry = ctk.CTkEntry(
             self.phone_fields_frame,
             placeholder_text="e.g. 123456789",
             font=("Arial", 18))
-        
+
         self.phone_number_entry.pack(fill="x", pady=(0, 10))
 
         self.payment_suggestion_label = ctk.CTkLabel(
             self.payment_page,
             text="Suggestions / Feedback",
             font=("Arial", 18, "bold"))
-        
+
         self.payment_suggestion_label.pack(pady=(20, 5))
 
         self.payment_suggestion_textbox = ctk.CTkTextbox(
@@ -486,14 +506,14 @@ class menu_module(ctk.CTkFrame):
             width=700,
             height=120,
             font=("Arial", 16))
-        
+
         self.payment_suggestion_textbox.pack(fill="x", padx=20, pady=(0, 20))
 
         self.payment_success_frame = ctk.CTkFrame(
             self.payment_page,
             fg_color="#AA381E",
             corner_radius=12)
-        
+
         self.payment_success_frame.pack(fill="x", padx=20, pady=10)
         self.payment_success_frame.pack_forget()
 
@@ -502,7 +522,7 @@ class menu_module(ctk.CTkFrame):
             text="Thank You!",
             font=("Arial", 34, "bold"),
             text_color="#FFB81C")
-        
+
         self.payment_success_label.pack(pady=(15, 5))
 
         self.payment_success_details_label = ctk.CTkLabel(
@@ -510,7 +530,7 @@ class menu_module(ctk.CTkFrame):
             text="Your payment was completed successfully.",
             font=("Arial", 26),
             text_color="white")
-        
+
         self.payment_success_details_label.pack(pady=(0, 15))
 
         self.back_to_checkout_btn = ctk.CTkButton(
@@ -520,7 +540,7 @@ class menu_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=self.show_checkout_page)
-        
+
         self.back_to_checkout_btn.pack(pady=10)
 
         self.confirm_payment_btn = ctk.CTkButton(
@@ -530,7 +550,7 @@ class menu_module(ctk.CTkFrame):
             fg_color="#AA381E",
             hover_color="#FFB81C",
             command=self.process_payment_page)
-        
+
         self.confirm_payment_btn.pack(pady=10)
 
         self.update_payment_form()
@@ -540,13 +560,13 @@ class menu_module(ctk.CTkFrame):
         self.back_to_checkout_btn.configure(
             text="Back to Menu",
             command=self.show_menu_page)
-        
+
         self.card_fields_frame.pack_forget()
         self.payment_success_details_label.configure(
             text=(
                 f"Your order {result['order_id']} has been paid successfully via "
                 f"{result['payment_method']}. Thank you for dining with us!"))
-            
+
         self.payment_success_frame.pack(fill="x", padx=20, pady=10)
         self.payment_status_label.configure(
             text="Payment completed successfully.")
@@ -579,7 +599,7 @@ class menu_module(ctk.CTkFrame):
         self.back_to_checkout_btn.configure(
             text="← Back to Checkout",
             command=self.show_checkout_page)
-        
+
         self.menu_page.grid_forget()
         self.checkout_page.grid_forget()
         self.payment_summary_label.configure(
@@ -588,7 +608,6 @@ class menu_module(ctk.CTkFrame):
         self.update_payment_form()
         self.payment_page.grid(
             row=0, column=1, sticky="nsew", padx=0, pady=0)
-        
 
     def change_quantity(self, quantity_var, delta):
         new_value = max(1, quantity_var.get() + delta)
@@ -601,12 +620,12 @@ class menu_module(ctk.CTkFrame):
                 item["Quantity"]
                 for item in self.cart_items.values()
                 if item.get("Category") == "Soup Base")
-            
+
             if soup_base_quantity + quantity > 4:
                 messagebox.showwarning(
                     "Limit Exceeded",
                     "You can only select up to 4 soup bases. Current selection would exceed this limit.",)
-                
+
                 return
 
         key = item_id or name
@@ -619,7 +638,6 @@ class menu_module(ctk.CTkFrame):
                 "Price": price,
                 "Quantity": quantity,
                 "Category": category}
-            
 
         self.update_cart_summary()
 
@@ -644,51 +662,49 @@ class menu_module(ctk.CTkFrame):
             self.phone_fields_frame.pack_forget()
             self.payment_instructions_label.configure(
                 text="Card details are required for this payment method.")
-            
+
             self.payment_status_label.configure(
                 text=f"Selected {method}. Enter the card details below to complete payment.")
-            
+
         elif method == "Cash":
             self.card_fields_frame.pack_forget()
             self.phone_fields_frame.pack_forget()
             self.payment_instructions_label.configure(
                 text="Please pay at the counter when you arrive.")
-            
+
             self.payment_status_label.configure(
                 text="Selected Cash. Please pay at the counter.")
-            
+
         elif method in ("Touch 'n Go", "Boost"):
             self.card_fields_frame.pack_forget()
             self.phone_fields_frame.pack(fill="x", padx=20, pady=10)
             self.payment_instructions_label.configure(
                 text="Enter your country code and phone number for this e-wallet payment.")
-            
+
             self.payment_status_label.configure(
                 text=f"Selected {method}. Provide the phone number details below.")
-            
+
         elif method == "Wallet":
             self.card_fields_frame.pack_forget()
             self.phone_fields_frame.pack_forget()
             self.payment_instructions_label.configure(
                 text="Wallet payment integration is coming soon. This option is reserved for future wallet payments.")
-            
+
             self.payment_status_label.configure(
                 text="Selected Wallet. Wallet command is currently empty.")
-            
+
         else:
             self.card_fields_frame.pack_forget()
             self.phone_fields_frame.pack_forget()
             self.payment_instructions_label.configure(
                 text="No extra details are required for this payment method.")
-            
+
             self.payment_status_label.configure(
                 text=f"Selected {method}. Continue to complete payment.")
-            
 
     def _calculate_total(self):
         return sum(
             item["Price"] * item["Quantity"] for item in self.cart_items.values())
-        
 
     def _validate_card_details(self):
         payment_method = self.payment_method_var.get()
@@ -717,7 +733,6 @@ class menu_module(ctk.CTkFrame):
             "card_number": card_number,
             "card_expiry": card_expiry,
             "card_cvv": card_cvv}
-        
 
     def clear_card_inputs(self):
         self.card_holder_entry.delete(0, "end")
@@ -748,7 +763,6 @@ class menu_module(ctk.CTkFrame):
         return True, {
             "country_code": country_code,
             "phone_number": phone_number}
-        
 
     def save_suggestion(self, username, suggestion):
         data_dir = os.path.join(os.path.dirname(
@@ -775,7 +789,7 @@ class menu_module(ctk.CTkFrame):
             messagebox.showwarning(
                 "Cart is Empty",
                 "Your cart is empty. Add items before paying.")
-            
+
             return
 
         self.show_payment_page()
@@ -785,7 +799,7 @@ class menu_module(ctk.CTkFrame):
             messagebox.showwarning(
                 "Cart is Empty",
                 "Your cart is empty. Add items before paying.")
-            
+
             return
 
         total_price = self._calculate_total()
@@ -798,7 +812,7 @@ class menu_module(ctk.CTkFrame):
                                      card_details_or_message)
                 self.payment_status_label.configure(
                     text=f"Payment blocked: {card_details_or_message}")
-                
+
                 return
             payment_details = card_details_or_message
         elif payment_method in ("Credit Card", "Debit Card"):
@@ -808,17 +822,17 @@ class menu_module(ctk.CTkFrame):
                                      card_details_or_message)
                 self.payment_status_label.configure(
                     text=f"Payment blocked: {card_details_or_message}")
-                
+
                 return
             payment_details = card_details_or_message
         elif payment_method == "Wallet":
             messagebox.showinfo(
                 "Wallet Payment",
                 "Wallet payment is not linked yet. Please select another payment method.")
-            
+
             self.payment_status_label.configure(
                 text="Wallet payment is currently unavailable.")
-            
+
             return
         else:
             payment_details = {}
@@ -830,7 +844,7 @@ class menu_module(ctk.CTkFrame):
                 f"Total amount due is RM{total_price:.2f}.\n"
                 "Proceed to pay?"
             ))
-            
+
         if not confirm:
             return
 
@@ -856,7 +870,7 @@ class menu_module(ctk.CTkFrame):
                 text=(
                     f"Payment complete via {payment_method}. "
                     f"Order {result['order_id']} recorded."))
-                
+
             self.clear_card_inputs()
             self.clear_phone_inputs()
             self.payment_suggestion_textbox.delete("0.0", "end")
@@ -874,7 +888,7 @@ class menu_module(ctk.CTkFrame):
                           for item in self.cart_items.values())
         total_price = sum(
             item["Price"] * item["Quantity"] for item in self.cart_items.values())
-        
+
         self.cart_label.configure(
             text=f"Cart: {total_items} items (RM{total_price:.2f})")
 
@@ -885,14 +899,14 @@ class menu_module(ctk.CTkFrame):
         if not self.cart_items:
             self.checkout_status_label.configure(
                 text="Your cart is empty!", font=("Arial", 30, "bold"))
-            
+
             self.total_label.configure(text="Total: RM0.00")
             self.pay_cart_btn.configure(state="disabled")
             return
 
         self.checkout_status_label.configure(
             text="Your Cart", font=("Arial", 30, "bold"))
-        
+
         self.pay_cart_btn.configure(state="normal")
 
         for row, (item_id, item) in enumerate(self.cart_items.items()):
@@ -912,10 +926,10 @@ class menu_module(ctk.CTkFrame):
                 fg_color="#c0392b",
                 hover_color="#e74c3c",
                 command=lambda iid=item_id: self.remove_item_from_cart(iid))
-            
+
             remove_btn.grid(row=0, column=1, sticky="e", padx=(5, 10), pady=10)
 
         total_price = sum(
             item["Price"] * item["Quantity"] for item in self.cart_items.values())
-    
+
         self.total_label.configure(text=f"Total: RM{total_price:.2f}")

@@ -11,11 +11,12 @@ class my_wallet_module(ctk.CTkFrame):
         "HOTPOT50": 50.0,
     }
 
-    def __init__(self, my_wallet, username):
+    def __init__(self, my_wallet, username, role="customer"):
         super().__init__(my_wallet)
 
         self.my_wallet = my_wallet
         self.username = username
+        self.role = role
         self.show_wallet_page()
 
     # Clear all widgets in current frame
@@ -23,13 +24,21 @@ class my_wallet_module(ctk.CTkFrame):
         for widget in self.winfo_children():
             widget.destroy()
 
+    def go_back(self):
+        if self.role == "manager":
+            self.master.show_manager_page(self.username)
+        elif self.role == "employee":
+            self.master.show_employee_page(self.username)
+        else:
+            self.master.show_customer_page(self.username)
+
     def data_file_path(self):
         return os.path.join(os.path.dirname(__file__), "data", "users.txt")
 
     def read_wallet_data(self):
         file_path = self.data_file_path()
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
+            with open(file_path, "r") as f:
                 lines = [line.strip()
                          for line in f.readlines() if line.strip()]
         except FileNotFoundError:
@@ -52,10 +61,10 @@ class my_wallet_module(ctk.CTkFrame):
             messagebox.showerror("Data Error", "User data file not found.")
             return False
 
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, "r") as f:
             lines = f.readlines()
 
-        with open(file_path, "w", encoding="utf-8") as f:
+        with open(file_path, "w") as f:
             for line in lines:
                 if line.strip() == "":
                     continue
@@ -178,7 +187,7 @@ class my_wallet_module(ctk.CTkFrame):
             height=45,
             fg_color="#AA381E",
             hover_color="#FFB81C",
-            command=lambda: self.master.show_menu_page(self.username)
+            command=self.go_back
         )
         back_button.grid(row=6, column=1, columnspan=3, padx=40, pady=40)
 

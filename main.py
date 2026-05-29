@@ -63,9 +63,9 @@ class dragon_king_palace_app(ctk.CTk):
         self.clear_window()
         reservation_module(self, username).grid(row=0, column=0, sticky="nsew")
 
-    def show_wallet_page(self, username):
+    def show_wallet_page(self, username, role="customer"):
         self.clear_window()
-        my_wallet_module(self, username).grid(row=0, column=0, sticky="nsew")
+        my_wallet_module(self, username, role).grid(row=0, column=0, sticky="nsew")
 
 
 # Start the loop

@@ -171,7 +171,7 @@ class menu_module(ctk.CTkFrame):
             hover_color="#FFB81C",
             height=28,
             corner_radius=6,
-            command=lambda var=quantity_var: self.change_quantity(var, -1),)
+            command=lambda var=quantity_var: self.change_quantity(var, -1))
         decrement_btn.grid(row=0, column=0, padx=(0, 3))
 
         quantity_label = ctk.CTkLabel(
@@ -179,7 +179,7 @@ class menu_module(ctk.CTkFrame):
             textvariable=quantity_var,
             width=35,
             anchor="center",
-            font=("Arial", 13, "bold"),)
+            font=("Arial", 13, "bold"))
         
         quantity_label.grid(row=0, column=1)
 
@@ -191,7 +191,7 @@ class menu_module(ctk.CTkFrame):
             width=30,
             height=28,
             corner_radius=6,
-            command=lambda var=quantity_var: self.change_quantity(var, 1),)
+            command=lambda var=quantity_var: self.change_quantity(var, 1))
         increment_btn.grid(row=0, column=2, padx=(3, 0))
 
         add_btn = ctk.CTkButton(
@@ -238,7 +238,7 @@ class menu_module(ctk.CTkFrame):
                 btn.configure(
                     fg_color="transparent",
                     hover_color="#AA381E",
-                    text_color=("gray10", "gray90"),)
+                    text_color=("gray10", "gray90"))
 
         # Hides Previous Category and shows a new one
         if self.active_category:

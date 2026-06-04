@@ -56,7 +56,7 @@ class PaymentProcessor:
 
         updated = False
         lines = []
-        with open(self.users_file, "r", encoding="utf-8") as file:
+        with open(self.users_file, "r") as file:
             for line in file:
                 stripped = line.strip()
                 if not stripped:
@@ -83,7 +83,7 @@ class PaymentProcessor:
                 lines.append(line)
 
         if updated:
-            with open(self.users_file, "w", encoding="utf-8") as file:
+            with open(self.users_file, "w") as file:
                 file.writelines(lines)
 
         return updated

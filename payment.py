@@ -127,9 +127,9 @@ class PaymentProcessor:
         if order_type != "Wallet Top-Up" and username and username.lower() != "guest":
             points_awarded = int(amount // 50)
 
-        order_id = self._generate_order_id()
-        payment_id = self._generate_payment_id()
-        date, time = self._timestamp()
+        order_id = self.generate_order_id()
+        payment_id = self.generate_payment_id()
+        date, time = self.timestamp()
 
         order_items_text = "; ".join(
             f"{item['Name']} x{item['Quantity']}" for item in order_items.values()
